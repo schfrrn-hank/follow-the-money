@@ -27,13 +27,14 @@ Derived Explorer Dataset
 
 ## Directory responsibilities
 
-- `source/` — canonical, reviewed YAML records
+- `legacy/` — immutable pre-canonical datasets retained as migration inputs and history; imported files must remain unchanged
+- `source/` — future or current canonical migrated YAML records after review and approval
 - `staging/` — provisional ingest and normalization work
 - `schema/` — machine-readable schemas and validation rules
 - `migrations/` — ordered, reproducible transformations of canonical formats or data
-- `generated/` — reproducible derived datasets for the Explorer and other consumers
+- `generated/` — reproducible product outputs derived from canonical data for the Explorer and other consumers
 - `audits/` — validation reports, QA evidence, and release checks
 
 ## Migration boundary
 
-No legacy Obsidian database has been imported, transformed, or modified by this setup. A future migration should be designed, reviewed, and executed separately, with source snapshots and audit evidence preserved.
+No legacy Obsidian database has been imported, transformed, or modified by this setup. When an exact legacy source becomes available, place its unchanged snapshot in `database/legacy/`. Treat that snapshot as immutable migration input and history, not as canonical data. A future migration should be designed, reviewed, and executed separately, with source snapshots and audit evidence preserved; approved migrated YAML belongs in `database/source/`.

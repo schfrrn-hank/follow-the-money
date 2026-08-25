@@ -4,9 +4,10 @@ NFDB is the repository for building and publishing a traceable database of natur
 
 ## Data states
 
-- **Canonical data** is reviewed, validated YAML in `database/source/`. It is the authoritative version-controlled record.
+- **Legacy data** is an immutable migration input and historical record in `database/legacy/`. Preserve imported legacy files exactly; never normalize, re-encode, or maintain them as canonical data.
+- **Canonical data** is reviewed, validated YAML in `database/source/`. This directory holds the current canonical migrated database once records have been approved, and is the authoritative version-controlled record.
 - **Working data** lives in `database/staging/` while it is being ingested, normalized, checked, and reviewed. It is provisional and must not be treated as published truth.
-- **Generated data** lives in `database/generated/`. It is reproducible output derived from canonical data, including the Explorer dataset. Generated files must not become an alternative source of truth.
+- **Generated data** lives in `database/generated/`. It contains reproducible product outputs derived from canonical data, including the Explorer dataset. Generated files must not become an alternative source of truth.
 
 The website consumes derived outputs. It must not edit canonical records directly.
 
@@ -14,7 +15,7 @@ The website consumes derived outputs. It must not edit canonical records directl
 
 - `governance/` — product decisions, ownership, review rules, and change control
 - `methodology/` — definitions, scope, classification rules, and evidence standards
-- `database/` — source, staging, schema, migrations, generated outputs, and audits
+- `database/` — legacy migration inputs, canonical source, staging, schema, migrations, generated outputs, and audits
 - `research/` — research notes and ingest inputs that are not yet database records
 - `analysis/` — analytical work based on identified data versions
 - `product/ux/` — Explorer and website UX specifications
@@ -24,4 +25,4 @@ The website consumes derived outputs. It must not edit canonical records directl
 
 ## Core rule
 
-Promote data forward through the documented lifecycle. Never edit a derived dataset as if it were canonical, and never publish staging data. Legacy database migration is intentionally out of scope for this initial skeleton.
+Promote data forward through the documented lifecycle. Never edit a legacy input or derived dataset as if it were canonical, and never publish staging data. Legacy database migration is intentionally out of scope for this initial skeleton.
