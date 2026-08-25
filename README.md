@@ -2,6 +2,16 @@
 
 NFDB is the repository for building and publishing a traceable database of nature-finance flows. This repository starts with structure and operating boundaries only; no legacy Obsidian data has been imported.
 
+## Required reading for every workstream
+
+Before starting work, every workstream must read:
+
+1. `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`
+2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.2_FINAL.md`
+3. `governance/PRODUCT_DECISIONS.md`
+
+The Product Brief and Methodological Constitution are canonical. `PRODUCT_DECISIONS.md` is the living approved decision layer beneath them for cross-workstream product direction. It may not silently override, weaken or redefine canonical methodology; any methodological change must be made explicitly through the Constitution's change-control process.
+
 ## Data states
 
 - **Legacy data** is an immutable migration input and historical record in `database/legacy/`. Preserve imported legacy files exactly; never normalize, re-encode, or maintain them as canonical data.
