@@ -22,13 +22,13 @@ Working narrative:
 
 ### 2. Visual flow
 
-**Status:** ACCEPTED concept; WORKING labels
+**Status:** ACCEPTED concept and question sequence
 
-Use a simple visual flow such as:
+Use the same public question sequence as Home:
 
-> You provide $1 → Where can it go? → What does it finance? → Does money come back? → Where does that money come from? → Who pays? → Why do they pay, and what keeps the payment in place?
+> Where can it go? → What does it finance? → Do you expect money back? → What would generate that money? → Who ultimately pays? → What keeps them paying?
 
-The visual must make clear that the provider of capital and the ultimate payer may be different actors. It should accommodate structures without financial return and should not imply that every documented flow is realised or successful.
+The visual must make clear that the provider of capital and the ultimate payer may be different actors. `What keeps them paying?` opens the payer reason and binding question; it must not imply that payment is guaranteed. The sequence should accommodate structures without financial return and should not imply that every documented flow is realised or successful.
 
 ### 3. The research question
 

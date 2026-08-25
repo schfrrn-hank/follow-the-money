@@ -7,16 +7,18 @@
 
 ### 1. Hero and early product preview
 
-**Status:** ACCEPTED structure; WORKING copy; PLACEHOLDER data labels
+**Status:** ACCEPTED structure and interaction direction; WORKING copy; PLACEHOLDER data labels
 
 **User question:** What is this, and what can I do here?
 **Job:** Establish Nature Finance context, the living database, and the promise of following actual economic structures. Show the product immediately.
-**Element:** An early database/product preview, likely cards or another compact set of recognizable records. A horizontal card treatment is acceptable as a content element; its visual design is not specified here. Cards, tags, and displayed values must come from canonical data or be visibly marked as placeholders.
+**Element:** Use a classic two-column SaaS hero: proposition and calls to action on one side, with a carousel of real Database Record Cards on the other. The carousel is corpus/product proof, not interpretation: it should feature a small mix of recognizable and recently added or researched structures from the published database. Do not use analytical framework cards, archetypes, invented structures, or cards such as `Payment Vehicle` or `Mixed Forest Vehicle` in the Hero. Those belong in later analysis or explanatory sections where clearly labelled.
+
+Record names, fields, tags, statuses, and displayed values must come from canonical published data. If that data is not yet available to the prototype, use visibly marked layout placeholders rather than fictional records or claims. The exact carousel motion, card count, and responsive treatment remain implementation decisions.
 
 **Current working copy — preserve exactly:**
 
 - Eyebrow: `NATURE FINANCE, FOLLOWED TO THE MONEY`
-- Headline: `Nature needs money. So where is it actually going?`
+- Headline: `Nature needs capital. Where can it actually go?`
 - Body: `Follow the Money is a living database of the funds, bonds, facilities and other structures financing Nature — tracing what they finance, who provides the capital, who ultimately pays, and what keeps the money moving.`
 - Primary CTA: `Explore the database`
 - Secondary CTA: `Why we built this`
@@ -48,25 +50,44 @@ Do not invent values. Any external financing-gap or policy statistic must be cle
 
 The section should communicate, in plain language:
 
-- Nature Finance is often discussed through how much money is needed.
+- Nature Finance is often discussed through how much money is needed. Use current UNEP context to establish the scale of that need, with a direct source and date; do not hard-code an unsupported or stale figure into this specification.
+- Closing the gap requires mobilising private capital alongside public and philanthropic finance.
+- Capital comes with its own economic logic: it needs somewhere to go and moves into identifiable financial structures that allocate or deploy it toward Nature.
+- When money is expected back, the structure needs a source for that money. Ecological value does not automatically create cash flow.
+- Follow the Money therefore traces what could generate the money, who ultimately pays, why they pay, and what keeps the payment in place.
 - Follow the Money starts with where money is already going, through which structures, and what economics keep those structures working.
-- Capital needs somewhere to go. Returns need somewhere to come from. Ultimately, somebody has to pay.
 - Documented flows can help us reason about which parts of the emerging nature economy are becoming economically real, without claiming to measure the whole market.
 
 **CTA:** May anchor to Follow $1, link to How It Works, or remain without a CTA. **WORKING.**
 
 ### 4. Follow $1
 
-**Status:** ACCEPTED concept; WORKING wording
+**Status:** ACCEPTED concept, question sequence, and scroll-prototype direction
 
 **User question:** What does “follow the money” mean in practice?
 **Job:** Turn the research logic into a simple visual story before exposing methodology.
 
-Working flow:
+Use this question sequence:
 
-> You provide $1 → Where can it go? → What does it finance? → Does money come back? → Where does that money come from? → Who pays?
+> Where can it go? → What does it finance? → Do you expect money back? → What would generate that money? → Who ultimately pays? → What keeps them paying?
 
 The visual should distinguish capital provision from payment without requiring internal model terms. It may link to **How It Works**.
+
+### Why FTM → Follow $1 scroll sequence
+
+**Status:** ACCEPTED prototype direction; WORKING visual execution
+
+Prototype the transition from **Why Follow the Money** into **Follow $1** as a scroll-driven sequence so the argument develops from abstract need to a concrete economic journey:
+
+1. establish the Nature Finance need or gap;
+2. introduce the need to mobilise private capital;
+3. reveal an identifiable financial structure as the place capital can go;
+4. show capital moving into the structure and being deployed toward Nature;
+5. introduce the question of whether money is expected back;
+6. reveal the unresolved return/revenue source as `$ ?`;
+7. develop that unresolved question into the Follow $1 sequence above.
+
+This is an **Abstract → Real** transition: begin with the system-level financing problem, then progressively expose a concrete structure, money flow, return/revenue question, payer, reason, and binding. It should feel explanatory rather than decorative. Scroll position may control pacing, but meaning must not depend on animation alone; provide an equivalent readable sequence for reduced-motion settings, smaller screens, keyboard navigation, and non-visual access.
 
 ### 5. Explore the Machinery
 

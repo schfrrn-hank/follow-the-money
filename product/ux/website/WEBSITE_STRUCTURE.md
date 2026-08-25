@@ -31,6 +31,8 @@ The website is a public output and data consumer, not a source of methodological
 
 > Show the product → explain why following money matters → make the journey of one dollar intuitive → let users explore → interpret the evidence → show change over time → establish credibility → invite continued engagement and contribution.
 
+On Home, this progression should move **Abstract → Real**: show real database records first; establish the system-level Nature Finance need; reveal the financial structure and economic machinery into which capital moves; then turn the unresolved return/revenue question into the Follow $1 journey. The Why Follow the Money → Follow $1 transition is to be tested as a scroll-driven visual sequence, with an equivalent non-animated and accessible reading path.
+
 ## Primary user jobs
 
 Visitors should be able to:
@@ -64,6 +66,7 @@ Home previews the database and analysis but does not duplicate either destinatio
 
 - **ACCEPTED — Every section has a user job.** Remove, merge, or revise sections that cannot explain why the visitor needs them there.
 - **ACCEPTED — Show before explaining.** Put recognizable product/database objects early.
+- **ACCEPTED — Corpus proof before interpretation.** The Home Hero uses real published Database Record Cards, not analytical archetypes or framework cards. Analysis remains a distinct later layer.
 - **ACCEPTED — Recognition over framework knowledge.** Lead with questions and concepts users already understand.
 - **ACCEPTED — Feynman over finance jargon.** Explain simply before adding precise terminology.
 - **ACCEPTED — No unexplained internal taxonomy.** Terms such as Objects, Legs, Entities, Return Seeking, or Protection must not appear as self-explanatory public navigation or filters.
