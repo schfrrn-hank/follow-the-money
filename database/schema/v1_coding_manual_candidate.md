@@ -1,384 +1,356 @@
-# V1 Coding Manual — Candidate
+# V1 Coding Manual — Candidate (v3, pre-freeze)
 
 ```
 STATUS: PILOT CANDIDATE — NON-CANONICAL
 ```
 
-**Version:** v0.1, produced alongside Pilot v2
-**Governs:** nothing yet. These are operational rules discovered by encoding 12 adversarial records.
-**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `minimum_v1_model_candidate.md` (v2)
-**Worked cases:** `database/staging/v1_pilot_reencoded.yaml`
-**Produced:** 2026-08-25, branch `data/v1-minimum-model`
+**Version:** v0.3, produced alongside Pilot v3
+**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-05) → `minimum_v1_model_candidate.md` (v3)
+**Worked cases:** `database/staging/v1_pilot_reencoded.yaml` (16 legacy records)
 
-## How to read this document
-
-The Coding Manual records **repeatable researcher decisions**. It may make constitutional rules more operational. It may not change them.
-
-Every rule carries a classification, and the classification is the point:
+## Classification of every rule
 
 | Tag | Meaning |
 |---|---|
-| **CI** | Direct constitutional implementation — the Constitution says this; the rule restates it operationally |
-| **DMC** | Data Model convention — a choice the Constitution leaves open; changing it is an engineering change |
-| **DAR** | Derived analytical rule — a classification produced by applying the model, not stated by a source |
-| **UMI** | Unresolved methodological issue — a rule is *proposed* but not adopted; it needs a decision above this document |
+| **CI** | Direct constitutional implementation — the Constitution says this |
+| **PS** | Product-scope implementation — a Product Decision applied operationally; it constrains where V1 looks and may **not** redefine canonical methodology |
+| **DMC** | Data Model convention — a choice the Constitution leaves open; changeable by engineering decision |
+| **DAR** | Derived analytical rule — a classification produced by applying the model |
+| **UMI** | Unresolved methodological issue — proposed, **not adopted** |
 
-**A Data Model convention must never be presented as methodology.** Where a rule below is DMC, a future reader may change it without a constitutional amendment. Where a rule is CI, they may not. Where a rule is UMI, no one should rely on it yet.
-
-Rules are numbered `CM-nn` and referenced from the pilot data.
+**A Data Model convention must never be presented as methodology, and a Product-scope rule must never be presented as a change to B1 or B2.**
 
 ---
 
-## 1. Vehicle vs Mechanism coding
+## 1. Vehicle vs Entity under P-05
 
-**CM-01 — Operating companies.** `UMI`
-An operating company that carries out Nature activity and receives payment for it is represented as an **Entity**. Whether it is *also* a Vehicle Object under B1 is not settled. B1 defines a Vehicle as "a structure with its own capital through which money passes" and illustrates it with funds, bonds, facilities and project-finance structures — financing structures, not operating businesses. A literal reading would make almost every company a Vehicle.
-*Proposed rule, not adopted:* an operating company becomes a Vehicle Object only where evidence establishes a distinct financing structure through which external capital passes for the Nature activity — a fund, an SPV, a dedicated raise, a project-finance structure.
-*Worked case:* `F-97` Chestnut Carbon — named 25-year Microsoft offtake, three of four B2 conditions met at high confidence, blocked on B2.1 alone. `object_class: unresolved`.
-*Scale of the question:* 23 of 134 legacy records carry `market_role: operator`. **Escalate.**
+**CM-01 — Operating companies are Entities by default.** `PS`
+Company-level equity, VC, PE, ordinary corporate financing, working capital and company revenue do not by themselves place an operating company in the V1 Object population. A **distinct financing structure** associated with a company — fund, facility, SPV, bond, dedicated raise, project-financing structure — is a candidate Object where canonical **B1/B2** are satisfied. Product does not prescribe the legal form; B1/B2 remain governing.
+*Worked cases:* `F-72` (KKR 49%/$100m and OTPP majority = company equity → Entity), `F-94` (one credit sale, no capital side → Entity), `F-97` (Kimmeridge-backed developer → Entity), `F-82` (**Wild Capital Fund I, closed 2026 → new Object**).
+*Note:* v2 recorded this as UMI. P-05 settled the Product-scope half; the canonical half is unchanged.
+
+**CM-01a — An operating company that leaves the Object population is retained as an Entity.** `DMC`
+Disposition `entity_retained_leaves_object_population` in `rejected_candidates`, with the rejection rule, the full B2 assessment at rejection, and any observations worth preserving. The company remains available as a Leg counterparty.
+*Worked case:* `F-97`'s B8 reasoning about the FSC biodiversity verification is preserved in `preserved_observations` so it is not lost when the record leaves.
+
+**CM-01b — Do not optimise for retaining legacy records.** `PS`
+Three of four operator cases tested left the population. That is P-05 working. Do not extrapolate the ratio to the 23 legacy `market_role: operator` records.
+
+---
+
+## 2. Mechanisms
 
 **CM-02 — A Mechanism is a rule-system, not a transaction.** `CI`
-B1 requires a *system of rules* under which money passes between third parties. A single procurement round, auction or offtake package is not a Mechanism merely because money passed between third parties under it. Repeatability, rule-set and governance must be evidenced.
-*Worked case:* `F-114` ProFloresta+ — Petrobras offtake plus BNDES concessional debt, three named winners, three clearing prices. Encodes cleanly as four Legs; `object_class: unresolved` because repeatability is not evidenced. **Do not force a candidate to qualify as a Mechanism to make the representation work.**
+B1 requires a *system of rules* under which money passes between third parties. A single procurement round, auction or offtake package is not a Mechanism merely because money passed. Repeatability, rule set and governance must be evidenced.
+*Worked cases:* `F-114` (auction with three named winners; `object_class: unresolved`), `F-07` (named Sustainable Commodities Conservation Mechanism; rule set, governance and repeatability all unevidenced; `unresolved`).
+
+**CM-02a — Do not weaken B1 to produce a positive test.** `CI`
+Where no sufficiently evidenced Mechanism exists, report an **evidence / test-coverage gap**.
+*Pilot outcome:* zero qualified Mechanisms across three pilots. The Mechanism *path* encodes end to end with no architectural change; what is missing is evidence.
 
 **CM-03 — A platform writing its own rulebook is not yet a Mechanism.** `CI`
-B3 excludes a proposed asset class on its own. Where the rulebook is proprietary, emergent and has produced no evidenced transaction, `object_class: unresolved`.
-*Worked case:* `F-122` The Landbanking Group.
-*Consequence to watch:* if such an Object later qualifies as a Mechanism, it may *be* the mechanism its own `nature_market_relationships` block names. That entry is then deleted, not retyped.
+B3 excludes a proposed asset class on its own. `F-122`.
+
+**CM-03a — P-05 does not remove B1's Mechanism limb.** `PS`
+A record that fails the Vehicle limb under P-05 is not thereby rejected if a Mechanism limb remains open. `F-122` stays an unresolved Object rather than becoming a rejected candidate.
 
 ---
 
-## 2. B2 coding
+## 3. B2 coding
 
-**CM-04 — Assess four conditions independently, then derive.** `CI`
-Never author `qualification`. Derive it: all four `met` → `qualifies`; any `not_met` → `does_not_qualify`; otherwise `unresolved`. Validation R1.
+**CM-04 — Assess four conditions independently, then derive.** `CI` (validation R1)
 
 **CM-05 — Absent evidence is `unresolved`, never `not_met`.** `CI`
-`not_met` is a finding about the structure and requires positive evidence. `unresolved` is a finding about the research.
-*Pilot outcome:* across 12 Objects, `b2_3` returned `unresolved` four times and `not_met` **zero** times. The only `not_met` values in the artefact are on the rejected candidate, where a named source affirmatively establishes non-existence.
+*Pilot:* `not_met` appears zero times in the Object space. The only `not_met` values sit on rejected candidates where a rule or a named source affirmatively establishes them.
 
-**CM-06 — `b2_1` and `object_class` must agree.** `DMC`
-met → `vehicle` or `mechanism`; not_met → `neither`; unresolved → `unresolved`. Validation R2.
-*Worked case:* this rule forced the `F-128` correction. Pilot v1 carried `object_class: unresolved` with `b2_1: met`, asserting both that the structure had been identified as a Vehicle and that it had not.
+**CM-06 — `b2_1` and `object_class` must agree.** `DMC` (R2)
 
 **CM-07 — `b2_1` is not existence.** `DMC`
-B2.1 asks whether the structure is *identifiable*. Whether it has been constituted is `lifecycle.existence`. Both may be recorded and they may disagree.
-*Worked case:* `F-116` — `b2_1: met`, `existence: unresolved`. A named pooled vehicle with a stated size floor and no formation document.
+B2.1 asks whether the structure is identifiable; whether it has been constituted is `lifecycle.existence`. `F-116` and `F-82#fund-i` both carry `b2_1: met` with unresolved economics.
 
-**CM-08 — Record which condition blocks.** `DAR`
-Where qualification is `unresolved`, the `basis` on the blocking condition must state what would resolve it and whether that is a source re-read or a methodological decision. "Fails B2.3" and "fails B2.1" are different research situations and must stay distinguishable.
+**CM-08 — `b2_3` met requires `b2_2` met.** `CI` (R2b)
+The object of a relationship cannot be assessed where the relationship is not established. *v3 correction:* `F-116` and `F-108` both carried `b2_3: met` above an unresolved `b2_2`.
 
----
+**CM-09 — Every met condition names its support.** `DMC` (R10, R11, R12)
+`qualification_support` references the Legs or the designated allocation that carry the condition. B2.3 does **not** require an existence/revenue Leg where qualification validly arises through a designated allocation or a contractual term.
 
-## 3. Entity resolution
+**CM-10 — No circular qualification.** `CI` (R13)
+A relationship is never labelled `existence` because the Object is already classified as qualifying. Every `existence` relationship carries an `independent_evidence_basis` stating what evidences it independently of the qualification conclusion.
 
-**CM-09 — Only named entities enter the registry.** `DMC`
-An Entity is created only where the evidence names it. Class-level and unknown endpoints are expressed inline on the Leg and receive no registry identity. This prevents a registry of invented counterparties.
-
-**CM-10 — Represent the legal entity separately from the Object.** `CI`
-Where a Vehicle corresponds to, contains or is operated by a legal entity, record `vehicle_entity` (the legal counterparty on its Legs) and `operating_entity` (manager/sponsor). Either may be `null`.
-*Worked case:* `F-10` — the bond has no separate legal entity, so `vehicle_entity: EN-IBRD` with a note. This is recorded explicitly rather than resolved by using the Object as an endpoint.
-
-**CM-11 — Two Objects may share one Entity.** `DMC`
-`F-128#carlshead` and `F-128#TPUT` both transact through `EN-TPUT`. The Object association carries the economic locus; the Entity carries the legal counterparty. The Data Model must permit this.
-
-**CM-12 — Roles are never stored on Entities.** `CI`
-D1. The same institution is investor on one Leg, Payer on another. `intermediary` on a Leg is a role on that Leg, and under E2 an intermediary is never the Payer.
+**CM-11 — Record which condition blocks, and whether it is research or methodology.** `DAR`
+"Fails B2.1 for want of a financing structure" and "B2.2 unresolved pending a source re-read" are different situations.
 
 ---
 
-## 4. Entity class vs named Entity
+## 4. Object boundary
 
-**CM-13 — Naming an evidenced counterparty is not manufacturing granularity.** `DMC`
-D5 forbids manufacturing detail the sources do not support. It does not require discarding names the sources do supply. Where several counterparties are named, create one Leg each with `value: null` amounts, rather than one class Leg that loses the names.
-*Worked cases:* `F-04` — four named investors became four Legs with null amounts (v1 had one class Leg). `F-114` — three named winners became three Legs, each carrying its own evidenced clearing price.
+**CM-12 — D2 places an Object where an external counterparty transacts AT A DISTINCT STRUCTURE.** `DMC`
+An asset or activity inside a vehicle, with no capital and no separate legal counterparty, is not a separate Object.
+*v3 correction:* Pilot v2 split `F-128` into a habitat-bank Object and a trust Object. Every Leg endpoint was already the trust. Merged into one Object — the trust — with the habitat bank as a designated allocation and a Nature activity within it.
 
-**CM-14 — `class_identified` requires the class to be *constituted* by evidence.** `DMC`
-A class evidenced by a statutory duty ("developers subject to the BNG duty in England") qualifies. A class asserted by an interested party does not automatically qualify.
-*Unresolved edge:* `F-108`'s beneficiary class is named by the sponsor while the record itself calls the contracts thinly evidenced. Coded `class_identified` with `class_confidence: low` and a note. **The boundary needs a rule.** `UMI`
+**CM-13 — Economic analysis stops at the Object boundary.** `DMC`
+> Economic analysis stops at the economically relevant Object boundary unless a lower-level relationship is itself represented and evidenced as a relevant canonical Object or relationship.
 
-**CM-15 — Do not aggregate a class where per-counterparty evidence exists.** `DMC`
-Corollary of CM-13. `F-114`'s BNDES financing goes to a class ("auction winners") precisely because the record does not state that each winner received financing.
+A credit fund's revenue source is `credit_service`, not its borrowers' operating sales, commodity sales or their customers' payments. Otherwise Follow the Money becomes an unlimited incidence chain.
+*Consistency:* D2, D3 (no automatic transitive look-through), E2 by analogy, P-03.
+*Worked case:* `F-134`. v2 coded `conventional_operating_revenue` — that was the look-through.
 
----
+**CM-14 — D4 is not generic look-through.** `CI`
+D4 permits a cross-level relationship where contractual terms **at one level explicitly reference** Nature activity or performance **at another**, and the relationship is necessary to establish qualification or represent the qualifying economics, limited to exactly the evidenced cross-level fact. "Necessary to make the Object qualify" is not the test.
+*v3 correction:* `F-116` imported beneficiary agreements and a public cost-share from a lower-level record. There is no evidenced cross-level contractual reference; the terms and the Nature activity sit at the same level. Removed to `cross_level_observations`; qualification fell to unresolved. **A record-level outcome, not a model defect.**
+*Permitted case:* `F-10` — the bond's own terms explicitly reference CRUs generated at project level. Representation is limited to that fact.
 
-## 5. Leg creation
-
-**CM-16 — Every Leg is Entity → Entity, associated with an Object.** `CI`
-C2/D1. An Object is never an endpoint. Validation R4.
-
-**CM-17 — Create a Leg only for the four representational purposes.** `CI`
-Sources of capital; the qualifying Nature economics; economically material revenue/return sources; risk relationships needed to understand the structure. Plus, in v2, capital deployment and qualifying contractual terms. **Not** costs, fees, opex or internal transfers (C5).
-*Constitutional consequence to keep visible:* because no complete profit-and-loss is reconstructed, **commercial viability is structurally outside what this model can establish**. That is a model boundary, not a research gap.
-
-**CM-18 — A Leg with no amount is a complete Leg.** `CI`
-D5. Absence of an amount is not incompleteness.
-
-**CM-19 — Third-party Legs need no exception.** `DMC`
-Where neither endpoint is the Object's own entity, set `third_party_leg: true`. This is the normal shape of a Mechanism's economics and requires no special-casing.
-
-**CM-20 — An allocation is not a Leg.** `CI`
-B7. A designated Nature allocation is an attribute of a structure or an amount. `F-121`'s ≥70%-to-project-holders rule is recorded as `allocation_rule` on the deployment Leg, not as a separate flow.
-
-**CM-21 — A market label is never a Leg.** `CI`
-D6. A Nature-Market relationship is typed and associated; it never generates a synthetic payment.
-
-**CM-22 — Deployment Legs carry no Payer.** `DMC`
-A use of capital is not a Nature payment borne by an upstream actor. `payer_state: not_applicable`, with the basis stated. The Payer question attaches to the revenue side (E1/E2).
+**CM-15 — Multiplicity in both directions.** `DMC`
+One legacy record may yield several Objects, one Object, or none. Lineage back to the legacy record is always preserved.
 
 ---
 
-## 6. Nature Relationship
+## 5. Entity resolution and classes
 
-**CM-23 — The four states, and what decides them.** `CI`
-`existence` — the Nature-related asset, activity, outcome or obligation is itself the object of the relationship. `terms` — Nature affects the contractual or financial terms but the payment is not for a Nature object. `none` — part of a qualifying Object's economics, not itself Nature-related. `unclear` — evidence does not support reliable classification.
+**CM-16 — Only named entities enter the registry.** `DMC`
+**CM-17 — Represent the legal entity separately from the Object.** `CI`
+**CM-18 — Two Objects may share one Entity.** `DMC`
+**CM-19 — Roles are never stored on Entities.** `CI` (D1). An `intermediary` on a Leg is never the Payer (E2).
 
-**CM-24 — Conventional revenue stays `none` inside a qualifying Object.** `CI`
-B4/B5. Timber, agricultural, tourism and ordinary commercial revenue do not become Nature revenue by sitting inside a qualifying Vehicle. Validation R6 forbids `existence` on a conventional engine.
+**CM-20 — Four levels of counterparty knowledge.** `DMC` (resolves v2's UMI CM-14)
 
-**CM-25 — A certification or sustainability attribute creates neither a Leg nor `terms`.** `CI`
-B8. Where an attribute affects price, eligibility or market access, record it as a Leg `attribute` with its B8 treatment stated. Create a separate `existence` Leg only where evidence separates an identifiable payment component whose object is the attribute itself.
-*Worked case:* `F-97` — FSC Verified Impact for Biodiversity Conservation with an asserted ~30% market premium yields `has_biodiversity_payment: false`, `payment_object: carbon_outcome`, no biodiversity Leg. **A model returning `true` here is wrong**, and the error would propagate straight into a published finding about biodiversity buyers (H3).
+| Level | Test |
+|---|---|
+| `identified` | a named Entity independently evidenced in the relationship |
+| `class_identified` | **independent evidence establishes that members of the class actually participate**; mandatory `class_basis` |
+| asserted / target class | a sponsor or interested party claims intended buyers, payers or investors, without independent evidence → endpoint is `unknown`, the claim is recorded in `asserted_classes` |
+| `unknown` | evidence does not establish identity or class |
 
-**CM-26 — `none` and `unclear` are not the same and must never be merged for display.** `CI`
-F7.5.
+A statutory duty constitutes a class (`F-128`: developers under the BNG duty). A published private standard constitutes a class (`F-07`: companies under RSPO remediation obligations). A sponsor's target list does not (`F-108`).
+**The `class_confidence` stopgap is forbidden** and is a validation error. It hid the distinction rather than expressing it.
 
-**CM-27 — Do not decide qualification through the Leg block.** `DMC`
-Where B2.3 or B2.2 is unresolved, the corresponding Leg is `unclear`, not `existence`. Coding `existence` would settle qualification through the back door.
-*Worked case:* `F-108`.
-*Gap:* this is currently discipline, not enforcement. Nothing prevents the qualification block and the Leg block contradicting each other. **Proposed as a validation rule.** `UMI`
-
----
-
-## 7. Capital Provider vs Payer
-
-**CM-28 — Capital Provider is the `from_entity` of `capital_in` Legs, never an Object field.** `DMC`
-An Object may have several providers with different types, expectations and realisation states. The Explorer's "who provides capital" answer is a derived aggregation with its own missingness.
-
-**CM-29 — Capital provision and Payer identity are distinct, and coincide only under E5.** `CI`
-C6/E5. Where capital is provided with **no return expectation** and directly funds the qualifying Nature purpose, the provider constitutes the Payer.
-*Worked cases:* `F-121` (mécénat contributors), `F-116-L3` (USFS cost-share). Both are `capital_in` Legs with `nature_relationship: existence` and a full payer block.
-
-**CM-30 — Never infer Payer from Capital Provider.** `CI`
-E1/C6.
-
-**CM-31 — Capital type is a list; `blended` is derived, never coded.** `DMC`
-The dimensions are not mutually exclusive: concessional debt is both; a junior tranche is both equity-like and first-loss. An Object is blended where its `capital_in` Legs carry more than one return expectation.
-*Pilot outcome:* blendedness could not be derived for a single Object, because return expectation is `unresolved` on 14 of 17 `capital_in` Legs. Legacy `capital: blended` sits on 54 of 134 corpus records and asserts what the corpus does not carry.
-
-**CM-32 — Return expectation requires evidence, not vehicle type.** `CI`
-A classification must rest on documented terms, a documented return target, instrument mechanics that establish the return, or equivalent. Where derived, record the derivation basis. Otherwise `unresolved`.
-*Forbidden inferences, all of which Pilot v1 made:* "it is called a fund, therefore market"; "it is a bond, therefore market"; "the sponsor is private equity, therefore market"; "the investor is a DFI, therefore concessional"; "the tranche is junior, therefore concessional".
-*Pilot outcome:* `market` appears **zero** times across 17 `capital_in` Legs. The only evidenced `concessional` is `F-114`'s BNDES loan, established from the terms (~1% p.a., 25 years, 5-year grace).
+**CM-21 — Naming an evidenced counterparty is not manufacturing granularity; asserting an unevidenced amount is.** `DMC`
+`F-04`'s four named investors are four Legs with null amounts; `F-114`'s three named winners are three Legs each with its own clearing price.
 
 ---
 
-## 8. Revenue and economic-engine coding
+## 6. Leg creation and qualification-support representation
 
-**CM-33 — The engine is the source of the cash; `instrument_form` is the mechanics.** `DMC`
-Where the two differ, record both. A credit fund's engine is its borrowers' conventional operating economics; its `instrument_form` is `interest_and_principal`. Classifying the engine as "interest" would attribute the borrowers' economics to the Object, which D3 forbids.
-*Worked case:* `F-134`.
+**CM-22 — Every Leg is Entity → Entity, associated with an Object.** `CI` (R4)
+**CM-23 — Create a Leg only for the representational purposes in C5**, plus deployment and qualifying contractual terms. Not costs, fees, opex or internal transfers. *Consequence to keep visible:* commercial viability is structurally outside what the model can establish.
+**CM-24 — A Leg with no amount is a complete Leg.** `CI` (D5)
+**CM-25 — Third-party Legs need no exception.** `DMC` (`third_party_leg: true`)
+**CM-26 — An allocation is not a Leg.** `CI` (B7) — `designated_allocation` on the Object, or `allocation_rule` on a deployment Leg.
+**CM-27 — A market label is never a Leg.** `CI` (D6)
 
-**CM-34 — Choose the engine by the object of the payment.** `DMC`
-**Exception:** for non-return funding, the funding itself is the engine.
-*Consequences:* a carbon credit bought by a state-owned enterprise is `carbon_payment` with a public payer — **not** `public_funding` (`F-114`). A public cost-share with no return expectation is `public_funding` (`F-116`). An identical credit sold to a corporate and to a government must land in the same engine, or RQ3 becomes untestable.
-
-**CM-35 — Multiple engines are multiple relationships. `mixed` is never authored.** `CI`
-`mixed_economics` is derived from more than one engine. Legacy `nature_thesis: mixed` (29 of 134 corpus records) is unfalsifiable and hides how many sources exist.
-
-**CM-36 — No separate habitat/mitigation engine.** `DMC`
-A compliance biodiversity payment is `biodiversity_payment` + `payment_driver: obligation` + `mechanism_creates_or_organises_revenue_source`. A separate engine would encode the regulated character three times and make voluntary and compliance biodiversity payments incomparable — the comparison RQ2 and RQ3 require.
-
-**CM-37 — Add an engine value when the evidence exercises it, not before.** `DMC`
-`asset_appreciation` and `fee_revenue` are plausible for `F-37` and `F-122` and are not evidenced. They are not in the vocabulary.
+**CM-28 — Qualification may be supported by something other than a Leg.** `DMC`
+Where a Leg is not the appropriate representation — a designated allocation, a contractual term — the support is referenced directly. `F-128` qualifies through a designated allocation plus a unit-sale relationship plus a covenant.
 
 ---
 
-## 9. Investor-return coding
+## 7. Nature Relationship
 
-**CM-38 — `investor_return_form` sits on `capital_return` Legs and describes what the investor receives.** `DMC`
-It is not the Object's revenue and not the instrument's mechanics. `F-134`'s LPs receive `fund_distribution` even though the fund receives interest.
-
-**CM-39 — `no_financial_return` is derived from the capital side.** `DAR`
-Where every `capital_in` Leg carries `return_expectation: none`, the Object's investor return is `no_financial_return`. Derived, not asserted.
-*Worked case:* `F-121`.
-
-**CM-40 — Absence of a capital-side record is `unresolved`, not `no_financial_return`.** `CI`
-F7.5. `F-97` and `F-128#TPUT` are `unresolved`.
+**CM-29 — The four states.** `CI`
+**CM-30 — Conventional revenue stays `none` inside a qualifying Object.** `CI` (B4/B5, R6)
+**CM-31 — A certification or sustainability attribute creates neither a Leg nor `terms`.** `CI` (B8)
+*Worked case:* `F-97` — FSC Verified Impact plus a ~30% market premium yields no biodiversity payment and `payment_object: carbon_outcome`. Preserved even though the record left the Object population.
+**CM-32 — `none` and `unclear` are never merged for display.** `CI` (F7.5)
+**CM-33 — Do not decide qualification through the Leg block.** `DMC`
+Where B2.2 or B2.3 is unresolved, the corresponding relationship is `unclear`, not `existence`. Now backed by R13 (`independent_evidence_basis`) and R2b.
 
 ---
 
-## 10. Return attribution
+## 8. Capital Provider vs Payer
 
-**CM-41 — Attribution sits per investor-return form, not per Object.** `DMC`
-One Object may have two return forms with different attribution states.
-*Worked case:* `F-10` — fixed coupon `supported_by_general_vehicle_economics` (issuer credit, outside the Object boundary); variable coupon `unresolved`.
+**CM-34 — Capital Provider is the `from_entity` of `capital_in` Legs, never an Object field.** `DMC`
+**CM-35 — Capital provision and Payer identity coincide only under E5.** `CI`
+**CM-36 — Never infer Payer from Capital Provider.** `CI`
+**CM-37 — Capital type is a list.** `DMC`
 
-**CM-42 — `attributable_to_multiple_engines_allocation_undisclosed` is a complete answer.** `CI`
-It is not a data gap. F7.7 forbids the percentage that would appear to fill it.
-*Worked case:* `F-37` — engines timber + carbon; investor return fund distribution; relative contribution undisclosed. That is the answer.
+**CM-38 — `blended` is not a canonical or derived classification.** `DMC` (v3, replaces v2's CM-31 derivation)
+The Constitution requires concessional capital to remain distinguishable but defines no canonical blended-finance test. Preserve individual capital Legs, Capital Provider, capital type, return expectation and concessionality evidence. Legacy `capital: blended` is lineage only. Any blended-finance analysis requires an explicit analytical protocol.
 
-**CM-43 — Never manufacture percentages or causal attribution.** `CI`
-F7.7, D5.
-
-**CM-44 — Confidence on an attribution entry describes the state, not the allocation.** `DMC`
-`F-37`'s attribution carries `confidence: high` — high confidence that the state is `multiple engines, allocation undisclosed`. It asserts nothing about proportions.
-
-**CM-45 — `return_source_traceable` is internal only.** `DMC`
-A data-quality and coverage concept for QA. It does not appear on the Object and must not appear in the Explorer. (Pilot v1 proposed it as a public Product field; Product HQ withdrew that.)
+**CM-39 — Return expectation requires evidence, not vehicle type.** `CI`
+Forbidden inferences: "it is called a fund/bond, therefore market"; "the sponsor is PE, therefore market"; "the investor is a DFI, therefore concessional"; "the tranche is junior, therefore concessional".
+*Pilot:* `market` appears zero times across 15 `capital_in` Legs. The single evidenced `concessional` comes from loan terms (`F-114`: ~1% p.a., 25 years, 5-year grace).
 
 ---
 
-## 11. Lifecycle
+## 9. Deployment and Payer
 
-**CM-46 — Five independent dimensions; no master enum.** `CI`
-`existence`, `capital_formation`, `operation`, `closure`, `investor_accessibility`. A Vehicle may be operating, closed to new investors, and still generating realised cashflows.
-*Worked case:* `F-108` is raising, deploying and unclosed simultaneously.
+**CM-40 — Deployment Payer treatment follows economic substance.** `DMC` (v3, replaces v2's blanket rule; R15)
 
-**CM-47 — Absence of closure evidence is not `open`.** `CI`
-Use `unresolved` unless evidence establishes the state.
-*Pilot outcome:* eight v1 `closure: open` values became `unresolved`. One survives: `F-10`, from a documented maturity date in the future — a documented instrument term, not an absence.
+| `deployment_class` | Payer |
+|---|---|
+| `ordinary_return_seeking_deployment` | `not_applicable` |
+| `non_return_capital_funding_qualifying_activity` | **a Payer may exist** (E5) — the fact must not be lost because the transfer is operationally a deployment |
+| `procurement_payment_in_substance` | classified by substance as a payment; not hidden inside deployment |
+| `downstream_movement_of_identified_nature_payment` | `not_applicable` **plus a mandatory `upstream_payer_leg`** — never double-count, never create a second Payer |
 
-**CM-48 — A derived lifecycle value must record its derivation basis.** `DMC`
-Two survive in the pilot, both from instrument mechanics rather than silence: `F-37` `closed_to_new_investors` (documented final close of a closed-end fund) and `F-108` `open_to_new_investors` (evidenced fundraising, no close).
+*Worked case:* `F-121-L2` (fund → project holders) is downstream of the mécénat payment identified at `F-121-L1`.
 
-**CM-49 — `scope_of_state` where a state applies to something narrower than the Object.** `DMC`
-`F-97`'s `existence: established` applies to the operating company, not to a financing structure.
-
-**CM-50 — Product UX labels are derived downstream, never stored.** `CI`
-"Live", "Historical", "Closed", "Raising" are Product's. Any Object resolving to no bucket is shown as unresolved, not placed in the most flattering one.
+**CM-41 — F11 aggregation boundaries.** `CI`
+Where the same chain is observable at more than one point, each relationship carries `aggregation_boundary: at_entry | at_delivery` and an analysis declares one.
+*Worked chain (`F-10`):* at_entry investors → issuer $225m; at_delivery issuer → developer ~$36m. Never summed. `F-10-L5` (a purchaser paying for an outcome) is a **different** chain, also at_entry, and not additive with the principal (F7.11).
 
 ---
 
-## 12. Investor accessibility
+## 10. Economic support vs earned revenue vs investor return
 
-**CM-51 — Accessibility belongs to the level at which investors transact.** `DMC`
-`F-128#carlshead` is `not_applicable`: investors access the sibling trust, not the habitat bank. Attaching the trust's accessibility to the habitat bank would misdescribe both.
+**CM-42 — Three questions, never merged.** `CI`/`DMC`
+(A) what funds or supports the structure — `support_type`; (B) what revenues or payments the structure receives — `revenue_source`, only on `earned_revenue_or_payment`; (C) what supports return to capital providers — `investor_return` + `attribution`.
 
-**CM-52 — `not_applicable` and `closed_to_new_investors` are different facts.** `CI`
-F7.5. Four pilot Objects are `not_applicable` for four different reasons: no investor side (`F-121`, `F-114`), accessibility belongs to a sibling (`F-128#carlshead`), nothing investable exists (`F-122`). A binary renders all four identically.
+**CM-43 — A grant and earned revenue are never the same economic category.** `CI`
+`support_type` values: `earned_revenue_or_payment`, `non_return_public_funding`, `philanthropic_grant`, `other_evidenced_support`. Only earned revenue carries a `revenue_source` (validation S6). A public view must never compare a grant with earned revenue as one category.
 
----
+**CM-44 — Choose the revenue source by the object of the payment**, except for non-return funding, where the funding itself is the support. `DMC`
+A carbon credit bought by a state-owned enterprise is `carbon_payment` with a public payer, not public funding.
 
-## 13. Prospective / contracted / realised
-
-**CM-53 — Realisation is a Leg property, never an Object property.** `CI`
-E11, G3.
-
-**CM-54 — A dated contract is `contracted`, whatever its term.** `CI`
-`F-97`'s 25-year Microsoft offtake signed in 2025 is `contracted` with a 25-year term. It is **not** `operating` and **not** `continuing`. Presenting it as durable would be a methodological consequence presented as an empirical finding (F7.19).
-
-**CM-55 — `continuing` requires realised payments across at least two periods.** `CI`
-E11/G3. Not used once in the pilot.
-
-**CM-56 — `not_realised` requires positive evidence under F12.** `CI`
-Not used once in the pilot; the equivalent finding lives on the rejected candidate as a negative finding with a verification protocol.
+**CM-45 — Multiple sources are multiple relationships; `mixed` is never authored.** `CI`
+**CM-46 — No separate habitat/mitigation source.** `DMC`
+**CM-47 — Add a vocabulary value when the evidence exercises it, not before.** `DMC`
+**CM-48 — No authored Object-level support.** `DMC` (S6) — every `economic_support` entry references supporting relationships.
 
 ---
 
-## 14. Ecosystem-service payments
+## 11. Investor return and attribution
 
-**CM-57 — A payment for an ecological function can satisfy B2.3.** `CI`
-Settled. The Constitution includes ecological functions within Nature (A2) and recognises ecosystem services as Payment Objects (E7). **This is not an open Product question and must not be escalated as one.**
+**CM-49 — `investor_return_form` describes what the investor receives**, not the Object's revenue and not the instrument's mechanics. `DMC` (R14)
+**CM-50 — `no_financial_return` is derived from the capital side.** `DAR`
+**CM-51 — Absence of a capital-side record is `unresolved`, not `no_financial_return`.** `CI`
 
-**CM-58 — The coding question is evidentiary, and it has a form.** `DMC`
-Ask: *does the source establish that the counterparty is paying for an ecosystem-mediated Nature service or outcome, or merely for a generic financial or service outcome?* Record the answer in the `b2_3` basis.
-*Worked cases:* `F-116` — beneficiaries pay for forest and watershed restoration and the resulting reduction in wildfire and water-supply risk; ecosystem-mediated; `met`. `F-108` — the described object is water and resilience outcomes from catchment restoration; ecosystem-mediated; `met`. The block on `F-108` is **B2.2** (is any contract evidenced at all), not B2.3. Pilot v1 conflated the two and reported a methodological question where there was a research gap.
+**CM-52 — `attributable_to_specific_engine` requires an evidenced or instrument-mechanic link.** `CI` (v3, R9)
+> "No other engine evidenced" is not "no other engine exists."
 
-**CM-59 — `ecosystem_service_payment` and `biodiversity_payment` are separated by the object of the payment.** `DMC`
-A service flow to an identifiable beneficiary → `ecosystem_service_payment`. A biodiversity state, unit or credit → `biodiversity_payment`.
-*Edge:* `F-121` names biodiversity and carbon as the ecosystem services delivered while the payment object is conservation of high-biodiversity forest. Coded `biodiversity_payment` on the engine and `biodiversity_outcome` on the payment object, with a note. **The separator survives the pilot but is not stress-tested.** `UMI`
+Where only one source is observed and exclusivity or linkage is not established, use `supported_by_general_vehicle_economics` or `unresolved`.
+*v3 re-audit:* all three v2 specific-engine attributions (`F-134`, `F-04#MSLF2`, `F-108`) were downgraded. None survives.
+
+**CM-53 — Attribution sits per investor-return form, not per Object.** `DMC`
+`F-10`: fixed coupon `supported_by_general_vehicle_economics`; variable coupon `unresolved`.
+
+**CM-54 — `attributable_to_multiple_engines_allocation_undisclosed` is a complete answer.** `CI`
+Not a gap. F7.7 forbids the percentage that would appear to fill it.
+
+**CM-55 — Never manufacture percentages or causal allocation.** `CI`
+**CM-56 — Attribution confidence describes the state, not the allocation.** `DMC`
+**CM-57 — `return_source_traceable` is internal only.** `DMC` — a QA/coverage concept; never a public Product field.
+
+---
+
+## 12. Lifecycle, accessibility and the E11 mapping
+
+**CM-58 — Five independent dimensions; no master enum.** `CI`
+**CM-59 — Absence of closure evidence is not `open`.** `CI`
+**CM-60 — A derived lifecycle value records its derivation basis.** `DMC`
+**CM-61 — `scope_of_state` where a state applies to something narrower than the Object.** `DMC`
+**CM-62 — Product UX labels are derived downstream, never stored.** `CI`
+**CM-63 — Accessibility belongs to the level at which investors transact**, and `not_applicable` is a real state distinct from `closed_to_new_investors`. `CI`
+
+**CM-64 — E11 terminology mapping.** `DMC` (v3, §13)
+
+| Constitution E11 / G3 | Model | Definition |
+|---|---|---|
+| — | Leg `prospective` | no relationship established |
+| **contracted** | Leg `contracted` | the payment relationship is contractually established |
+| **operating** | **Object** `derived.qualifying_payment_state: operating` | ≥1 **realised qualifying** payment evidenced — an Object-level derived state |
+| — | Leg `realised` | ≥1 payment or transaction evidenced on that relationship, qualifying or not |
+| **continuing** | Leg and Object | realised across ≥2 periods |
+
+Constitutional terminology is not silently replaced: `operating` exists, as a derived Object state. A realised **deployment** does not make an Object `operating`.
+*Pilot:* two realised deployments; **no Object is `operating`**.
+
+**CM-65 — A dated contract is `contracted`, whatever its term.** `CI` (F7.19)
+**CM-66 — `not_realised` requires positive evidence under F12.** `CI`
+
+---
+
+## 13. Ecosystem-service vs biodiversity payments
+
+**CM-67 — A payment for an ecological function can satisfy B2.3.** `CI` — settled; not escalatable.
+
+**CM-68 — The separator is the object of the payment.** `DMC`
+
+| | Payment object |
+|---|---|
+| **biodiversity payment** | biodiversity as such — a biodiversity state, habitat condition, species outcome, biodiversity unit or equivalent |
+| **ecosystem-service payment** | an ecosystem-mediated service or function delivered to a beneficiary — water regulation, flood regulation, ecologically mediated wildfire-risk reduction |
+
+**CM-69 — Ecological mediation must be evidenced.** `CI`
+Generic resilience, avoided financial loss and risk reduction are **not** ecosystem-service payments unless ecological mediation is evidenced.
+*Pilot outcome:* the pilot contains **no evidenced ecosystem-service payment**. The only candidate (`F-108`) fails at B2.2 — no contract, counterparty or term — before the separator is reached, and its `revenue_source` is retained provisionally at low confidence with a flag. The separator is defined and coded; it has **not** been empirically stress-tested. `UMI` on the empirical question, `DMC` on the definition.
+
+---
+
+## 14. Payer, Payment Object, Driver, Binding
+
+**CM-70 — Payer blocks sit on `existence`, `terms` and `unclear` relationships only.** `CI` (R3)
+On `terms`: `not_applicable`, no identity (C4). **On `none`: no payer block at all** — do not create one for schema completeness.
+**CM-71 — Silence is `unknown`; `none` requires positive evidence.** `CI`
+**CM-72 — Never infer Payer from legacy `anchor`.** `CI`
+**CM-73 — E2's stopping rule is recorded where it does visible work.** `DMC`
+
+**CM-74 — Payment Object is single-valued by default.** `DMC` (v3, §14)
+Where separate payments exist for separate Nature objects, represent separate relationships. Multi-valued only where **one indivisible payment genuinely pays for several Nature objects**. One source sentence mentioning two things is not that.
+*Worked case:* `F-121` resolves to `biodiversity_outcome`; carbon is named among delivered services but no separate carbon payment is evidenced.
+
+**CM-75 — Payer Benefit is never inferred.** `CI` (v3, §15)
+Reputation, ESG benefit, strategic benefit and social licence are not inferred. Tax or fiscal treatment may be represented where evidenced. Where the working vocabulary lacks an exact value, prefer `other_evidenced` plus a verbatim evidence basis over changing the Constitution.
+*Worked case:* `F-121` → `unknown`. This is an **evidence gap, not a vocabulary gap**.
+
+**CM-76 — Time-sensitive Payer claims carry a `time_basis`.** `CI` (v3, R18, E12)
+`phase`, `effective_from` where evidenced, `relationship_state`, `payer_state`. A Payer identity is never frozen as timeless where the economics change after a trigger.
+*Worked case:* `F-10` — investors bear the exposure at issuance; after verification the payer is the purchaser or the issuer. Two phases, neither collapsed.
+Full event history is backlog, not V1.
 
 ---
 
 ## 15. Amount vs Quantity
 
-**CM-60 — A monetary Amount always carries value, currency, economic_type, basis and period.** `CI`
-F8, F10.
-
-**CM-61 — A non-monetary Quantity is never an Amount and never carries a currency.** `DMC`
-Credits, tonnes, hectares, acres, biodiversity units, trees. Validation S4.
-*Pilot outcome:* 12 quantities. Pilot v1 pushed several into `contracted_future_payment` — a monetary type carrying a unit count and no price.
-
-**CM-62 — Projections and expectations get their own types and are never aggregated with realised or committed amounts.** `DMC`
-`projected_revenue`, `expected_financing`, `expected_deployment`. Never summed with `capital_target`, `capital_committed`, `capital_raised`, `capital_deployed`, `realised_revenue`, outstanding principal or `guarantee_or_risk_exposure`.
-*Worked cases:* `F-128#carlshead` ~£17m over 10 years = `projected_revenue`; `F-116` ≥$50m = `expected_deployment`.
-*Note:* **no Constitution change is proposed.** F8's semantic principle — economically different amounts stay distinct — is preserved; these are Data Model types under it.
-
-**CM-63 — `mobilised_capital` stays distinct.** `CI`
-F8. It is not Object capital, deployed capital, allocation or payment. `F-10`'s ~$36m.
-
-**CM-64 — `value: null` is valid and means the relationship is evidenced and the amount is not.** `DMC`
-
-**CM-65 — An observed transaction price sits on the Leg that produced it.** `DMC`
-Not as free-floating market data. D6 keeps mechanism-wide observations separate from bottom-up Legs; an observed price is neither, and attaching it to its Leg is the conservative placement.
-*Worked case:* `F-114`'s three auction clearing prices.
+**CM-77 — Monetary Amounts carry value, currency, economic_type, basis, period.** `CI`
+**CM-78 — Non-monetary Quantities never carry a currency.** `DMC` (S4)
+**CM-79 — Projections and expectations get their own types and are never aggregated with realised or committed amounts.** `DMC`
+**CM-80 — `mobilised_capital` stays distinct.** `CI` (F8)
+**CM-81 — `value: null` is valid.** `DMC`
+**CM-82 — An observed transaction price sits on the Leg that produced it.** `DMC` (D6)
 
 ---
 
 ## 16. Negative findings
 
-**CM-66 — Source silence is never a negative finding.** `CI`
-F12, G4. Converting silence into "no Nature payment found" would manufacture the Payment Gap the research exists to measure.
-*Worked case:* `F-122` has no evidenced transaction and records **no** negative finding.
-
-**CM-67 — A negative finding requires a protocol.** `CI`
-Record `what_was_checked`, `result`, `verification` (protocol, sources, as_of) and `uncertainty`.
-*Worked case:* `F-118` — a named trade source affirmatively confirms non-issuance, corroborated by the programme's own reports containing only illustrative examples, dated 2026-07-12.
-
-**CM-68 — Never create synthetic Legs representing an absence.** `CI`
-A structure that was never established has **zero Legs**. Creating prospective Legs would put a non-existent payment into any aggregate over prospective Legs.
-
-**CM-69 — Rejected candidates leave the Object space but stay traceable.** `CI`
-B10. They carry the rejection rule, basis, date, B2 assessment at rejection and any negative findings, and are excluded from every Object count and every Explorer view. Rejection is not a negative judgement about environmental quality or financial relevance.
+**CM-83 — Source silence is never a negative finding.** `CI` (F12, G4)
+**CM-84 — A negative finding requires a protocol**: what was checked, result, verification (protocol, sources, as_of), uncertainty. `CI`
+**CM-85 — Never create synthetic negative Legs.** `CI`
+**CM-86 — Rejected candidates leave the Object space but stay traceable.** `CI` (B10)
+Two dispositions: `rejected_no_entity_retained` and `entity_retained_leaves_object_population` (P-05 cases).
 
 ---
 
-## 17. Evidence granularity
+## 17. Evidence linkage and confidence
 
-**CM-70 — Record linkage honestly.** `CI`
-`explicit` where the record identifies which source supports the observation; `record_level_only` where it does not; `derived` for classifications produced by applying the model; `absent` where the record asserts something with no identifiable source support.
-*Pilot outcome:* 130 of 159 pointers are `record_level_only`. The legacy corpus has record-level sources only, and observation-level provenance cannot be reconstructed from it.
+**CM-87 — Record linkage honestly.** `CI`
+**CM-88 — `record_level_only` caps confidence at `medium`.** `CI` (v3, R8 — now enforced)
+This rule existed in v2 as CM-71 and was violated 47 times in staging. Stating a rule in a manual is not the same as enforcing it; the lesson is that evidence-discipline rules need machine checks wherever they are machine-checkable.
+**CM-89 — Confidence is never raised because a classification seems obvious.** `CI`
+**CM-90 — Keep observation and interpretation apart.** `CI`
+**CM-91 — A market-level claim attached to a record is evidence about the market.** `DMC`
+**CM-92 — Legacy `confidence` is not carried to observations.** `DMC`
 
-**CM-71 — `record_level_only` caps confidence at `medium`.** `DMC`
-
-**CM-72 — Confidence is never raised because a classification seems obvious.** `CI`
-A `derived_classification` inherits at most the confidence of the evidence it derives from.
-
-**CM-73 — Keep observation and interpretation apart.** `CI`
-`explicit_fact`, `analyst_interpretation`, `derived_classification`. Legacy `mismatch` and `note` content is almost entirely `analyst_interpretation`; re-encoding it as fact would launder legacy judgement into evidence.
-
-**CM-74 — A market-level claim attached to a record is evidence about the market.** `DMC`
-`F-97`'s ~30% CCB premium is recorded with the record's own caveat that it is not Chestnut-specific, and has `effect_on_leg: none`.
-
-**CM-75 — Legacy `confidence` is not carried to observations.** `DMC`
-It is a record-level scalar. 10 corpus records are simultaneously `confidence: low` and `status: verified`; `F-114` is `high` on a single aggregator link while `F-134` is `high` on five independent sources including an EIF release.
+**CM-93 — Never describe validator output as proof that this manual was followed.** `DMC`
+The only permitted phrasing is: *"0 violations of implemented validation rules."* Most rules here are judgements about evidence and are not machine-checkable.
 
 ---
 
 ## 18. Uncertainty and null semantics
 
-**CM-76 — The four states are distinct and are never collapsed.** `CI`
-F7.5. `none` = evidence of absence. `unknown` = a fact may exist and evidence does not establish it. `not_applicable` = the question does not apply here. `unresolved` = not established by this pilot, and named in the Object's `unresolved` list.
-
-**CM-77 — Fields are not filled for completeness.** `CI`
-The legacy register's 100% formal completeness on 20 fields is the failure mode this replaces. Every Object carries a named `unresolved` list; empty fields are ambiguous, a named unresolved item is not.
-
-**CM-78 — Preserve legacy uncertainty qualifiers verbatim.** `CI`
-German and English qualifiers are not normalised into the confidence scale. `n/a` demonstrably carries at least three meanings in the corpus; `nicht belegt`, `nicht offengelegt`, `noch nicht`, `Firmenangabe`, `vermutlich` and `unklar` are not synonyms.
-
-**CM-79 — Record model pressure rather than resolving it silently.** `DMC`
-Where the model forces a choice the evidence does not support, or has no slot for evidenced content, record a `model_pressure` entry naming the pressure and the resolution taken. 14 in Pilot v2, down from 33 in v1.
+**CM-94 — `none`, `unknown`, `not_applicable`, `unresolved` are distinct and never collapsed.** `CI` (F7.5)
+**CM-95 — Fields are not filled for completeness.** `CI`
+**CM-96 — Preserve legacy uncertainty qualifiers verbatim.** `CI`
+**CM-97 — Record model pressure rather than resolving it silently.** `DMC`
 
 ---
 
 ## Index of unresolved methodological issues
 
-| Rule | Issue | Who decides |
+| Rule | Issue | Owner |
 |---|---|---|
-| CM-01 | Are `market_role: operator` records Objects? 23 of 134 corpus records. | Methodology / Product |
-| CM-14 | Where does `class_identified` end and "asserted by an interested party" begin? | Database & Schema |
-| CM-27 | Qualification block and Leg block can contradict each other; should be a validation rule. | Database & Schema |
-| CM-59 | Is `ecosystem_service_payment` genuinely distinct from `biodiversity_payment` under stress? | Database & Schema |
+| CM-02 / CM-69 | Is `F-114`'s programme a Mechanism, and are the qualifying Objects the winning suppliers? Purely evidentiary. | Methodology |
+| CM-69 | Is `ecosystem_service_payment` genuinely distinct from `biodiversity_payment`? Defined and coded; **not empirically stress-tested** — the pilot contains no evidenced ecosystem-service payment. | Database & Schema, at migration |
+| — | Does a dedicated Nature mandate constitute a B7 allocation without evidence of what is financed? (`F-134`) | Methodology |
+| — | Does a qualifying **designated allocation** pull a large generalist vehicle into the corpus, or does B7 need a scope rule? (`F-128`) | Methodology |
 
-Everything else in this manual is either a direct constitutional implementation, a Data Model convention that may be changed by engineering decision, or a derived analytical rule whose derivation is recorded on the data.
+Everything else in this manual is a direct constitutional implementation, a Product-scope implementation, a Data Model convention, or a derived analytical rule whose derivation is recorded on the data.
