@@ -76,6 +76,7 @@ Home previews the database and analysis but does not duplicate either destinatio
 
 ## Current page specifications
 
+- [Home implementation specification](HOME_IMPLEMENTATION_SPEC_V1.md) — Product-approved structural and interaction baseline for implementation
 - [Home](HOME.md)
 - [Explorer](EXPLORER.md)
 - [How It Works](HOW_IT_WORKS.md)
