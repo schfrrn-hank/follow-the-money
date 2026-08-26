@@ -4,8 +4,12 @@
 **Status:** FINDINGS — NON-CANONICAL
 **Compares:** Pilot v3 (this commit) against Pilot v2 (`f3a46ea`) and v1 (`b7516e6`)
 **Governance read:** `governance/PRODUCT_DECISIONS.md` on `main` @ `85e46f3` — P-01…P-05, including P-05 as approved 2026-08-25
-**Validation:** `database/schema/v1_pilot_validation.py` — **0 violations of implemented validation rules**
+**Validation:** the pilot validator, now `database/schema/v1_migration_gate.py` — **0 violations of implemented validation rules**
 **Produced:** 2026-08-25, branch `data/v1-minimum-model`
+
+> **Outcome — accepted 2026-08-26.** Product HQ accepted this report and the FREEZE verdict below. The Minimum V1 Model and the Coding Manual are frozen as v1.0 (**P-06**); there is no Pilot v4; the validator is a mandatory migration gate. The two open items this report handed up were decided: the B7 allocation-scope question by **P-07** (narrowest identifiable financing boundary, applied to `F-128`) and the enabler-register question by **P-08** (imported as a second immutable legacy input). The Product display questions were decided by **P-09**.
+>
+> This document is a dated record and is not revised. The file names it cites have since changed; see `database/README.md`.
 
 ## Denominator statement — binding on every number
 

@@ -1,18 +1,39 @@
-# Minimum V1 Model — Candidate Representation (v3, pre-freeze)
+# Minimum V1 Model — v1.0
 
 ```
-STATUS: PILOT CANDIDATE — NON-CANONICAL
+STATUS: FROZEN — v1.0
 ```
 
-**Version:** v3 · supersedes v2 (`f3a46ea`) and v1 (`b7516e6`)
-**Governing:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-05, read from `main` @ `85e46f3`) → this document → Coding Manual → staging
+**Version:** v1.0, frozen 2026-08-26 by Product HQ decision **P-06** on the evidence of Pilot v3
+**Supersedes:** pilot candidates v3 (`3ffa38e`), v2 (`f3a46ea`), v1 (`b7516e6`)
+**Governing:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-09) → this document → `V1_CODING_MANUAL_v1.0.md` → data
 **Tested against:** `database/staging/v1_pilot_reencoded.yaml` — 16 legacy records → 12 canonical Objects + 4 rejected/entity-only outcomes
-**Validated by:** `database/schema/v1_pilot_validation.py` — **0 violations of implemented validation rules**
-**Changes:** `database/audits/v1_pilot_v3_diff.md`
-**Not:** a Data Model, a JSON Schema, a Pydantic model, an approved vocabulary
-**Full-corpus migration NOT authorised.** No corpus-level qualified-Vehicle count may be inferred or published.
+**Enforced by:** `database/schema/v1_migration_gate.py` — mandatory migration gate (P-06)
+**Change history:** `database/audits/v1_pilot_v3_diff.md`, `database/audits/v1_pilot_v2_diff.md`
+**Not:** a Data Model, a JSON Schema, a Pydantic model, an approved public vocabulary
+**Migration of the 134-record corpus is authorised only after the QA protocol is complete (P-06).** No corpus-level qualified-structure count may be inferred, extrapolated or published from the pilot.
 
-## What v3 changed
+## Change control
+
+v1.0 is frozen. It changes only through explicit versioned change control:
+
+1. A proposed change is raised against a named Part of this document with the evidence that motivates it.
+2. A change that would alter qualification, Object boundaries, economic interpretation, evidence states or permitted claims is a **methodological** change and goes to Methodology, not to this document.
+3. A change that resolves an open Data Model convention is a **v1.x** revision recorded here with its date, its authority and what it supersedes.
+4. An **architectural contradiction** found during migration is escalated to Product HQ and Methodology. It does not authorise an in-flight model change and it does not authorise a further pilot without an explicit decision.
+
+Silent revision is not permitted. Superseded text is marked superseded, not deleted.
+
+## Decisions applied at freeze (2026-08-26)
+
+| Decision | Effect on this document |
+|---|---|
+| **P-06** V1 Model freeze | Status FROZEN; validator promoted to mandatory migration gate; no Pilot v4 |
+| **P-07** B7 allocation scope | New Part 3.1 — narrowest identifiable financing boundary; validation R19/R20; `F-128` re-encoded |
+| **P-08** Mechanism coverage | `enabler_markets_register` imported as a second immutable legacy input; Part 11 updated |
+| **P-09** Display of unresolved and entity-only outcomes | Part 16.1 — what the model must expose for the approved display direction |
+
+## What v3 changed (retained for lineage)
 
 v2 fixed the architecture. v3 fixes the *discipline* around it, on the strength of an independent red-team pass:
 
@@ -87,6 +108,51 @@ Four independently assessed conditions, each with `state ∈ {met, not_met, unre
 R2b changed two records in the pilot: `F-116` and `F-108` both had `b2_3: met` sitting above an unresolved `b2_2`.
 
 **Qualification through allocation.** `designated_allocation` (B7) is an attribute of the structure, never a Leg, and it can carry B2.2/B2.3 on its own. `F-128` qualifies through a bounded designated allocation plus directly evidenced relationships — not through a revenue Leg alone.
+
+## 3.1 Allocation scope — the narrowest identifiable financing boundary (P-07)
+
+The open question carried through Pilot v2 and v3 — *does a qualifying designated allocation pull a large generalist vehicle into the corpus?* — is settled by **P-07**:
+
+> A designated Nature allocation may establish qualification only at the narrowest identifiable financing boundary to which that allocation is economically and evidentially attributable. It does not by itself pull a broader generalist Vehicle into scope where the Nature allocation can be represented as a distinct sub-structure, sleeve, facility, programme, mandate or other bounded financing component.
+>
+> Where no narrower financing boundary is identifiable, the parent Vehicle may qualify, but the Nature allocation must remain explicitly bounded. No Vehicle-level capital, AUM, revenue or return may be attributed to Nature without separate evidence.
+
+### The boundary test
+
+Every `designated_allocation` carries an `allocation_boundary` block. The test is run and **recorded**, including when it comes out negative:
+
+```
+allocation_boundary:
+  narrower_financing_boundary: not_identifiable | identified | unresolved
+  boundary_test_basis: <what was looked for and what the evidence establishes>
+  [narrower_boundary_object_uid]        required when `identified`
+  qualifying_level: parent_vehicle | narrower_structure
+  vehicle_level_attribution_prohibited: true
+  bounded_scope_note: <what the allocation may never be read as>
+```
+
+- `identified` — the allocation is attributable to a sub-structure, sleeve, facility, programme or mandate that is itself an identifiable financing boundary. **That** structure is the Object; the parent is not pulled in by the allocation.
+- `not_identifiable` — no narrower financing boundary exists on the evidence. The parent Vehicle may qualify, and the allocation stays explicitly bounded.
+- `unresolved` — the evidence does not settle whether a narrower boundary exists. Qualification through the allocation is **not** available at the parent level until it does; the record carries the gap rather than defaulting upward.
+
+### What the rule is not
+
+It is not look-through. Finding a narrower boundary requires the same evidence as any other Object: D2 places an Object where an external counterparty transacts at a distinct structure. An asset, a site, a project or an activity with no capital of its own and no separate legal counterparty is **not** a narrower financing boundary, and the rule does not license inventing one to avoid qualifying the parent. D3, D4 and the Object-boundary stopping rule (Part 4.1) are unchanged in both directions.
+
+### The attribution prohibition
+
+Where the parent Vehicle qualifies through an allocation, no Vehicle-level capital, AUM, revenue or return may be attributed to Nature without separate evidence. This is enforced, not advised:
+
+| Rule | Statement |
+|---|---|
+| **R19** | Every `designated_allocation` carries an `allocation_boundary` with a `boundary_test_basis`; `identified` requires a resolvable `narrower_boundary_object_uid`; `unresolved` may not be used as `qualification_support` |
+| **R20** | An allocation's `monetary_amount` may only carry `economic_type: designated_allocation`, and the Object must carry no manager- or vehicle-level aggregate (AUM, manager assets, total vehicle size) as an Object amount |
+
+### Worked case — `F-128`
+
+The habitat bank is an asset and an activity: no capital of its own, and every Leg endpoint is already the trust. **No narrower financing boundary is identifiable.** The trust therefore qualifies, and the allocation stays bounded: the manager's $662bn AUM is recorded nowhere as an amount, the trust's allocation to the asset is `value: null` because it is not disclosed, and the record states in terms what the allocation may never be read as.
+
+The negative result is the precedent. A record does not have to produce a narrower structure for the test to have been run.
 
 ---
 
@@ -293,7 +359,19 @@ Same economic chain. An analysis declares **one** boundary and never sums both: 
 
 Unchanged. Typed relationship, never a Leg, never an assumption of canonical Mechanism status: `mechanism_creates_or_organises_revenue_source`, `qualifying_payment_occurs_through_mechanism`, `mechanism_affects_contractual_terms`, `contextual_enabling_only`, `unclear`. `affected_legs` bounds the claim.
 
-Pilot: 9 entries on 8 Objects; `canonical_status` is `unresolved` on 8 and `not_a_mechanism` on 1. **Zero confirmed canonical Mechanisms** — the enabler register is outside this repository and `enabler_ref` is not evidence.
+Pilot: 9 entries on 8 Objects; `canonical_status` is `unresolved` on 8 and `not_a_mechanism` on 1. **Zero confirmed canonical Mechanisms across three pilots** — consistently an evidence gap, not a model defect: the Mechanism path encodes end to end with no architectural change.
+
+## 11.1 The enabler-markets import (P-08)
+
+The reason the pilot could not confirm a Mechanism is that the Mechanism population was never in the migrated corpus. `database/legacy/enabler_markets_register.yaml.md` is now imported as a **second immutable legacy input**, on the same terms as the funds register: never modified in place, and its fields govern nothing.
+
+Three constraints follow, and none of them is optional:
+
+1. **Candidacy is not qualification.** An imported record enters the Object population only where canonical B1/B2 are satisfied on evidence. B1's rule-system requirement — repeatability, a rule set, governance — is not weakened to produce a positive result (CM-02a).
+2. **`enabler_ref` remains lineage.** A cross-reference from a funds record to an enabler record is not evidence of canonical Mechanism status, and `canonical_status` does not become `confirmed` because the referenced record now exists in the repository.
+3. **The register is a documented register, not a census.** Its coverage boundary must be stated wherever its contents are counted or displayed.
+
+`nature_market_relationships` is unchanged: it is a typed relationship, never a Leg, and it never assumes canonical Mechanism status on either side.
 
 ---
 
@@ -327,19 +405,36 @@ Pilot: 176 pointers — `record_level_only` 137 (78%), `explicit` 28, `absent` 1
 
 ---
 
-# Part 15 — Validation rules
+# Part 15 — Validation and the migration gate
 
-18 semantic rules plus 6 structural checks, in `database/schema/v1_pilot_validation.py`.
+20 semantic rules plus 7 structural checks, in `database/schema/v1_migration_gate.py`.
 
 **0 violations of implemented validation rules.**
 
-That statement means exactly what it says. It is **not** evidence that the Coding Manual was followed: most Coding Manual rules are judgements about evidence and are not machine-checkable. The validator's own docstring says so.
+That statement means exactly what it says. It is **not** evidence that the Coding Manual was followed: most Coding Manual rules are judgements about evidence and are not machine-checkable. The gate's own docstring says so, and CM-93 fixes the permitted phrasing.
 
-Rules that changed the data during this pilot, rather than merely confirming it: R2b (2 records), R8 (47 pointers), R9 (3 attributions), R10 (1 qualification support), R13 (basis added to every `existence` relationship), R15 (deployment classes), R17 (derivation bases), R18 (7 time bases).
+**Under P-06 the gate is mandatory.** No record enters canonical data without passing it. It exits non-zero on any violation, takes any candidate file rather than the pilot file alone, and is run per batch as specified in `database/migrations/V1_MIGRATION_QA_PROTOCOL.md`. Passing the gate is a precondition for publication, never a quality claim: a record can satisfy every machine-checkable rule and still be wrong about its evidence.
+
+Rules that changed the data during the pilots, rather than merely confirming it: R2b (2 records), R8 (47 pointers), R9 (3 attributions), R10 (1 qualification support), R13 (basis added to every `existence` relationship), R15 (deployment classes), R17 (derivation bases), R18 (7 time bases), R19/R20 (1 allocation, at freeze).
 
 ---
 
-# Part 16 — What this candidate still does not do
+# Part 16 — Boundaries of v1.0
+
+## 16.1 What the model must expose for the approved display direction (P-09)
+
+P-09 governs presentation, not qualification. But it is only implementable if the data carries the states it asks the product to render, so v1.0 records what must survive into generated public data:
+
+| P-09 requirement | What the model must expose |
+|---|---|
+| `unresolved` renders as **`Not established`**, never an empty cell | `unresolved` is a stored state, distinct from `none`, `unknown` and `not_applicable` (CM-94, F7.5). It is never written as a null and never normalised away in generation. |
+| the missing evidentiary element is exposed where useful | the `basis` / `*_basis` field on the unresolved element, and the record's `unresolved` list |
+| P-05 entity-only outcomes stay discoverable | `rejected_candidates` with `disposition`, the rejection rule, and the B2 assessment at rejection (S5) — these must reach generated public data, not stop at staging |
+| `No distinct financing structure established.` | the rejection rule on an `entity_retained_leaves_object_population` disposition supports exactly this sentence and no stronger one |
+
+The display copy itself is Website & UX's. What the model owes it is that the distinction is still there to render.
+
+## 16.2 What v1.0 still does not do
 
 - No JSON Schema, Pydantic, types, cardinality or null semantics.
 - No entity deduplication, aliasing or entity-level history.

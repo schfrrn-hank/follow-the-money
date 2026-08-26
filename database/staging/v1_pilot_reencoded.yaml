@@ -3,16 +3,21 @@
 # NON-CANONICAL PILOT DATA — DO NOT PUBLISH
 # =============================================================================
 #
-# Artefact:      V1 minimum-model pilot re-encoding — PILOT v3 (final pre-freeze)
+# Artefact:      V1 minimum-model pilot re-encoding — PILOT v3 + freeze corrections
 # Status:        STAGING. Not canonical. Not a migration. Not a source of truth.
 # Supersedes:    Pilot v2 (commit f3a46ea). Pilot v1 (commit b7516e6).
-# Model:         database/schema/minimum_v1_model_candidate.md  (v3)
-# Coding rules:  database/schema/v1_coding_manual_candidate.md  (v3)
+# Model:         database/schema/MINIMUM_V1_MODEL_v1.0.md      (FROZEN v1.0)
+# Coding rules:  database/schema/V1_CODING_MANUAL_v1.0.md      (FROZEN v1.0)
 # Changes:       database/audits/v1_pilot_v3_diff.md
-# Validation:    database/schema/v1_pilot_validation.py
-# Legacy input:  database/legacy/nature_funds_register.yaml.md  (immutable; unmodified)
-# Governance:    governance/PRODUCT_DECISIONS.md on main @ 85e46f3 — P-01..P-05
+# Gate:          database/schema/v1_migration_gate.py          (mandatory, P-06)
+# Legacy input:  database/legacy/nature_funds_register.yaml.md      (immutable; unmodified)
+#                database/legacy/enabler_markets_register.yaml.md   (immutable; imported P-08,
+#                                                                    NOT exercised by this pilot)
+# Governance:    governance/PRODUCT_DECISIONS.md — P-01..P-09
 # Produced:      2026-08-25, branch data/v1-minimum-model
+# Amended:       2026-08-26 — P-07 applied to F-128 (allocation_boundary). This is the
+#                freeze-decision application, NOT a Pilot v4: no other record changed,
+#                no counts changed, and the architecture was not reopened.
 #
 # Full-corpus migration NOT authorised. No qualified-Vehicle count for the
 # 134-record corpus may be inferred, extrapolated or published from this file.
@@ -1044,13 +1049,13 @@ objects:
       basis: "The trust receives the unit payments and organises the habitat creation. Obligated developers are on the paying side and do not enter (A4)."
       evidence: [{source_ref: record_level, linkage: record_level_only, statement: derived_classification, confidence: medium}]
     qualification: qualifies
-    qualification_caveat: >-
-      OPEN METHODOLOGICAL QUESTION, recorded not resolved: qualification here rests on a bounded
-      allocation inside a large generalist vehicle. Whether a qualifying allocation should pull the
-      whole trust into the corpus, or whether the Constitution needs an allocation-scope rule, is a
-      methodological decision. B7's own requirement that the allocation stay analytically distinct
-      from capital flows is applied below, which is why the Object carries no trust-level capital
-      figure.
+    qualification_basis: >-
+      RESOLVED AT FREEZE by P-07 (2026-08-26). Qualification rests on a bounded designated
+      allocation inside a large generalist vehicle. The open question carried through Pilot v2 and
+      v3 — whether such an allocation pulls the whole trust into the corpus — is settled by the
+      narrowest-identifiable-financing-boundary rule. The boundary test is recorded in
+      `designated_allocation.allocation_boundary` and returns `not_identifiable`: the parent
+      Vehicle therefore qualifies, and the allocation stays explicitly bounded.
 
   designated_allocation:
     allocation_id: F-128-ALLOC
@@ -1058,11 +1063,28 @@ objects:
     basis: "B7 — an attribute of the financing structure, NOT a Leg and NOT a Nature Relationship."
     what_is_allocated: "Acquisition of a 198 ha site and conversion of 365 acres into a BNG habitat bank under a 30-year Conservation Covenant"
     nature_object: "habitat creation and maintenance"
-    monetary_amount: {economic_type: designated_allocation, value: null, note: "Purchase price not published; the trust's allocation to this asset is not disclosed."}
-    scope_note: >-
-      The manager's $662bn AUM is explicitly NOT the trust's volume and is not recorded as an
-      amount anywhere in this Object. The allocation must never be read as, or aggregated with,
-      trust or manager capital.
+    monetary_amount: {economic_type: designated_allocation, value: null, note: "Purchase price not published; the trust's allocation to this asset is not disclosed. Not substituted with any trust- or manager-level figure (CM-28c)."}
+    allocation_boundary:
+      rule: "P-07 — narrowest identifiable financing boundary (CM-28a)."
+      narrower_financing_boundary: not_identifiable
+      boundary_test_basis: >-
+        Tested for a sub-structure, sleeve, facility, programme or mandate to which this allocation
+        is economically and evidentially attributable. None is identifiable. The habitat bank is an
+        asset and an activity: it holds no capital of its own, no external counterparty transacts at
+        it as a distinct structure, and every Leg endpoint of this record is already EN-TPUT — the
+        unit purchasers pay the trust, the covenant binds the trust, the site was acquired by the
+        trust. Under D2 and CM-28b that is not a financing boundary, and CM-28b forbids inventing
+        one to avoid qualifying the parent.
+      qualifying_level: parent_vehicle
+      vehicle_level_attribution_prohibited: true
+      bounded_scope_note: >-
+        The manager's $662bn AUM is explicitly NOT the trust's volume and is recorded as an amount
+        nowhere in this Object. Neither the allocation nor this Object's qualification may be read
+        as, aggregated with, or presented as evidence of trust or manager capital, AUM, revenue or
+        return. The trust's own size is unevidenced and stays unresolved; the agricultural revenue
+        on the remaining land is conventional (F-128-L2, nature_relationship: none) and is not
+        Nature-attributed by the allocation.
+      evidence: [{source_ref: S1, linkage: record_level_only, statement: derived_classification, confidence: medium}]
     evidence: [{source_ref: S1, linkage: record_level_only, statement: explicit_fact, confidence: medium}]
 
   lifecycle:
@@ -1179,13 +1201,17 @@ objects:
     - {value: 365, unit: "acres", quantity_type: area_under_covenant}
 
   nature_market_relationships:
-    - {market_ref: "UK Biodiversity Net Gain (Environment Act 2021); legacy enabler key E-02",
-       canonical_status: unresolved,
-       canonical_status_note: "The legacy enabler register is outside this repository. `enabler_ref` alone is not evidence of canonical Mechanism status.",
-       relationship_type: mechanism_creates_or_organises_revenue_source,
-       relationship_basis: "Without the statutory duty there is no buyer for an off-site biodiversity unit.",
-       affected_legs: [F-128-L1],
-       evidence: [{source_ref: S1, linkage: record_level_only, statement: explicit_fact, confidence: medium}]}
+    - market_ref: "UK Biodiversity Net Gain (Environment Act 2021); legacy enabler key E-02"
+      canonical_status: unresolved
+      canonical_status_note: >-
+        Still `unresolved` after the P-08 import. The enabler register is now a second immutable
+        legacy input (E-02 = UK Biodiversity Net Gain), but CM-03b/CM-03c govern: import is
+        candidacy, not qualification, and `enabler_ref` is lineage, not evidence. What would
+        settle this is evidence of a rule system, repeatability and governance under B1.
+      relationship_type: mechanism_creates_or_organises_revenue_source
+      relationship_basis: "Without the statutory duty there is no buyer for an off-site biodiversity unit."
+      affected_legs: [F-128-L1]
+      evidence: [{source_ref: S1, linkage: record_level_only, statement: explicit_fact, confidence: medium}]
 
   derived:
     has_nature_payment: true
@@ -1206,6 +1232,14 @@ objects:
     - "New `designated_allocation` block (B7) — an attribute, not a Leg."
     - "9 + 3 record_level_only + high pointers downgraded to medium (§4)."
     - "payer time_basis added (§12)."
+
+  freeze_changes:
+    - "P-07 APPLIED (2026-08-26). New `allocation_boundary` block: the narrowest-identifiable-financing-boundary test is run and recorded. Result `not_identifiable` — the habitat bank holds no capital and no external counterparty transacts at it as a distinct structure, so it is not a financing boundary (CM-28a, CM-28b)."
+    - "`qualification_caveat` replaced by `qualification_basis`. The open methodological question is closed by P-07, not merely restated."
+    - "`scope_note` promoted into `allocation_boundary.bounded_scope_note` and widened from an AUM caveat to the full P-07 attribution prohibition, including the conventional agricultural revenue on F-128-L2."
+    - "`monetary_amount.note` states that no trust- or manager-level figure is substituted for the undisclosed allocation (CM-28c)."
+    - "nature_market_relationships canonical_status_note updated for the P-08 import: E-02 now exists as legacy input and the status is STILL `unresolved` (CM-03c)."
+    - "Qualification verdict UNCHANGED (`qualifies`). Object count, Leg count, amounts and evidence pointers unchanged."
 
 # =============================================================================
 - object_uid: "F-114"

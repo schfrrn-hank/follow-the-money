@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
 """
-V1 Minimum Model — candidate validation rules (Pilot v3)
+V1 Migration Gate — mandatory validation for the frozen Minimum V1 Model
 
-STATUS: PILOT CANDIDATE — NON-CANONICAL.
-Candidate rules proposed alongside database/schema/minimum_v1_model_candidate.md.
-Not a production validator and not a definition of the canonical model.
+STATUS: MANDATORY GATE (Product Decision P-06, 2026-08-26).
+Enforces the machine-checkable rules of:
+    database/schema/MINIMUM_V1_MODEL_v1.0.md   (FROZEN v1.0)
+    database/schema/V1_CODING_MANUAL_v1.0.md   (FROZEN v1.0)
 
-Run:  python3 database/schema/v1_pilot_validation.py      (exit 0 = no violations)
+No record enters canonical data (database/source/) without a clean run.
+Run it per batch as specified in database/migrations/V1_MIGRATION_QA_PROTOCOL.md.
+
+Run:  python3 database/schema/v1_migration_gate.py [FILE ...]
+      Defaults to the pilot staging file when no path is given.
+Exit: 0 = no violations · 1 = violations found · 2 = the file could not be read
 
 IMPORTANT ON REPORTING
     A clean run means exactly: "0 violations of implemented validation rules."
-    It is NOT evidence that the Coding Manual was followed. Most Coding Manual
-    rules are judgements about evidence and are not machine-checkable.
+    It is NOT evidence that the Coding Manual was followed, and it is NOT a
+    quality claim. Most Coding Manual rules are judgements about evidence and
+    are not machine-checkable; a record can pass every rule here and still be
+    wrong about its evidence. CM-93 fixes the permitted phrasing.
+    Passing this gate is a precondition for publication, never a warrant for it.
 
 Rules implemented
   R1   qualification: qualifies requires all four B2 conditions met, and the
@@ -48,6 +57,15 @@ Rules implemented
   R17  material derived states expose a derivation basis              (v3, §10)
   R18  a payer block with a time-sensitive claim carries a time_basis where the
        relationship state is not prospective                          (v3, §12)
+  R19  every designated allocation records the P-07 boundary test: a valid
+       narrower_financing_boundary, a boundary_test_basis, a resolvable
+       narrower_boundary_object_uid where one is identified, a consistent
+       qualifying_level, and no qualification resting on an unresolved
+       boundary                                                    (freeze, P-07)
+  R20  the P-07 attribution prohibition is declared and observed: the
+       prohibition asserted, a bounded_scope_note present, the allocation
+       amount typed designated_allocation, and no vehicle-level aggregate
+       carried as the Object's own amount                          (freeze, P-07)
 
 Structural checks
   S1   Leg completeness and Object association; known function
@@ -57,13 +75,15 @@ Structural checks
   S5   rejected candidates carry a rule, a basis and no Legs
   S6   economic_support entries are typed and only earned revenue carries a
        revenue_source                                                 (v3, §7)
+  S7   designated_allocation structural completeness and Object association
+                                                                  (freeze, P-07)
 """
 
 import sys
 import pathlib
 import yaml
 
-DOC = pathlib.Path(__file__).resolve().parents[1] / "staging" / "v1_pilot_reencoded.yaml"
+DEFAULT_DOC = pathlib.Path(__file__).resolve().parents[1] / "staging" / "v1_pilot_reencoded.yaml"
 
 B2_KEYS = ["b2_1_identifiable_object", "b2_2_relationship_evidenced",
            "b2_3_nature_object_as_such", "b2_4_receiving_side"]
@@ -118,6 +138,13 @@ QUANTITY_TYPES = {
 }
 AGGREGATION_BOUNDARIES = {"at_entry", "at_delivery"}
 
+# P-07 (R19/R20): allocation scope.
+ALLOCATION_BOUNDARY_STATES = {"identified", "not_identifiable", "unresolved"}
+# Amounts that describe the whole vehicle or its manager. An Object qualifying
+# through a designated allocation may not carry one as its own amount.
+VEHICLE_LEVEL_AGGREGATES = {"vehicle_size", "capital_target", "capital_committed",
+                            "capital_raised", "mechanism_market_volume"}
+
 # R7: legacy classification names. `confidence` and `status` are deliberately
 # excluded — they are legitimate canonical names that merely collide.
 LEGACY_ONLY_KEYS = {"anchor", "quadrant", "mismatch_prefix", "mismatch",
@@ -154,8 +181,19 @@ def evidence_pointers(node):
             yield from evidence_pointers(val)
 
 
-def main():
-    doc = yaml.safe_load(DOC.read_text(encoding="utf-8"))
+def main(path=None):
+    global violations
+    violations = []
+    path = pathlib.Path(path) if path else DEFAULT_DOC
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        print(f"CANNOT READ {path}: {exc}", file=sys.stderr)
+        return 2
+    if not isinstance(doc, dict):
+        print(f"CANNOT READ {path}: top level is not a mapping", file=sys.stderr)
+        return 2
+    print(f"gate: {path}")
     entities = doc.get("entities") or {}
     objects = doc.get("objects") or []
     rejected = doc.get("rejected_candidates") or []
@@ -246,6 +284,67 @@ def main():
                 if not receiving:
                     v("R12", uid, "b2_4 met but the Object's own entity is not a party to "
                                   "any qualification-supporting relationship")
+
+        # ---- S7 / R19 / R20 : designated allocation scope (P-07) --------
+        if isinstance(alloc, dict):
+            for req in ("allocation_id", "object_uid", "basis", "what_is_allocated",
+                        "nature_object", "allocation_boundary", "evidence"):
+                if req not in alloc:
+                    v("S7", uid, f"designated_allocation missing {req}")
+            if alloc.get("object_uid") not in (None, uid):
+                v("S7", uid, f"designated_allocation.object_uid "
+                             f"{alloc.get('object_uid')!r} != {uid!r}")
+
+            ab = alloc.get("allocation_boundary")
+            if not isinstance(ab, dict):
+                v("R19", uid, "designated_allocation without an allocation_boundary "
+                              "(P-07 boundary test not run or not recorded)")
+            else:
+                nfb = ab.get("narrower_financing_boundary")
+                if nfb not in ALLOCATION_BOUNDARY_STATES:
+                    v("R19", uid, f"narrower_financing_boundary {nfb!r} invalid")
+                if not str(ab.get("boundary_test_basis") or "").strip():
+                    v("R19", uid, "allocation_boundary without a boundary_test_basis — "
+                                  "the test is recorded even when it finds nothing")
+                if nfb == "identified":
+                    ref = ab.get("narrower_boundary_object_uid")
+                    if not ref:
+                        v("R19", uid, "narrower_financing_boundary identified without "
+                                      "narrower_boundary_object_uid")
+                    elif ref not in object_uids:
+                        v("R19", uid, f"narrower_boundary_object_uid {ref!r} does not resolve")
+                    elif ab.get("qualifying_level") != "narrower_structure":
+                        v("R19", uid, "a narrower boundary is identified but qualifying_level "
+                                      "is not narrower_structure")
+                if nfb == "not_identifiable" and ab.get("qualifying_level") != "parent_vehicle":
+                    v("R19", uid, "no narrower boundary identifiable but qualifying_level "
+                                  f"is {ab.get('qualifying_level')!r}")
+                # R20: the attribution prohibition is declared, not assumed.
+                if ab.get("vehicle_level_attribution_prohibited") is not True:
+                    v("R20", uid, "allocation_boundary must assert "
+                                  "vehicle_level_attribution_prohibited: true")
+                if not str(ab.get("bounded_scope_note") or "").strip():
+                    v("R20", uid, "allocation_boundary without a bounded_scope_note stating "
+                                  "what the allocation may never be read as")
+                # R19: an unsettled boundary may not carry qualification.
+                if nfb == "unresolved" and alloc_id:
+                    for key in ("b2_2_relationship_evidenced", "b2_3_nature_object_as_such"):
+                        if alloc_id in ((q.get(key) or {}).get("qualification_support") or []):
+                            v("R19", uid, f"{key} rests on an allocation whose financing "
+                                          "boundary is unresolved — do not default upward")
+
+            # R20: the allocation's own amount, and no vehicle-level aggregate.
+            ma = alloc.get("monetary_amount") or {}
+            if ma and ma.get("economic_type") != "designated_allocation":
+                v("R20", uid, f"allocation monetary_amount.economic_type "
+                              f"{ma.get('economic_type')!r} — an allocation amount is "
+                              "designated_allocation and nothing else")
+            for amt in (o.get("amounts") or []):
+                if amt.get("economic_type") in VEHICLE_LEVEL_AGGREGATES:
+                    v("R20", uid, f"Object carries a vehicle-level aggregate "
+                                  f"({amt.get('economic_type')}) while qualifying through an "
+                                  "allocation — no Vehicle-level capital, AUM, revenue or "
+                                  "return may be attributed to Nature without separate evidence")
 
         # ---- Legs -------------------------------------------------------
         for leg in legs:
@@ -471,4 +570,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    paths = sys.argv[1:] or [None]
+    sys.exit(max(main(p) for p in paths))

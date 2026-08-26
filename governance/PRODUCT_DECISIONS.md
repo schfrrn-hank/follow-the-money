@@ -115,3 +115,86 @@ A project-financing structure may nevertheless qualify where it is itself an ide
 - Database & Schema must test qualification against the Methodological Constitution rather than redefine `Vehicle`.
 - Website & UX must communicate the financial-structures scope explicitly.
 - Research & Analysis must not generalise corpus findings to the entire Nature Finance universe.
+
+---
+
+## P-06 — V1 Model freeze
+
+**Status:** APPROVED
+**Date:** 2026-08-26
+
+**Decision:** The Minimum V1 Model and the V1 Coding Manual are frozen as **v1.0** on the evidence of Pilot v3. There is no Pilot v4. The pilot validator is promoted from a pilot artefact to a **mandatory migration gate**: no record may enter canonical data without passing it.
+
+**Rationale:** Three pilot iterations exercised the model against a deliberately adversarial 16-record selection. Pilot v3 closed all fourteen independent red-team findings with **zero structural changes** and produced no architectural contradiction. Further pilot iteration would refine wording rather than test architecture. The remaining risk is evidence risk at migration scale, which a gate addresses and a pilot does not.
+
+**Implications:**
+
+- Database & Schema may change v1.0 only through explicit versioned change control, recorded against the frozen documents. Silent revision is not permitted.
+- An **architectural contradiction** discovered during migration is escalated to Product HQ and Methodology; it does not authorise an in-flight model change.
+- The gate is a precondition for canonical publication, not a quality claim. Its output may only ever be described as *"0 violations of implemented validation rules"*; most Coding Manual rules are judgements about evidence and are not machine-checkable.
+- Migration of the 134-record corpus may not begin until the freeze commit and the migration QA protocol are complete.
+- The pilot staging data remains non-canonical and unpublishable. No corpus-level qualified-structure count may be inferred or extrapolated from it.
+
+---
+
+## P-07 — Scope of a designated Nature allocation (B7)
+
+**Status:** APPROVED
+**Date:** 2026-08-26
+**Resolves:** the open methodological question recorded against `F-128` in Pilot v2 and Pilot v3.
+
+**Decision:** Adopt a **narrowest-identifiable-financing-boundary** rule.
+
+> A designated Nature allocation may establish qualification only at the narrowest identifiable financing boundary to which that allocation is economically and evidentially attributable. It does not by itself pull a broader generalist Vehicle into scope where the Nature allocation can be represented as a distinct sub-structure, sleeve, facility, programme, mandate or other bounded financing component.
+>
+> Where no narrower financing boundary is identifiable, the parent Vehicle may qualify, but the Nature allocation must remain explicitly bounded. No Vehicle-level capital, AUM, revenue or return may be attributed to Nature without separate evidence.
+
+**Rationale:** A designated allocation is an attribute of a financing structure, not a payment relationship. Without a scope rule, a single bounded Nature allocation inside a large generalist vehicle would import that vehicle's entire capital base into the Nature Finance corpus, and the product would systematically overstate the capital it can evidence. The rule keeps qualification honest at the level at which the allocation is actually attributable, in both directions: it neither inflates the boundary upward nor invents a sub-structure that the evidence does not establish.
+
+**Implications:**
+
+- Database & Schema must apply the rule to `F-128` and record the resulting precedent in the Coding Manual.
+- The boundary test must be **recorded on the record**, including the negative outcome — that no narrower financing boundary was identifiable — with its basis.
+- Where the parent Vehicle qualifies, the allocation must remain explicitly bounded and the prohibition on Vehicle-level attribution must be enforceable rather than advisory.
+- This is a scope rule for qualification through allocation. It does not alter B7 itself, does not create a new Object class, and does not license look-through in either direction (D3, D4, and the Object-boundary stopping rule are unchanged).
+- Research & Analysis and Website & UX must not present a qualifying allocation as evidence of the parent vehicle's size, capital or returns.
+
+---
+
+## P-08 — Mechanism coverage in V1 and the enabler-markets legacy import
+
+**Status:** APPROVED
+**Date:** 2026-08-26
+
+**Decision:** Mechanisms remain in V1 scope under canonical B1/B2 and P-01. The `enabler_markets_register` is imported as a **second immutable legacy input** for migration. Its records are **candidates only**; import does not imply qualification. No further pilot is run: `F-07` sufficiently exercised the Mechanism architecture, and qualification of imported Mechanisms is now a migration and evidence question rather than a modelling question.
+
+**Rationale:** Across three pilots no Mechanism qualified, and the diagnosis was consistently an evidence and test-coverage gap rather than a model defect — the Mechanism path encodes end to end without architectural change. The Mechanism population was never in the migrated corpus because it lives in a separate register. Importing that register replaces an untestable coverage claim with testable candidate records.
+
+**Implications:**
+
+- The imported register is immutable legacy input, subject to the same prohibition as `nature_funds_register`: it is never modified in place, and its fields govern nothing.
+- Candidacy is not qualification. An imported record enters the Object population only where canonical B1/B2 are satisfied on evidence, and B1's rule-system requirement (repeatability, rule set, governance) is not weakened to produce a positive result.
+- Legacy `enabler_ref` remains lineage. A cross-reference from a funds record to an enabler record is not evidence of canonical Mechanism status.
+- P-01 is unchanged: a qualifying Mechanism remains methodologically valid whether or not the Explorer presents it as an equivalent browseable product.
+- Database & Schema must profile the imported register before migration and must state its coverage boundary — it is a documented register, not a census of Nature market regimes.
+
+---
+
+## P-09 — Display of unresolved evidence and entity-only outcomes
+
+**Status:** APPROVED
+**Date:** 2026-08-26
+
+**Decision:**
+
+1. `unresolved` must never render as an empty cell. It is displayed explicitly as **`Not established`**, with the missing evidentiary element exposed where useful.
+2. Outcomes that are Entities rather than qualifying Objects under P-05 must remain **discoverable**. Search may surface them. They must not be presented as qualifying Objects. Where useful, explain: **`No distinct financing structure established.`**
+
+**Rationale:** In the pilot, 8 of 12 Objects carry at least one unresolved element. An empty cell reads as *nothing here* or as a data defect; the evidence state is itself a finding and the product's credibility depends on showing it. Equally, a well-known name that leaves the Object population under P-05 will be searched for; returning nothing implies the corpus does not know it, when in fact the corpus has assessed it and recorded why it is not a financing structure.
+
+**Implications:**
+
+- Website & UX must treat `unresolved` as a rendered state with copy, not as a null. `none`, `unknown`, `not_applicable` and `unresolved` are distinct and must never be collapsed for display.
+- Entity-only outcomes are surfaced with their disposition and rejection basis, never as records with empty structure fields.
+- Database & Schema must expose the rejection disposition and basis in generated public data so the display direction is implementable.
+- This decision governs presentation only. It does not change qualification, evidence states or permitted claims.

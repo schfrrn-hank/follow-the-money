@@ -1,12 +1,16 @@
-# V1 Coding Manual — Candidate (v3, pre-freeze)
+# V1 Coding Manual — v1.0
 
 ```
-STATUS: PILOT CANDIDATE — NON-CANONICAL
+STATUS: FROZEN — v1.0
 ```
 
-**Version:** v0.3, produced alongside Pilot v3
-**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-05) → `minimum_v1_model_candidate.md` (v3)
+**Version:** v1.0, frozen 2026-08-26 by Product HQ decision **P-06**
+**Supersedes:** candidate v0.3 (Pilot v3, `3ffa38e`), v0.2 (Pilot v2)
+**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-09) → `MINIMUM_V1_MODEL_v1.0.md`
+**Enforced where machine-checkable by:** `database/schema/v1_migration_gate.py`
 **Worked cases:** `database/staging/v1_pilot_reencoded.yaml` (16 legacy records)
+
+**Change control:** v1.0 changes only through explicit versioned revision, as set out in `MINIMUM_V1_MODEL_v1.0.md`. A coder who finds a case this manual does not cover records the gap on the record (CM-97) and raises it; they do not extend the manual in flight. Superseded rules are marked superseded, not deleted.
 
 ## Classification of every rule
 
@@ -54,6 +58,14 @@ B3 excludes a proposed asset class on its own. `F-122`.
 **CM-03a — P-05 does not remove B1's Mechanism limb.** `PS`
 A record that fails the Vehicle limb under P-05 is not thereby rejected if a Mechanism limb remains open. `F-122` stays an unresolved Object rather than becoming a rejected candidate.
 
+**CM-03b — An imported enabler record is a candidate, not a Mechanism.** `PS` (P-08)
+`database/legacy/enabler_markets_register.yaml.md` is a second immutable legacy input. Import does not imply qualification, and the register's own `regime_type`, `anchor`, `manufactures` and `status` fields govern nothing. A record enters the Object population only where canonical B1/B2 are satisfied on evidence, and CM-02a still forbids weakening B1 to produce a positive test.
+The register is a **documented register, not a census** of Nature market regimes. Its coverage boundary is stated wherever its contents are counted or displayed.
+
+**CM-03c — `enabler_ref` is lineage, never evidence.** `CI`
+A cross-reference from a funds record to an enabler record does not make `canonical_status` anything other than `unresolved`. The referenced record existing in this repository changes nothing: what would change it is evidence of a rule system, repeatability and governance.
+*Worked case:* `F-128`'s `E-02` reference to UK Biodiversity Net Gain stays `unresolved` after the import.
+
 ---
 
 ## 3. B2 coding
@@ -87,6 +99,7 @@ A relationship is never labelled `existence` because the Object is already class
 **CM-12 — D2 places an Object where an external counterparty transacts AT A DISTINCT STRUCTURE.** `DMC`
 An asset or activity inside a vehicle, with no capital and no separate legal counterparty, is not a separate Object.
 *v3 correction:* Pilot v2 split `F-128` into a habitat-bank Object and a trust Object. Every Leg endpoint was already the trust. Merged into one Object — the trust — with the habitat bank as a designated allocation and a Nature activity within it.
+*Confirmed at freeze:* P-07's boundary test reaches the same place from the other direction — the habitat bank is not a narrower **financing** boundary (CM-28a, CM-28b), so there was nothing to split off.
 
 **CM-13 — Economic analysis stops at the Object boundary.** `DMC`
 > Economic analysis stops at the economically relevant Object boundary unless a lower-level relationship is itself represented and evidenced as a relevant canonical Object or relationship.
@@ -135,11 +148,36 @@ A statutory duty constitutes a class (`F-128`: developers under the BNG duty). A
 **CM-23 — Create a Leg only for the representational purposes in C5**, plus deployment and qualifying contractual terms. Not costs, fees, opex or internal transfers. *Consequence to keep visible:* commercial viability is structurally outside what the model can establish.
 **CM-24 — A Leg with no amount is a complete Leg.** `CI` (D5)
 **CM-25 — Third-party Legs need no exception.** `DMC` (`third_party_leg: true`)
-**CM-26 — An allocation is not a Leg.** `CI` (B7) — `designated_allocation` on the Object, or `allocation_rule` on a deployment Leg.
+**CM-26 — An allocation is not a Leg.** `CI` (B7) — `designated_allocation` on the Object, or `allocation_rule` on a deployment Leg. Where the allocation carries qualification, its scope is governed by CM-28a.
 **CM-27 — A market label is never a Leg.** `CI` (D6)
 
 **CM-28 — Qualification may be supported by something other than a Leg.** `DMC`
-Where a Leg is not the appropriate representation — a designated allocation, a contractual term — the support is referenced directly. `F-128` qualifies through a designated allocation plus a unit-sale relationship plus a covenant.
+Where a Leg is not the appropriate representation — a designated allocation, a contractual term — the support is referenced directly. `F-128` qualifies through a designated allocation plus a unit-sale relationship plus a covenant. Where the support is an allocation, CM-28a applies before qualification is derived.
+
+### 6.1 Allocation scope (P-07)
+
+**CM-28a — An allocation qualifies at the narrowest identifiable financing boundary.** `PS` (P-07, R19)
+> A designated Nature allocation may establish qualification only at the narrowest identifiable financing boundary to which that allocation is economically and evidentially attributable. It does not by itself pull a broader generalist Vehicle into scope where the Nature allocation can be represented as a distinct sub-structure, sleeve, facility, programme, mandate or other bounded financing component.
+>
+> Where no narrower financing boundary is identifiable, the parent Vehicle may qualify, but the Nature allocation must remain explicitly bounded.
+
+Run the test on every `designated_allocation` and record it in `allocation_boundary`, **including when the answer is no**:
+
+| `narrower_financing_boundary` | Consequence |
+|---|---|
+| `identified` | that structure is the Object; the parent is not pulled in by the allocation. `narrower_boundary_object_uid` is mandatory and must resolve. |
+| `not_identifiable` | the parent Vehicle may qualify; the allocation stays explicitly bounded |
+| `unresolved` | qualification through the allocation is **not available** at the parent level. Do not default upward — the allocation may not appear in `qualification_support` until the boundary is settled. |
+
+*Worked case:* `F-128` → `not_identifiable`. The habitat bank has no capital of its own and no separate legal counterparty; every Leg endpoint is already the trust. The trust qualifies and the allocation stays bounded. **The negative result is the precedent:** the test is recorded whether or not it produces a narrower structure.
+
+**CM-28b — Finding a narrower boundary needs the same evidence as any other Object.** `CI`
+CM-28a is not look-through and not a licence to invent a sub-structure in order to avoid qualifying a parent. D2 governs: an Object sits where an external counterparty transacts at a distinct structure. An asset, a site, a project or an activity with no capital of its own and no separate legal counterparty is **not** a financing boundary. D3, D4 and CM-13 are unchanged in both directions.
+
+**CM-28c — No Vehicle-level capital, AUM, revenue or return is attributed to Nature without separate evidence.** `PS` (P-07, R20)
+An allocation's `monetary_amount` carries `economic_type: designated_allocation` and nothing else. Manager AUM, manager assets and total vehicle size are never recorded as an Object amount, and an undisclosed allocation is `value: null` — not a stand-in figure and not the parent's number. The record states in terms what the allocation may never be read as (`bounded_scope_note`).
+*Worked case:* `F-128` — the manager's $662bn AUM appears nowhere as an amount; the trust's allocation to the asset is `null` because it is not disclosed.
+*Downstream:* Research & Analysis and Website & UX must not present a qualifying allocation as evidence of the parent vehicle's size, capital or returns.
 
 ---
 
@@ -318,6 +356,12 @@ Full event history is backlog, not V1.
 **CM-86 — Rejected candidates leave the Object space but stay traceable.** `CI` (B10)
 Two dispositions: `rejected_no_entity_retained` and `entity_retained_leaves_object_population` (P-05 cases).
 
+**CM-86a — A rejected candidate's disposition and basis reach generated public data.** `DMC` (P-09)
+P-09 requires entity-only outcomes to stay discoverable, which is only implementable if the disposition, the rejection rule and the B2 assessment at rejection survive generation instead of stopping at staging. Write the rejection rule so that it supports the sentence *"No distinct financing structure established."* and nothing stronger. It is a statement about what the evidence establishes, not a verdict on the company.
+
+**CM-86b — `unresolved` is written, never nulled.** `CI` (P-09, F7.5)
+P-09 renders `unresolved` as **`Not established`**, so the state must exist to be rendered. Do not emit a null, do not omit the key, and do not normalise `none`, `unknown`, `not_applicable` and `unresolved` into one absence at generation. Where the unresolved element has a `basis`, that basis is what exposes the missing evidentiary element.
+
 ---
 
 ## 17. Evidence linkage and confidence
@@ -346,11 +390,20 @@ The only permitted phrasing is: *"0 violations of implemented validation rules."
 
 ## Index of unresolved methodological issues
 
+Open at freeze:
+
 | Rule | Issue | Owner |
 |---|---|---|
 | CM-02 / CM-69 | Is `F-114`'s programme a Mechanism, and are the qualifying Objects the winning suppliers? Purely evidentiary. | Methodology |
 | CM-69 | Is `ecosystem_service_payment` genuinely distinct from `biodiversity_payment`? Defined and coded; **not empirically stress-tested** — the pilot contains no evidenced ecosystem-service payment. | Database & Schema, at migration |
-| — | Does a dedicated Nature mandate constitute a B7 allocation without evidence of what is financed? (`F-134`) | Methodology |
-| — | Does a qualifying **designated allocation** pull a large generalist vehicle into the corpus, or does B7 need a scope rule? (`F-128`) | Methodology |
+| CM-28a | Does a dedicated Nature **mandate** constitute a B7 allocation at all where the evidence does not establish what is financed? (`F-134`) P-07 tells us where such an allocation would qualify; it does not tell us whether an undocumented mandate is an allocation. | Methodology |
+
+Closed at freeze:
+
+| Rule | Issue | Resolution |
+|---|---|---|
+| CM-28a–c | Does a qualifying designated allocation pull a large generalist vehicle into the corpus, or does B7 need a scope rule? (`F-128`) | **Closed by P-07** (2026-08-26): narrowest identifiable financing boundary, with the boundary test recorded on the record and the Vehicle-level attribution prohibition enforced by R19/R20. |
+| CM-01 | Is an operating company a Vehicle? | Closed by P-05 (2026-08-25) on the Product-scope half; the canonical half is unchanged. |
+| CM-20 | How many levels of counterparty knowledge, and where does `class_identified` stop? | Closed in Pilot v3: four levels, mandatory `class_basis`, `class_confidence` forbidden. |
 
 Everything else in this manual is a direct constitutional implementation, a Product-scope implementation, a Data Model convention, or a derived analytical rule whose derivation is recorded on the data.

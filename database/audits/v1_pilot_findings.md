@@ -6,8 +6,10 @@
 **Pilot:** 16 legacy records → 12 canonical Objects + 4 rejected/entity-only outcomes
 **Model:** `database/schema/minimum_v1_model_candidate.md` (v3) · **Coding rules:** `v1_coding_manual_candidate.md` (v3)
 **Change narrative and red-team closure:** `database/audits/v1_pilot_v3_diff.md`
-**Validation:** `database/schema/v1_pilot_validation.py` — **0 violations of implemented validation rules**
+**Validation:** the pilot validator, now `database/schema/v1_migration_gate.py` — **0 violations of implemented validation rules**
 **Produced:** 2026-08-25, branch `data/v1-minimum-model`
+
+> **Historical artefact.** This is a dated record of Pilot v3, kept as evidence and not revised. Product HQ accepted it on 2026-08-26 and froze the model. The documents it cites have since been promoted and renamed: `minimum_v1_model_candidate.md` → `schema/MINIMUM_V1_MODEL_v1.0.md`, `v1_coding_manual_candidate.md` → `schema/V1_CODING_MANUAL_v1.0.md`, `v1_pilot_validation.py` → `schema/v1_migration_gate.py`. Current specifications are those files, `governance/PRODUCT_DECISIONS.md` (P-06…P-09) and `database/migrations/`.
 
 ## Denominator statement
 
