@@ -52,6 +52,7 @@ Exit 0 is the only passing result. A record with violations does not enter stagi
 - FR and SR **may not be the same model session**, and **may not share a context** — not the same conversation, not a continued session, not a session seeded with the first session's transcript, summary or output.
 - SR **may receive**: canonical governance (Product Brief, Methodological Constitution, `PRODUCT_DECISIONS.md`); the frozen `MINIMUM_V1_MODEL_v1.0.md` and `V1_CODING_MANUAL_v1.0.md`; the immutable legacy record; the approved source-access manifest; the original sources.
 - SR **may not receive, before completing its independent assessment**: FR's staging YAML; FR's notes; FR's reasoning; FR's qualification result; FR's judgement-field values.
+- **Prior pilot encodings are out of bounds for FR, SR and BR alike.** `database/staging/v1_pilot_reencoded.yaml` and `database/staging/v1_pilot_selection.md` contain earlier encodings of records that also appear in the migration batches — seven of the ten Batch-1 records (`F-10`, `F-37`, `F-108`, `F-114`, `F-121`, `F-128`, and the blind re-encode record `F-118`). They are prior readings, not evidence. A reader who opens one is no longer independent of it, and for `F-118` doing so voids the blind re-encode. This is also what makes the plan's reproduction test meaningful: the question is whether the frozen documents are usable by someone who has *not* seen the pilot encoding.
 - The separation is recorded per record: which session produced FR, which produced SR, and confirmation that SR completed its assessment before exposure. An unrecorded separation is treated as a breached one (§8.6).
 
 **Agreement is not verification.** Two independent readers with correlated priors can be confidently wrong in the same direction, and that is exactly this corpus's failure mode: the plausible, complete-looking record that overstates what is known. FR/SR agreement is permission to proceed to G3 and nothing more. It may never be described — internally or publicly — as verification, human review or audit.
@@ -78,7 +79,9 @@ Exit 0 is the only passing result. A record with violations does not enter stagi
 11. Product interpretation (what the product may say or show);
 12. Methodological interpretation (what the Constitution requires).
 
-Anything outside this list is reconciled and recorded without adjudication. The adjudicator's decision, its basis and the losing reading are recorded on the record — a decision that leaves no trace of the alternative is not adjudication.
+Anything outside this list is reconciled and recorded without adjudication. **Routine review, agreement, stylistic differences, wording of a basis and non-material coding questions are never routed to the adjudicator** — that is a standing Product HQ instruction, and it is the difference between a scarce human decision and a bottleneck. The adjudicator's decision, its basis and the losing reading are recorded on the record — a decision that leaves no trace of the alternative is not adjudication.
+
+**Batch-1 adjudicator: René Schäfer (Product HQ)**, per the P-10 addendum. How much adjudication the protocol actually demands is unknown and is one of the quantities Batch 1 measures, so adjudication **events and time are logged separately** from the material-disagreement count (§11).
 
 **A record does not leave G2 with an open `adjudicate` item.**
 
@@ -249,6 +252,8 @@ Hard constraints:
 ## 10. Per-record checklist
 
 ```
+[ ] sources reached via the approved source-access manifest; unrecoverable sources recorded with what was attempted, never substituted by inference
+[ ] no prior pilot encoding of this record opened by FR, SR or BR
 [ ] legacy record read in full; lineage recorded; legacy fields in legacy_snapshot only
 [ ] object boundary decided under D2; splits and merges recorded with basis
 [ ] B2.1 → B2.2 → B2.3 → B2.4 assessed in order, each with a basis, before any verdict
@@ -286,13 +291,14 @@ Under P-10, Batch 1 (`F-03`, `F-10`, `F-37`, `F-73`, `F-108`, `F-114`, `F-118`, 
 | FR/SR disagreement count | count |
 | disagreement count **by mandatory G2 area** (§3, areas 1–14) | count per area |
 | material disagreement count (the twelve §1 categories) | count |
+| **adjudication events** — occasions the human adjudicator was actually invoked, logged separately from the count above | count |
 | human-adjudication time | minutes |
 | BR blind-re-encode time (where sampled) | minutes |
 | G3 time attributable to the record | minutes |
 | **total reviewer / research minutes per record** | minutes |
 | record parked because evidence could not be recovered | yes / no, with what was unreachable |
 
-**Recorded per batch:** the sums and the distribution of the above; the FR/SR disagreement rate and the material-disagreement rate; the number of records parked for unrecoverable evidence; and the share of total time spent on source recovery rather than on encoding or reading — the pilot's 78% record-level-only share predicts that this is the dominant cost, and that prediction is what Batch 1 tests.
+**Recorded per batch:** the sums and the distribution of the above; the FR/SR disagreement rate, the material-disagreement rate and the adjudication rate — how often a human was actually needed, which is the question the adjudicator assignment was made to answer; the number of records parked for unrecoverable evidence; and the share of total time spent on source recovery rather than on encoding or reading — the pilot's 78% record-level-only share predicts that this is the dominant cost, and that prediction is what Batch 1 tests.
 
 **Rules for the instrumentation:**
 
