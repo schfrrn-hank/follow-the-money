@@ -198,3 +198,36 @@ A project-financing structure may nevertheless qualify where it is itself an ide
 - Entity-only outcomes are surfaced with their disposition and rejection basis, never as records with empty structure fields.
 - Database & Schema must expose the rejection disposition and basis in generated public data so the display direction is implementable.
 - This decision governs presentation only. It does not change qualification, evidence states or permitted claims.
+
+---
+
+## P-10 — Migration review governance: independent second read and risk-based human adjudication
+
+**Status:** APPROVED
+**Date:** 2026-08-26
+**Applies to:** V1 migration, beginning with Batch 1
+**Implemented in:** `database/migrations/V1_MIGRATION_QA_PROTOCOL.md` v1.1
+
+**Decision:** V1 migration review is performed as **independent AI second read with risk-based human adjudication**.
+
+1. **G2 is an independent second read, not a review of the first coder's work.** Its purpose is *independent interpretation of the evidence*. The second reader independently reopens and reads the underlying sources and reaches its own assessment before any comparison takes place.
+2. **Independence is achieved through information separation, not through good intentions.** The first reader (FR) and the second reader (SR) operate in **separate sessions**. SR may not be the same model session as FR and may not share a context with it. Before completing its independent assessment SR may not see FR's encoded output, FR's reasoning or notes, FR's qualification assessment, or FR's judgement on the fourteen mandatory G2 areas.
+3. **Agreement between two AI readers is not proof of correctness.** Two systems with correlated priors can be confidently wrong in the same direction, and the pilot's failure mode — a plausible, complete-looking record that overstates what is known — is precisely the kind of error correlated readers reproduce rather than catch. Agreement is a permission to proceed to G3, not a warrant of accuracy, and it may never be reported as verification.
+4. **Material disagreement triggers human adjudication.** FR/SR disagreement requires a human adjudicator where it materially affects: qualification; Object boundary; Nature Relationship; Payer / Payment Object / Payment Driver / Payer Benefit; economic support or revenue source; economic engines or return interpretation; investor-return attribution; evidence linkage or confidence in a way that materially affects a public claim; allocation boundary; new precedent or new controlled vocabulary; Product interpretation; Methodological interpretation. Non-material disagreement is reconciled and recorded without adjudication.
+5. **G3 remains mandatory.** FR/SR agreement does not promote a record. Cross-record consistency, drift detection, vocabulary first use, permitted and prohibited batch claims and escalation classification remain a distinct blocking gate owned by the Database & Schema lead.
+6. **The blind re-encode remains mandatory and must be genuinely blind.** For Batch 1 it is `F-118`. The blind re-encoder sees neither FR output nor the FR/SR reconciliation.
+7. **Batch 1 is also an Economics Calibration.** Actual FR time, SR time, source-recovery time, disagreement rate, material disagreement rate, human-adjudication time, blind-re-encode time and total time per record are measured and recorded per record. The earlier 75–105 hour figure is an estimate, **not an accepted steady-state run rate**. Product HQ reviews observed Batch-1 Research Economics before Batch 2 is authorised.
+
+**Batch 1 scope, approved under the same gate:** `F-03`, `F-10`, `F-37`, `F-73`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`, `F-134`. Source access for this batch is approved. Existing claim-level source limitations are not blockers: where evidence does not support a claim, uncertainty is preserved and the element is left `unresolved` or at the confidence the evidence earns. A claim is never completed by inference. **No Batch 2 work is authorised, and no corpus-level Vehicle count, qualification count, prevalence estimate or other 134-record extrapolation is authorised.**
+
+**Rationale:** The pilot's binding constraint is reviewer capacity, not model capability. Requiring a second *human* reader for fourteen judgement areas on 134 records makes the QA protocol unaffordable and therefore makes it likely to be quietly abandoned at scale — the worst outcome available, because the protocol's value is entirely in being executed on record 90 as strictly as on record 10. The property G2 actually needs is not that the reader is human but that the reader is **uncontaminated**: a reviewer who has seen the first encoding anchors on it, and that is true of humans and models alike. Information separation buys that property at a cost the project can sustain. Human judgement is then spent where it is scarce and decisive — on disagreements that move qualification, boundaries, economics or public claims — rather than on confirming fields that two independent reads already reached separately. This is consistent with the Product Brief's Research Economics question of *which parts of ingestion, verification and monitoring can be automated without weakening evidentiary standards*: the standard here is not weakened, its enforcement is made executable, and the residual risk of correlated error is stated rather than hidden.
+
+**Implications:**
+
+- Database & Schema must implement the FR / SR / BR / Human Adjudicator / Database & Schema lead role separation in the QA protocol, including what SR may and may not receive before its independent assessment.
+- SR may receive: canonical governance documents; the frozen model and Coding Manual; the immutable legacy record; the approved source-access manifest; the original sources. SR may not receive, before completing its independent assessment: FR staging YAML, FR notes, FR reasoning, FR qualification result, or FR judgement-field values.
+- The fourteen mandatory G2 judgement areas are unchanged by this decision. Their number, scope and per-area sign-off are not weakened.
+- No public or product-facing artefact may describe FR/SR agreement as independent verification, human review or audit.
+- Research Economics instrumentation is recorded per record and reported per batch. No assumed monetary hourly rate is hard-coded; the purpose is observed cost, not a budget model.
+- This is a **product governance** decision. It changes who performs a review step and under what information conditions. It does not change qualification rules, evidence states, Object architecture, controlled vocabulary or permitted claims, and it does not modify the Methodological Constitution or frozen v1.0.
+- A migration finding that would require a methodological or architectural change is escalated under the existing §6 classes. This decision does not authorise resolving such a question inside the review process.
