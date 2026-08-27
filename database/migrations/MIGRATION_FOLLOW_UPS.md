@@ -12,6 +12,7 @@ STATUS: LIVING
 |---|---|---|---|---|
 | FU-01 | Run the migration gate in CI | Database & Schema | no — explicitly not a Batch-1 blocker (Product HQ, 2026-08-26) | 2026-08-26 |
 | FU-02 | Enforce Payer-block **presence** on payer-eligible relationships | Database & Schema | no — recorded for later follow-up by Product HQ, 2026-08-27 (P-11 §1) | 2026-08-27 |
+| FU-03 | No controlled value means *"adjudication pending"* — an open item cannot be represented on a record | Database & Schema | no — but it forces records with open items out of an encoding entirely | 2026-08-27 |
 
 ---
 
@@ -55,3 +56,39 @@ to be a party to a qualification-supporting relationship, and the gate does not 
 — so `b2_4: met` can be recorded on an Object with no established entity. Whether that is closed by a gate rule
 depends on the answer to K-1 in `BATCH_01_ADJUDICATION_OUTCOME.md` §7, so it is noted rather than opened as its own
 follow-up.
+
+
+---
+
+## FU-03 — The schema cannot represent an open adjudication item
+
+**State:** B2 condition states are `met` / `not_met` / `unresolved`. `ATTRIBUTION_STATES` offers
+`attributable_to_specific_engine`, `attributable_to_multiple_engines_allocation_undisclosed`,
+`supported_by_general_vehicle_economics`, `not_applicable` and `unresolved`. **Neither vocabulary has a value
+meaning "a human adjudicator has been asked and has not yet answered."**
+
+**Why it matters:** `unresolved` already means something specific and load-bearing — *the evidence does not
+establish this* — and on both Batch-1 records where an adjudication is open, `unresolved` is also one of the
+two contested answers. Writing it to mean "pending" would therefore decide the very question that is pending,
+and would additionally collapse a governance state into an evidence state, which is the distinction P-09 and
+P-11 exist to protect.
+
+**Observed consequence, not hypothetical.** Under P-13 §4 an element under an open item is not written, so a
+record whose open item sits in one of these fields cannot be written at all. In the Batch-1 adjudicated
+encoding this holds `F-10` (K-2) and `F-73` (K-1) out of the file entirely — two of ten records excluded not
+because their evidence is thin but because the schema has no way to say "one field is with the adjudicator".
+Recorded in `BATCH_01_K3_CONSTRUCTION.md` §5.
+
+**Explicitly not patched in flight.** Adding a state to a frozen controlled vocabulary is a change to frozen
+v1.0 under change control, and QA §6 rule 1 forbids resolving it inside the encoding task. The workaround —
+holding the record out with the reason and owner recorded — is honest and is what P-13 §4 requires; it is not
+a fix.
+
+**Done when:** an open governance item is representable on the record it attaches to, distinguishably from an
+evidence gap, without asserting either contested value; the gate accepts it and refuses to derive a verdict
+from it; and a record carrying one cannot be promoted. Whether that is a per-field state, a record-level
+flag, or something else is a design question for Database & Schema with Methodology consulted, because it
+touches what a qualification state means.
+
+**Related:** FU-02 (a coding requirement with no machine backstop) and the R12 gap noted under it. All three
+are the same family: the gate's silence is not agreement.

@@ -1,0 +1,1510 @@
+# Batch 1 — ADJUDICATED ENCODING (partial)
+# STATUS: STAGING — non-canonical, not promoted. NOT the completed Batch-1 record of encoding:
+#         five of the ten authorised records are held out, each for a stated reason (see
+#         held_out_records below and BATCH_01_K3_CONSTRUCTION.md).
+# Produced under: P-13 (K-3 integration ownership and construction rules) ·
+#                 MINIMUM_V1_MODEL_v1.0 v1.1 · V1_CODING_MANUAL_v1.0 v1.1 ·
+#                 V1_MIGRATION_QA_PROTOCOL v1.3 · BATCH_01_SOURCE_ACCESS_MANIFEST v1.1
+# Information state: post-reconciliation + post-accepted-adjudication + pre-blind-reader-comparison.
+#         No Blind Reader output was used, consulted or inferred from in constructing any record here.
+# Construction: element by element from the two independent reads, the reconciliation record and the
+#         accepted adjudications. Neither reader is canonical by default. On every material
+#         disagreement affecting the records below the human adjudicator adopted FR-1's reading
+#         (A-1, A-2, A-3, A-5, A-6), so the accepted content coincides with FR-1's on these records.
+#         That is a result of the adjudications, not a preference for FR-1. Basis prose is carried
+#         verbatim from the adopted reading; first-person references in it are FR-1's.
+#         Every element and its warrant is listed in BATCH_01_K3_CONSTRUCTION.md.
+# qualification is derived, never authored (QA section 2).
+
+batch:
+  batch_id: batch-01
+  role: "integration owner — Batch-1 adjudicated encoding"
+  encoding_name: "Batch-1 adjudicated encoding (partial)"
+  session_reference: "Claude (Cowork) remote session, configured model claude-opus-5, 2026-08-27"
+  information_state: "post_reconciliation + post_accepted_adjudication + pre_blind_reader_comparison"
+  authority: "P-13 (Product HQ decision on K-3, 2026-08-27)"
+  constructed_from:
+    - "database/staging/batch_01_fr1.yaml @ 212c80d — FR-1 independent read"
+    - "database/staging/batch_01_sr1.yaml @ 9d8ea51 — SR-1 independent read"
+    - "database/migrations/BATCH_01_RECONCILIATION.md and batch_01_reconciliation_register.yaml @ 6d56d33"
+    - "database/migrations/BATCH_01_ADJUDICATION_OUTCOME.md and batch_01_adjudication_register.yaml @ 9fe36a7"
+    - "governance/PRODUCT_DECISIONS.md P-01..P-13"
+  blind_reader_input_used: false
+  new_research_performed: false
+  records_authorised: [F-03, F-10, F-37, F-73, F-108, F-114, F-118, F-121, F-128, F-134]
+  records_encoded: [F-37, F-108, F-121, F-128, F-118]
+  records_held_out: [F-03, F-10, F-73, F-114, F-134]
+  reader_outputs_modified: "none. batch_01_fr1.yaml and batch_01_sr1.yaml are untouched on their own branches."
+  adjudicator: "Rene Schaefer (Product HQ)"
+  promotion_status: "none. No record is promoted; database/source/ holds no Batch-1 record."
+  corpus_level_claims: "none. No count, prevalence estimate or extrapolation beyond this ten-record batch is made or authorised (QA protocol section 7). This file is a partial batch and is not a denominator for anything."
+
+entities:
+  EN-MICROSOFT:
+    name: Microsoft
+    entity_type: corporate
+  EN-META:
+    name: Meta
+    entity_type: corporate
+  EN-BTG-PACTUAL-TIG:
+    name: BTG Pactual Timberland Investment Group
+    entity_type: asset_manager
+  EN-REBALANCE-EARTH:
+    name: Rebalance Earth Ltd
+    entity_type: asset_manager
+  EN-WWF-FRANCE:
+    name: WWF France
+    entity_type: ngo
+  EN-TPUT:
+    name: Threadneedle Property Unit Trust
+    entity_type: property_unit_trust
+  EN-COLUMBIA-THREADNEEDLE-RE:
+    name: Columbia Threadneedle Real Estate
+    entity_type: asset_manager
+
+objects:
+
+- object_uid: NF-F037-BTG-TIG-REFORESTATION
+  name: BTG Pactual Timberland Investment Group — Latin American Reforestation Strategy
+  object_class: vehicle
+  geography: "Latin America (Brazil focus)"
+  vehicle_entity: null
+  operating_entity: EN-BTG-PACTUAL-TIG
+  legacy_lineage: [F-37]
+  legacy_snapshot:
+    id: F-37
+    name: BTG Pactual TIG Reforestation Strategy
+    type: "timberland / reforestation fund"
+    size: "$1,24B Final Close April 2026"
+    quadrant: revenue_case
+    anchor: contract
+    capital: institutional
+    mismatch: "no — Contract-Stack traegt; NI-42-Referenzfall"
+    confidence: medium
+    status: verified
+    scope: core
+    market_role: fund
+    nature_thesis: timber_agri_yield
+    enabler_ref: "VCM (offtake)"
+    note: "lineage only; governs nothing (R7)"
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: >-
+        An identifiable Vehicle under B1: a named closed strategy, the Latin American Reforestation
+        Strategy, referred to in the manager's own release as "The Reforestation Fund", with a
+        stated final close of US$1.24 billion announced 28 April 2026 and a named investor list.
+      qualification_support: []
+      evidence:
+        - source_ref: "Business Wire, 'BTG Pactual Timberland Investment Group Raises US$1.24 Billion for Largest Reforestation Fund to Date', 28 April 2026 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: >-
+        Payments and contractual terms are evidenced. Capital in: US$1.24 billion raised, with
+        development finance institutions (BNDES, CAF, DEG, FMO, IFC), pension and superannuation
+        funds, insurers, corporates and foundations named. Nature payments: two carbon removal
+        credit offtake agreements are evidenced with named counterparties, volumes and dates —
+        Microsoft, 8 million credits, June 2024; Meta, 1.3 million credits with options for a
+        further 2.6 million, September 2024.
+      qualification_support: [F-37-L1, F-37-L2]
+      evidence:
+        - source_ref: "Business Wire release, 28 April 2026 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+        - source_ref: "timberlandinvestmentgroup.com, manager's own release of the same announcement (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_3_nature_object_as_such:
+      state: met
+      basis: >-
+        The object of the offtake relationships is nature-based carbon removal credits — a
+        Nature-related outcome as such, not a conventional commodity produced using Nature. The
+        distinction is exercised on this record: the strategy also plants approximately 330,000
+        acres of commercial tree farms, and timber revenue from those would fall under B4, but the
+        removal credits are separately contracted and separately quantified. The manager's release
+        records that "the strategy's first carbon project, Brazil Cerrado 1, became the first
+        project globally to be issued credits under Verra's afforestation, reforestation, and
+        revegetation (ARR) methodology, VM0047" in April 2026.
+      qualification_support: [F-37-L2, F-37-L3]
+      evidence:
+        - source_ref: "timberlandinvestmentgroup.com release (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_4_receiving_side:
+      state: unresolved
+      basis: >-
+        Not established on the recovered evidence. Both the wire release and the manager's own
+        release attribute the offtake agreements to the manager rather than to this Object:
+        "BTG Pactual TIG has already finalized two landmark nature-based carbon removal credit
+        agreements in June and September of 2024". Neither source names the contracting seller
+        entity, and neither states that the Latin American Reforestation Strategy is a party to
+        the Microsoft or Meta agreements. The VM0047 issuance is recorded against "the strategy's
+        first carbon project", which places the Object on the organising side of credit generation
+        but not of the payment relationship. What would settle this: the offtake agreements
+        themselves, or a manager disclosure naming the contracting seller. Coding met would infer
+        the party from proximity in a press release (CM-21, CM-75).
+      qualification_support: []
+      evidence:
+        - source_ref: "timberlandinvestmentgroup.com release (opened 2026-08-26)"
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+    qualification: unresolved
+  object_boundary: >-
+    One Object. The named investors are represented as a single class-identified capital_in Leg
+    rather than as fourteen Legs with null amounts. CM-21 endorses naming evidenced counterparties
+    as separate Legs, and D5 makes granularity follow evidence; here the evidence establishes an
+    aggregate close of US$1.24 billion and a participant list with no per-investor amounts, so
+    fourteen Legs would assert fourteen relationships the sources do not individually evidence.
+    The tension between CM-21 and D5 is raised as a Coding Manual gap (see escalations) and is
+    not resolved in flight.
+  legs:
+    - leg_id: F-37-L1
+      object_uid: NF-F037-BTG-TIG-REFORESTATION
+      function: capital_in
+      from_entity:
+        identity: class_identified
+        entity_class: "limited partners in the BTG Pactual TIG Latin American Reforestation Strategy at final close"
+        class_basis: >-
+          The manager's release names the participants — BNDES, CAF, DEG, FMO and IFC among
+          development finance institutions; New Zealand Superannuation Fund and NGS Super; Tokio
+          Marine & Nichido Fire Insurance; Vale S.A. and Mitsui O.S.K. Lines; the Hempel Foundation
+          and the San Francisco State University Foundation; GenZero and Green Spark Ventures.
+          Participation in the close is therefore evidenced, while individual commitments are not
+          disclosed (CM-20, D5).
+      to_entity:
+        identity: unknown
+        class_basis: null
+      nature_relationship: none
+      realisation: realised
+      conditionality: none
+      capital_type: [fund_commitment]
+      return_expectation: unresolved
+      aggregation_boundary: at_entry
+      amount:
+        value: 1240000000
+        currency: USD
+        economic_type: capital_raised
+        basis: "Business Wire, 28 April 2026: US$1.24 billion raised at final close."
+        period: "at final close, 2026-04-28"
+      evidence:
+        - source_ref: "Business Wire release, 28 April 2026 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+      uncertainty: >-
+        The receiving endpoint is unknown rather than identified: no fund legal entity is named in
+        the recovered sources, only the strategy and its manager. return_expectation is unresolved;
+        the release refers to "sustainable returns" and "strong long-term returns" without a
+        documented target, and CM-39 forbids deriving market expectation from the vehicle type.
+    - leg_id: F-37-L2
+      object_uid: NF-F037-BTG-TIG-REFORESTATION
+      function: revenue_in
+      from_entity: {entity_ref: EN-MICROSOFT, identity: identified}
+      to_entity: {entity_ref: EN-BTG-PACTUAL-TIG, identity: identified}
+      nature_relationship: existence
+      independent_evidence_basis: >-
+        The manager's release records a finalised nature-based carbon removal credit agreement with
+        Microsoft for 8 million credits in June 2024, and separately records that the strategy's
+        first carbon project was issued credits under Verra VM0047 in April 2026. The object of the
+        agreement is the removal credit itself. The basis is the announced agreement and the
+        methodology issuance, neither of which depends on the Object's qualification status (R13).
+      realisation: contracted
+      conditionality: performance
+      support_type: earned_revenue_or_payment
+      revenue_source: carbon_payment
+      aggregation_boundary: at_entry
+      quantity:
+        quantity_type: contracted_delivery_volume
+        value: 8000000
+        unit: "carbon removal credits"
+        basis: "Business Wire and manager release: Microsoft, 8 million credits, June 2024."
+      amount:
+        value: null
+        currency: USD
+        economic_type: unresolved
+        basis: "No price or contract value is disclosed in the recovered sources."
+        period: null
+      payer:
+        payer_state: identified
+        payer_entity: EN-MICROSOFT
+        payment_object: carbon_outcome
+        payment_driver: commitment
+        payer_benefit: unknown
+        payer_benefit_basis: >-
+          The recovered sources establish the purchase but state nothing about what Microsoft
+          receives beyond the credits themselves. Reputational, ESG or claim benefit is not
+          inferred (CM-75). This is an evidence gap, not a vocabulary gap.
+        binding_instrument: contract
+        payer_stopping_rule: "E2 applied: Microsoft's own resources are diminished by the purchase; the analysis does not continue to Microsoft's customers."
+        time_basis:
+          - phase: "from agreement, June 2024"
+            effective_from: "2024-06"
+            relationship_state: contracted
+            payer_state: identified
+            note: "Delivery schedule and any expiry are not evidenced; the claim is not treated as timeless (E12)."
+      evidence:
+        - source_ref: "timberlandinvestmentgroup.com release (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+      uncertainty: >-
+        The receiving endpoint is coded as the manager, not the Object's own entity, because the
+        recovered sources attribute the agreement to BTG Pactual TIG. This is the same evidential
+        gap that leaves B2.4 unresolved. The legacy record's dating of the Microsoft offtake to
+        2043 is not evidenced in the recovered sources.
+    - leg_id: F-37-L3
+      object_uid: NF-F037-BTG-TIG-REFORESTATION
+      function: revenue_in
+      from_entity: {entity_ref: EN-META, identity: identified}
+      to_entity: {entity_ref: EN-BTG-PACTUAL-TIG, identity: identified}
+      nature_relationship: existence
+      independent_evidence_basis: >-
+        The manager's release records a finalised nature-based carbon removal credit agreement with
+        Meta in September 2024 for 1.3 million credits with options for a further 2.6 million. The
+        object of the agreement is the removal credit itself; the basis is the announced agreement
+        and stands independently of the qualification conclusion (R13).
+      realisation: contracted
+      conditionality: performance
+      support_type: earned_revenue_or_payment
+      revenue_source: carbon_payment
+      aggregation_boundary: at_entry
+      quantity:
+        quantity_type: contracted_delivery_volume
+        value: 1300000
+        unit: "carbon removal credits, with options for a further 2,600,000"
+        basis: "Business Wire and manager release: Meta, 1.3 million credits with options for 2.6 million additional, September 2024."
+      amount:
+        value: null
+        currency: USD
+        economic_type: unresolved
+        basis: "No price or contract value is disclosed."
+        period: null
+      payer:
+        payer_state: identified
+        payer_entity: EN-META
+        payment_object: carbon_outcome
+        payment_driver: commitment
+        payer_benefit: unknown
+        payer_benefit_basis: "As F-37-L2: no benefit is evidenced and none is inferred (CM-75)."
+        binding_instrument: contract
+        time_basis:
+          - phase: "from agreement, September 2024"
+            effective_from: "2024-09"
+            relationship_state: contracted
+            payer_state: identified
+            note: "The optional 2.6 million tranche is not exercised on the recovered evidence and is not counted as contracted."
+      evidence:
+        - source_ref: "timberlandinvestmentgroup.com release (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+  economic_support:
+    - support_type: earned_revenue_or_payment
+      revenue_source: carbon_payment
+      legs: [F-37-L2, F-37-L3]
+      basis: "Two finalised nature-based carbon removal credit agreements with named corporate counterparties."
+  investor_return:
+    - form: unresolved
+      legs: []
+      attribution:
+        state: unresolved
+        link_basis: not_established
+        basis: >-
+          No capital-return relationship is evidenced. The manager's release describes
+          "diversified return drivers through sustainable timber, land value creation and
+          removal-based carbon credits" but states no distribution mechanism. Coding
+          fund_distribution would derive the return form from the vehicle type, which CM-49 and
+          CM-39 forbid; absence of a capital-side record is unresolved, not no_financial_return
+          (CM-51).
+        confidence: low
+  derived:
+    qualifying_payment_state: unresolved
+    qualifying_payment_state_basis: >-
+      The offtake agreements are contracted, but whether the Object is a party to them is not
+      established (B2.4 unresolved), so no qualifying payment state can be derived for this Object.
+    mixed_economics: false
+    mixed_economics_basis: >-
+      One economic support entry only. Timber revenue is the strategy's stated second return
+      driver but no timber sale, counterparty, contract or amount is evidenced in the recovered
+      sources, and a support entry may not be authored without a supporting relationship
+      (CM-48, S6).
+  lifecycle:
+    existence: established
+    capital_formation: closed
+    capital_formation_basis: "Final close of US$1.24 billion announced 28 April 2026."
+    operation: operating
+    operation_basis: "20,000 hectares under restoration as of August 2026; first VM0047 credits issued April 2026."
+    closure: unresolved
+    investor_accessibility: closed_to_new_investors
+    investor_accessibility_basis: "Final close announced; no continuing offer is evidenced."
+  quantities:
+    - quantity_type: area_under_management
+      value: 660000
+      unit: acres
+      basis: "Manager release: approximately 660,000 acres, of which approximately 330,000 acres of native forest protected and restored and approximately 330,000 acres of commercial tree farms."
+    - quantity_type: physical_asset_stock
+      value: 20000
+      unit: "hectares under restoration"
+      basis: "Manager release, position as of August 2026."
+  unresolved:
+    - element: "b2_4_receiving_side"
+      what_is_missing: "evidence that the Latin American Reforestation Strategy, rather than BTG Pactual TIG or another TIG vehicle, is the contracting seller under the Microsoft and Meta agreements"
+    - element: "timber revenue relationship"
+      what_is_missing: "any evidenced timber sale, counterparty, contract or amount; the strategy's second stated return driver has no evidenced relationship in the recovered sources"
+    - element: "investor_return"
+      what_is_missing: "any statement of how limited partners are paid"
+    - element: "F-37-L2.amount / F-37-L3.amount"
+      what_is_missing: "offtake prices or contract values; the source-access manifest records that no contract-level artefact has a route in the legacy record"
+  escalations:
+    - class: coding_manual_gap
+      raised_on: "F-37-L1 endpoint granularity"
+      statement: >-
+        CM-21 and D5 point in different directions where a single aggregate close names many
+        participants without individual amounts. CM-21 says naming an evidenced counterparty is
+        not manufacturing granularity, which argues for one Leg per named investor; D5 says
+        granularity follows evidence, which argues for one aggregate Leg because no per-investor
+        relationship or amount is evidenced. FR-1 coded the aggregate representation and did not
+        park the record, because the gap affects Leg count only and touches no section 3 judgement
+        area — object_boundary under area 14 concerns splits and merges of Objects, not endpoint
+        granularity within one Leg. Recorded under CM-97; not patched in flight.
+      goes_to: "Database & Schema"
+  uncertainty: >-
+    Citation 1 of the source-access manifest for this record ("Web-Verifikation 2026-06-10
+    (Businesswire, timberlandinvestmentgroup.com)") records a verification act rather than an
+    artefact. FR-1 reconstructed it to the Business Wire release of 28 April 2026 and the
+    manager's own posting of the same announcement. Citation 2 (Forest Trends / TNC, "Gaining
+    Ground") was located but not read, because it carries a market-level observation about BTG
+    Pactual Timberland's position and no pointer in this encoding depends on it (CM-91).
+
+
+
+- object_uid: NF-F108-RE-DARWIN
+  name: "Rebalance Earth — RE(Darwin) UK catchment fund"
+  object_class: vehicle
+  geography: "United Kingdom (river catchments)"
+  vehicle_entity: null
+  operating_entity: EN-REBALANCE-EARTH
+  legacy_lineage: [F-108]
+  legacy_snapshot:
+    id: F-108
+    name: "Rebalance Earth (RE Darwin Fund)"
+    type: "Natural-capital fund (nature-as-a-service, UK catchments)"
+    size: "GBP 150M Ziel (RE Darwin); Seed-Kapital + erstes Investment Great Yellow (Maerz 2026); kein First Close belegt"
+    quadrant: revenue_case
+    anchor: contract
+    capital: institutional
+    mismatch: "watch — bezahlt wird Wasser-/Resilienz-Outcome, Biodiversitaet faehrt als Co-Benefit mit"
+    confidence: medium
+    status: verified
+    scope: core
+    market_role: fund
+    nature_thesis: mixed
+    enabler_ref: "none"
+    note: "lineage only; governs nothing (R7)"
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: >-
+        An identifiable Vehicle under B1 in the sense of CM-07, which separates identifiability from
+        constitution. The fund is named and specifically described: Impact Investor records
+        "RE(Darwin)" as standing for "Rebalance Earth Delivering Adaptation, Resilience, Water
+        Infrastructure through Nature", with a GBP 150 million target, pension funds as target
+        investors and a launch planned for early 2025; the manager's own site as opened on
+        2026-08-26 describes a 25-year closed-ended fund targeting approximately 10% net IRR and
+        launching in Q4 2026. Whether the fund has been constituted is a lifecycle question and is
+        recorded there, not here.
+      qualification_support: []
+      evidence:
+        - source_ref: "Impact Investor, 'Rebalance Earth seeks to scale up institutional investment in nature restoration', 19 September 2024 (impact-investor.com, opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "rebalance.earth (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_2_relationship_evidenced:
+      state: unresolved
+      basis: >-
+        No payment, allocation or contractual term is evidenced at the level of this Object. The
+        nature-as-a-service model and the Resilience Purchase Agreement are described as a model
+        rather than as executed agreements: Water Magazine records that the article "references
+        'outcome-based contracts' generally but provides no contract titles or identifiable
+        agreements". The Great Yellow transaction of March 2026 is announced without an amount and
+        is attributed to Rebalance Earth as manager, not to RE(Darwin). The capital evidence is
+        also at the wrong level: the West Yorkshire Pension Fund's own release of 9 September 2024
+        describes WYPF as "a significant minority shareholder" in Rebalance Earth, which is equity
+        in the operating company and not capital committed to the fund (CM-01, P-05), while the
+        manager's site states the fund is "Backed by West Yorkshire Pension Fund with a cornerstone
+        portfolio seeded with GBP 25m" without establishing whether that is a fund commitment.
+        What would settle this: a first close announcement, a named Resilience Purchase Agreement
+        or nature-as-a-service contract with a counterparty, or a fund-level capital commitment.
+      qualification_support: []
+      evidence:
+        - source_ref: "Water Magazine, 5 March 2026, 'Rebalance Earth invests in Great Yellow...' (opened 2026-08-26)"
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+        - source_ref: "West Yorkshire Pension Fund press release, 9 September 2024 (wypf.org.uk, opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_3_nature_object_as_such:
+      state: unresolved
+      basis: >-
+        Not assessable. The object of a relationship cannot be assessed where the relationship is
+        not established (R2b, CM-08). Had it been reachable, this record is the corpus's leading
+        candidate for the CM-68/69 separator — payments for flood mitigation and water quality are
+        the ecosystem-service side, statutory biodiversity net gain units the biodiversity side —
+        and the separator remains unexercised because B2.2 fails first.
+      qualification_support: []
+      evidence: []
+    b2_4_receiving_side:
+      state: unresolved
+      basis: "Not assessable: no qualifying relationship is established."
+      qualification_support: []
+      evidence: []
+    qualification: unresolved
+  legs: []
+  legs_basis: >-
+    No Leg is created. Every relationship the recovered sources describe is either at manager or
+    portfolio level rather than at the level of this Object, or is a described model rather than an
+    evidenced relationship. Creating a Leg with an unresolved realisation to hold the place would
+    assert a relationship the evidence does not establish (CM-85, CM-95).
+  asserted_classes:
+    - claim: >-
+        Payers are stated as "companies and organizations vulnerable to environmental risks",
+        paying annual premiums under nature-as-a-service contracts; Water Magazine names demand
+        from "corporates, utilities, developers, insurers and public bodies".
+      claimed_by: "Rebalance Earth (sponsor)"
+      why_not_class_identified: >-
+        A sponsor's target list does not constitute an evidenced class (CM-20, Part 8). No member
+        of any of these classes is evidenced as actually participating in a payment relationship
+        with this Object. The endpoint would be unknown.
+      evidence:
+        - source_ref: "rebalance.earth (opened 2026-08-26); Water Magazine, 5 March 2026 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    - claim: "Pension funds as target investors, with a GBP 150 million target for RE(Darwin)."
+      claimed_by: "Rebalance Earth (sponsor), reported by Impact Investor, 19 September 2024"
+      why_not_class_identified: "A target investor class asserted by the sponsor, with no evidenced commitment to the fund."
+      evidence:
+        - source_ref: "Impact Investor, 19 September 2024 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+  cross_level_observations:
+    - observation: >-
+        West Yorkshire Pension Fund provided "more than GBP 5m in seed capital" (Impact Investor,
+        September 2024) and is described on the manager's site as backing the fund "with a
+        cornerstone portfolio seeded with GBP 25m" (rebalance.earth, opened 2026-08-26). WYPF's own
+        release describes it as "a significant minority shareholder" in Rebalance Earth.
+      why_not_a_leg: >-
+        The recovered sources place this capital at the manager and portfolio level and do not
+        establish a commitment to RE(Darwin). Under CM-01 and P-05 equity in an operating company
+        does not place that company or its capital in the Object population.
+    - observation: >-
+        Rebalance Earth announced an investment in Great Yellow in March 2026, with no amount
+        disclosed, alongside an ambition to "mobilise GBP 1 billion into UK catchments within three
+        years and scale to GBP 10 billion over the next decade".
+      why_not_a_leg: >-
+        No amount, vehicle or counterparty relationship is established, and an announced ambition
+        does not qualify on its own (B3).
+  investor_return:
+    - form: unresolved
+      legs: []
+      attribution:
+        state: unresolved
+        link_basis: not_established
+        basis: >-
+          The manager states a target net IRR of approximately 10% over a 25-year closed-ended
+          structure and describes three revenue mechanisms — long-term contracted payments for
+          flood mitigation and water quality, statutory biodiversity net gain units, and
+          high-integrity UK carbon credits — but none is evidenced as an executed relationship, so
+          no return can be attributed to any of them. A stated target return is not a documented
+          return (CM-39).
+        confidence: low
+  derived:
+    qualifying_payment_state: unresolved
+    mixed_economics: false
+  lifecycle:
+    existence: unresolved
+    existence_basis: >-
+      Not established. Impact Investor reported a planned launch in early 2025; the manager's own
+      site as opened on 2026-08-26 states the fund is "launching Q4 2026". No first close is
+      evidenced in any recovered source, and the two accounts of the launch date are inconsistent.
+    capital_formation: raising
+    capital_formation_basis: "GBP 150 million target reported September 2024; no close evidenced."
+    operation: unresolved
+    closure: unresolved
+    investor_accessibility: unresolved
+  unresolved:
+    - element: "b2_2_relationship_evidenced"
+      what_is_missing: "a named nature-as-a-service contract or Resilience Purchase Agreement with a counterparty, or any executed payment relationship at fund level"
+    - element: "fund existence"
+      what_is_missing: "a first close, a fund legal entity, or a fund-level capital commitment"
+    - element: "WYPF capital"
+      what_is_missing: "whether the GBP 25 million cornerstone and the GBP 5 million seed are commitments to RE(Darwin) or capital in Rebalance Earth Ltd"
+    - element: "Great Yellow transaction"
+      what_is_missing: "amount, investing vehicle and instrument"
+  escalations: []
+  uncertainty: >-
+    Source-access note. The source-access manifest identifies citation 2 for this record (Impact
+    Investor, no title or date) as one of the two weakest locators in Batch 1; FR-1 recovered it as
+    the article of 19 September 2024. The operator's own site has changed materially since the
+    legacy retrieval date of 2026-07-08: the name RE(Darwin) does not appear on the site as opened
+    on 2026-08-26, and the GBP 150 million target has been replaced by a Q4 2026 launch and a
+    GBP 25 million cornerstone. The manifest's standing archive fallback could not be exercised
+    from the FR-1 environment (see BATCH_01_FR1_LOG.md section 4), so the state of the page at the
+    legacy retrieval date could not be checked.
+
+
+- object_uid: NF-F121-WWF-NATURE-IMPACT
+  name: "WWF France — Nature Impact"
+  object_class: vehicle
+  geography: "France (metropolitan; high-biodiversity-value forests)"
+  vehicle_entity: EN-WWF-FRANCE
+  operating_entity: EN-WWF-FRANCE
+  legacy_lineage: [F-121]
+  legacy_snapshot:
+    id: F-121
+    name: "WWF France — Nature Impact"
+    type: "NGO-backed PES fund (corporate mecenat; Obligation Reelle Environnementale-Vertraege)"
+    size: "EUR 40M Ziel ueber 10 Jahre (min. 70% an Projekttraeger); Ziel ~15.000 ha, ~400.000 t CO2 ueber 30 J."
+    quadrant: protection
+    anchor: contract
+    capital: philanthropic
+    mismatch: "no — Biodiversitaet selbst ist das Produkt"
+    confidence: medium
+    status: needs_review
+    scope: core
+    market_role: fund
+    nature_thesis: bio_onground
+    enabler_ref: "ORE (Obligation Reelle Environnementale, Loi Biodiversite 2016)"
+    note: "lineage only; governs nothing (R7). The legacy status needs_review is recorded because it bears on how much of this record's evidence was ever checked, not because it governs anything."
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: >-
+        An identifiable Vehicle under B1: a named dedicated fund of WWF France with its own capital
+        and a stated raise. WWF France describes it as "un fonds innovant du WWF France destine a
+        financer les projets des proprietaires forestiers souhaitant agir en faveur de la
+        biodiversite dans les forets francaises", with the objective "Lever 40M sur 10 ans, dont un
+        minimum de 70% beneficiant aux porteurs de projets". The fund is not evidenced as a separate
+        legal entity, so vehicle_entity is WWF France.
+      qualification_support: []
+      evidence:
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "Option Finance, 'WWF lance le fonds Nature Impact', 12 May 2023 (optionfinance.fr, opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_2_relationship_evidenced:
+      state: met
+      basis: >-
+        Payments and contractual terms are evidenced on both sides. Contributions in: Option Finance
+        records EUR 2 million collected in 2023 and states that the fund is financed by corporate
+        philanthropy; WWF France's own page lists more than forty named corporate contributors.
+        Payments out: the fund operates through "paiements pour services ecosystemiques (PSE)"
+        compensating forest owners to maintain existing forests or improve the management of
+        exploited ones, with a minimum of 70% of funds raised going to project holders. Terms:
+        Obligations Reelles Environnementales secure the commitments on the land for terms of up to
+        99 years.
+      qualification_support: [F-121-L1, F-121-L3]
+      evidence:
+        - source_ref: "Option Finance, 12 May 2023 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_3_nature_object_as_such:
+      state: met
+      basis: >-
+        The object of the contribution is forest biodiversity itself. The fund exists to finance
+        forest owners "souhaitant agir en faveur de la biodiversite", and the payment mechanism is
+        explicitly a payment for ecosystem services that compensates owners for maintaining or
+        improving forest condition rather than for a product. There is no conventional commodity
+        payment here to which B4 could attach, and no certification premium to which B8 could
+        attach: the contributors receive no product at all.
+      qualification_support: [F-121-L1]
+      evidence:
+        - source_ref: "Option Finance, 12 May 2023 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_4_receiving_side:
+      state: met
+      basis: >-
+        WWF France, the Object's own entity, receives the mecenat contributions and organises their
+        onward allocation to project holders under the 70% rule, and is the counterparty to the ORE
+        contracts on the land. It is on both the receiving and the organising side of the qualifying
+        relationship.
+      qualification_support: [F-121-L1]
+      evidence:
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    qualification: qualifies
+  legs:
+    - leg_id: F-121-L1
+      object_uid: NF-F121-WWF-NATURE-IMPACT
+      function: revenue_in
+      from_entity:
+        identity: class_identified
+        entity_class: "French companies and major donors contributing to Nature Impact under corporate mecenat"
+        class_basis: >-
+          Independent evidence establishes that members of the class actually participate rather
+          than are targeted. WWF France's Nature Impact page lists more than forty named corporate
+          contributors, among them Atos, Bouygues Construction, FDJ, La Banque Postale and Chaumet,
+          and Option Finance records EUR 2 million actually collected in 2023 and states that the
+          fund is financed entirely by corporate philanthropy under an exclusion policy. The class
+          is not a sponsor's target list (CM-20). Individual contributions are not disclosed, which
+          is why the endpoint is a class and not a set of identified Entities (D5).
+      to_entity: {entity_ref: EN-WWF-FRANCE, identity: identified}
+      nature_relationship: existence
+      independent_evidence_basis: >-
+        Option Finance, reporting independently of WWF, describes the mechanism as payments for
+        ecosystem services compensating forest owners to preserve or better manage forests, and
+        quotes WWF France's Aurelie Pontal that "il n'y a pas de retour sur investissement pour les
+        entreprises qui nous financent". The object of the contribution is therefore the forest
+        conservation outcome and nothing else, established by the reported mechanism and the
+        explicit absence of any return, independently of this Object's qualification status (R13).
+      realisation: realised
+      conditionality: none
+      support_type: philanthropic_grant
+      aggregation_boundary: at_entry
+      amount:
+        value: 2000000
+        currency: EUR
+        economic_type: capital_raised
+        basis: "Option Finance, 12 May 2023: EUR 2 million collected in 2023."
+        period: "2023"
+      payer:
+        payer_state: class_identified
+        payer_class: "French companies and major donors contributing to Nature Impact under corporate mecenat"
+        class_basis: "As the endpoint class above: more than forty named contributors on WWF France's own page and EUR 2 million collected in 2023 per Option Finance."
+        payment_object: biodiversity_outcome
+        payment_driver: discretionary
+        payer_benefit: unknown
+        payer_benefit_basis: >-
+          An evidence gap, not a vocabulary gap. The recovered sources establish that contributors
+          receive no financial return and describe no other benefit. French mecenat commonly carries
+          a fiscal benefit, but no recovered source evidences one on this fund, so recording
+          other_evidenced would itself be the inference CM-75 forbids.
+        binding_instrument: unknown
+        binding_instrument_basis: "Neither recovered source describes what binds a contributor to contribute; the ORE binds the land, not the payer."
+        payer_stopping_rule: >-
+          E2 applied and stops at the contributing companies: their own resources are diminished by
+          the contribution and they act as principals, not as agents or conduits. The analysis does
+          not continue to their customers or shareholders.
+        time_basis:
+          - phase: "from launch, 2023, across a ten-year raise"
+            effective_from: "2023"
+            relationship_state: realised
+            payer_state: class_identified
+            note: >-
+              Membership of the contributor class changes over the raise; the EUR 2 million is a
+              2023 figure and the named list is the position as at 2026-08-26. The claim is not
+              recorded as timeless (E12, CM-76).
+      evidence:
+        - source_ref: "Option Finance, 12 May 2023 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+      uncertainty: >-
+        payment_object is single-valued (CM-74). The fund states both a biodiversity objective and a
+        climate objective of 400,000 tonnes of additional CO2 storage over thirty years, but no
+        separate carbon payment, credit or carbon counterparty is evidenced; carbon is a stated
+        co-outcome of one indivisible philanthropic contribution whose stated purpose is forest
+        biodiversity. One source sentence naming two outcomes is not one payment for two objects.
+    - leg_id: F-121-L2
+      object_uid: NF-F121-WWF-NATURE-IMPACT
+      function: capital_deployment
+      from_entity: {entity_ref: EN-WWF-FRANCE, identity: identified}
+      to_entity:
+        identity: class_identified
+        entity_class: "French forest owners and project holders selected by WWF France under Nature Impact"
+        class_basis: >-
+          Participation is evidenced rather than planned: WWF France records that the initial calls
+          protect "plus de 28 000 arbres-habitats vivants", which requires selected project holders
+          under contract, and Option Finance describes the payments-for-ecosystem-services mechanism
+          compensating forest owners. No individual project holder is named in the recovered sources.
+      nature_relationship: existence
+      independent_evidence_basis: >-
+        WWF France's own page states the allocation rule — a minimum of 70% of funds raised benefits
+        project holders — and records initial project calls already protecting habitat trees; Option
+        Finance independently describes the payments as compensating owners for maintaining or
+        improving forest management. The object of the transfer is the conservation action on the
+        land, evidenced by the mechanism and the completed calls rather than by any qualification
+        conclusion (R13).
+      realisation: realised
+      conditionality: unresolved
+      deployment_class: downstream_movement_of_identified_nature_payment
+      aggregation_boundary: at_delivery
+      allocation_rule: "A minimum of 70% of funds raised benefits project holders (WWF France, Nature Impact page)."
+      amount:
+        value: null
+        currency: EUR
+        economic_type: unresolved
+        basis: "No disbursed amount is stated in the recovered sources; only the minimum 70% allocation rule."
+        period: null
+      payer:
+        payer_state: not_applicable
+        upstream_payer_leg: F-121-L1
+        basis: >-
+          Downstream movement of the Nature payment already identified at F-121-L1. The Payer is
+          counted once, at the contributor, and no second Payer is created because the transfer is
+          operationally a deployment (CM-40, R15, F11).
+      evidence:
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "Option Finance, 12 May 2023 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+      uncertainty: >-
+        conditionality is unresolved: whether project-holder payments are contingent on verified
+        maintenance or are fixed under the ORE is not stated in either recovered source, and C7
+        requires that distinction to be preserved rather than guessed.
+    - leg_id: F-121-L3
+      object_uid: NF-F121-WWF-NATURE-IMPACT
+      function: contractual_term
+      from_entity:
+        identity: class_identified
+        entity_class: "French forest owners entering Obligations Reelles Environnementales under Nature Impact"
+        class_basis: "The same project-holder class as F-121-L2; the ORE is the instrument through which their commitments are secured."
+      to_entity: {entity_ref: EN-WWF-FRANCE, identity: identified}
+      nature_relationship: terms
+      realisation: contracted
+      conditionality: performance
+      binds: >-
+        Obligations Reelles Environnementales, real environmental obligations under the French Loi
+        Biodiversite of 2016, registered against the forest parcels and securing the biodiversity
+        commitments for terms of up to 99 years (WWF France, Nature Impact page).
+      payer:
+        payer_state: not_applicable
+        basis: >-
+          C4 and R3: a terms relationship has no Nature Payer by construction. The Nature payment
+          itself is represented once, at F-121-L1, and the ORE is the durability term attaching to
+          it, not a second payment.
+      evidence:
+        - source_ref: "wwf.fr/nature-impact (opened 2026-08-26): commitments 'allant jusqu'a 99 ans'"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+  economic_support:
+    - support_type: philanthropic_grant
+      legs: [F-121-L1]
+      basis: >-
+        Corporate mecenat contributions. No revenue_source is recorded, because a philanthropic
+        grant is not earned revenue and the two must never be comparable as one economic category
+        (CM-43, S6).
+  investor_return:
+    - form: no_financial_return
+      legs: []
+      attribution:
+        state: not_applicable
+        link_basis: not_applicable
+        basis: >-
+          Derived from the capital side on positive evidence, not from the absence of a capital
+          record (CM-50, CM-51). Option Finance quotes WWF France directly: "il n'y a pas de retour
+          sur investissement pour les entreprises qui nous financent". Contributors are payers, not
+          capital providers seeking return, and no capital_return relationship exists to attribute.
+        confidence: medium
+  derived:
+    qualifying_payment_state: operating
+    qualifying_payment_state_basis: >-
+      At least one realised qualifying payment is evidenced: Option Finance records EUR 2 million
+      actually collected in 2023 on a relationship whose Nature Relationship is existence, and WWF
+      France records initial project calls already completed. This is an Object-level state derived
+      from a realised qualifying payment, not from a realised deployment (E11, CM-64). Not
+      continuing: realisation across at least two distinct periods is not evidenced — the EUR 2
+      million is a single-year figure and the contributor list carries no dates.
+    qualifying_payment_state_first_use: >-
+      First occurrence in migration of the Object-level state operating (CM-47, migration plan
+      Phase 2). Recorded here for vocabulary first-use review at G3.
+    mixed_economics: false
+  lifecycle:
+    existence: established
+    existence_basis: "Fund launched and collecting; EUR 2 million raised in 2023."
+    capital_formation: raising
+    capital_formation_basis: "EUR 40 million objective over ten years; EUR 2 million collected in 2023."
+    operation: operating
+    operation_basis: "Initial project calls completed; habitat trees under protection."
+    closure: unresolved
+    investor_accessibility: not_applicable
+    investor_accessibility_basis: "There are no investors: contributors receive no financial return, so investor accessibility does not apply. This is a real state, distinct from closed_to_new_investors (CM-63)."
+  amounts:
+    - value: 40000000
+      currency: EUR
+      economic_type: capital_target
+      basis: "WWF France: 'Lever 40M sur 10 ans'; Option Finance: 'plus de 40 millions' over ten years."
+      period: "ten years from 2023"
+  quantities:
+    - quantity_type: target_area
+      value: 15000
+      unit: hectares
+      basis: "WWF France and Option Finance: 15,000 hectares of threatened forest to be preserved."
+    - quantity_type: target_outcome_volume
+      value: 400000
+      unit: "tonnes CO2 additional storage over 30 years"
+      basis: "WWF France and Option Finance: 400,000 tonnes of additional CO2 storage over thirty years."
+  unresolved:
+    - element: "F-121-L2.amount"
+      what_is_missing: "amounts actually disbursed to project holders; only the minimum 70% allocation rule is published"
+    - element: "F-121-L1.payer.payer_benefit"
+      what_is_missing: "any evidenced benefit to contributors, fiscal or otherwise"
+    - element: "F-121-L2.conditionality"
+      what_is_missing: "whether project-holder payments are performance-contingent or fixed"
+    - element: "ORE contract instruments"
+      what_is_missing: "the ORE instruments themselves; the source-access manifest records that they are not among the cited sources"
+  escalations: []
+  uncertainty: >-
+    Both sources are French-language and were read in French; the pointer bases quote the French
+    verbatim where the wording carries the judgement. Two hectare figures appear on WWF France's
+    page — 15,000 hectares of forest preserved and support for more than 50,000 hectares — and FR-1
+    records the 15,000 figure as the target area because it is the figure both sources carry, while
+    noting the second rather than reconciling them.
+
+
+
+- object_uid: NF-F128-TPUT
+  name: "Threadneedle Property Unit Trust — Carlshead Farm BNG habitat bank"
+  object_class: vehicle
+  geography: "England (North Yorkshire)"
+  vehicle_entity: EN-TPUT
+  operating_entity: EN-COLUMBIA-THREADNEEDLE-RE
+  legacy_lineage: [F-128]
+  legacy_snapshot:
+    id: F-128
+    name: "Columbia Threadneedle Real Estate — Carlshead Farm (Threadneedle Property Unit Trust)"
+    type: "BNG-Habitat-Bank innerhalb eines offenen Immobilien-Unit-Trust"
+    size: "198 ha Gesamtflaeche; 365 acres Habitat-Bank unter Conservation Covenant; 984 Off-Site-Biodiversity-Units; erwartete Erloese ~GBP 17 Mio. ueber 10 Jahre; Manager-AUM $662 Mrd. (nicht Fondsvolumen)"
+    quadrant: underwritable
+    anchor: mandate
+    capital: institutional
+    mismatch: "no — mandate-Anker (BNG) erzeugt Kaeufer und Haftungspflichtigen zugleich"
+    confidence: medium
+    status: verified
+    scope: core
+    market_role: instrument
+    nature_thesis: bio_onground
+    enabler_ref: "E-02"
+    note: "lineage only; governs nothing (R7). The manager AUM figure is recorded here as lineage and appears nowhere as an Object amount (CM-28c)."
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: >-
+        An identifiable Vehicle under B1: the Threadneedle Property Unit Trust, an open-ended
+        property unit trust, named as the purchaser in the trade press and confirmed by IPE Real
+        Assets — "The open-ended Threadneedle Property Unit Trust buys Carlshead Farm in North
+        Yorkshire".
+      qualification_support: []
+      evidence:
+        - source_ref: "BE News, 'Columbia Threadneedle Real Estate makes first natural capital investment' (benews.co.uk, opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "IPE Real Assets, 'Columbia Threadneedle makes UK natural capital debut with 490-acre farm' (realassets.ipe.com, opened 2026-08-26; body behind registration, headline and standfirst read)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_2_relationship_evidenced:
+      state: met
+      basis: >-
+        An allocation and a contractual term are evidenced, which is what B2.2 requires; a realised
+        payment is not, and is not required. Allocation: 365 of the 490 acres of Carlshead Farm are
+        designated to operate as a biodiversity net gain habitat bank. Contractual term: "The farm
+        will enter a conservation covenant, securing biodiversity delivery for 30-plus years"
+        (Columbia Threadneedle). Prospective payment: "The scheme is expected to generate
+        approximately 984 biodiversity units across 365 acres", to be sold to developers who "must
+        purchase biodiversity units from nearby habitat creation projects in England". B6 permits a
+        prospective qualifying relationship where the Vehicle and the relationship are sufficiently
+        identifiable and evidenced.
+      qualification_support: [F-128-ALLOC-1, F-128-L1]
+      evidence:
+        - source_ref: "Columbia Threadneedle Investments, 'From policy to portfolio: investing in UK natural capital' (columbiathreadneedle.com, opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+        - source_ref: "BE News (opened 2026-08-26): '365 acres' operating as 'a BNG habitat bank under a conservation covenant'"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: >-
+        The object of the allocation and of the prospective unit sale is biodiversity as such: a
+        biodiversity unit under the Environment Act 2021 regime is a measured biodiversity outcome,
+        not a commodity produced using Nature and not a certification attribute attaching to one.
+        Neither B4 nor B8 applies. The remaining farmland activity is conventional and is treated
+        as such.
+      qualification_support: [F-128-ALLOC-1, F-128-L1]
+      evidence:
+        - source_ref: "Columbia Threadneedle insight page (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    b2_4_receiving_side:
+      state: met
+      basis: >-
+        The Threadneedle Property Unit Trust holds the land, enters the conservation covenant and
+        is the seller of the biodiversity units; it is on both the organising and the receiving side
+        of the qualifying relationship.
+      qualification_support: [F-128-ALLOC-1, F-128-L1]
+      evidence:
+        - source_ref: "BE News (opened 2026-08-26); Columbia Threadneedle insight page (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    qualification: qualifies
+  object_boundary: >-
+    One Object: the trust. The habitat bank is an asset and an activity within it, not a second
+    Object: it has no capital of its own and no separate legal counterparty, and every evidenced
+    relationship endpoint is the trust. See the allocation boundary test below, which reaches the
+    same place from the P-07 direction.
+  designated_allocation:
+    allocation_id: F-128-ALLOC-1
+    object_uid: NF-F128-TPUT
+    basis: >-
+      365 of the 490 acres of Carlshead Farm, acquired by the Threadneedle Property Unit Trust, are
+      designated to operate as a biodiversity net gain habitat bank under a conservation covenant.
+      This is an attribute of the financing structure, not a Leg and not a Nature Relationship (B7,
+      CM-26).
+    what_is_allocated: "365 of 490 acres of Carlshead Farm, held within the Threadneedle Property Unit Trust"
+    nature_object: >-
+      Habitat creation and maintenance generating approximately 984 off-site biodiversity units
+      under the mandatory biodiversity net gain regime of the Environment Act 2021, secured by a
+      conservation covenant for 30-plus years.
+    monetary_amount:
+      value: null
+      currency: GBP
+      economic_type: designated_allocation
+      basis: >-
+        Not disclosed. BE News records that the farm was bought at "an undisclosed price", and no
+        recovered source publishes a figure for the allocated 365 acres. Recorded as null rather
+        than as a stand-in figure (CM-28c, CM-81).
+      period: null
+    allocation_boundary:
+      narrower_financing_boundary: not_identifiable
+      boundary_test_basis: >-
+        The test was run and produced a negative result. What was looked for: a sub-structure,
+        sleeve, facility, programme, mandate or other bounded financing component to which the
+        biodiversity allocation is economically and evidentially attributable. What the evidence
+        establishes: the habitat bank is an asset and an activity inside the trust. It has no
+        capital of its own, no separate legal counterparty and no separate financing; the trust
+        buys the farm, the trust enters the covenant and the trust would sell the units. Under
+        CM-28b an asset, a site or an activity with no capital of its own and no separate legal
+        counterparty is not a financing boundary, and inventing one here to avoid qualifying the
+        parent is not permitted. The parent Vehicle therefore qualifies and the allocation stays
+        explicitly bounded.
+      qualifying_level: parent_vehicle
+      vehicle_level_attribution_prohibited: true
+      bounded_scope_note: >-
+        This allocation may never be read as evidence of the size, capital, revenue or return of the
+        Threadneedle Property Unit Trust, and never as evidence about Columbia Threadneedle Real
+        Estate's wider assets under management. The manager-level AUM figure carried in the legacy
+        record appears nowhere in this encoding as an amount. The trust's total size is not recorded
+        as an Object amount, and the approximately GBP 17 million of anticipated revenue is a
+        projection attaching to the allocated 365 acres only, not to the trust.
+    evidence:
+      - source_ref: "BE News (opened 2026-08-26)"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+      - source_ref: "Columbia Threadneedle insight page (opened 2026-08-26)"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+  legs:
+    - leg_id: F-128-L1
+      object_uid: NF-F128-TPUT
+      function: revenue_in
+      from_entity:
+        identity: class_identified
+        entity_class: "developers in England subject to the mandatory biodiversity net gain requirement of the Environment Act 2021 who must purchase off-site biodiversity units"
+        class_basis: >-
+          A statutory duty constitutes a class (CM-20, Part 8). Columbia Threadneedle states that
+          "developers must purchase biodiversity units from nearby habitat creation projects in
+          England", and the duty under the Environment Act 2021 establishes that members of the
+          class are actually required to participate in the relevant relationship. No individual
+          purchaser is identified, and none is asserted.
+      to_entity: {entity_ref: EN-TPUT, identity: identified}
+      nature_relationship: existence
+      independent_evidence_basis: >-
+        The manager's own published statement establishes the object of the payment independently of
+        any qualification conclusion: "The scheme is expected to generate approximately 984
+        biodiversity units across 365 acres", sold into a market in which "developers must purchase
+        biodiversity units from nearby habitat creation projects in England". The unit is the object
+        of the payment, and the statutory duty establishes the demand independently of the trust.
+      realisation: prospective
+      conditionality: unresolved
+      support_type: earned_revenue_or_payment
+      revenue_source: biodiversity_payment
+      aggregation_boundary: at_entry
+      quantity:
+        quantity_type: issuable_unit_inventory
+        value: 984
+        unit: "off-site biodiversity units"
+        basis: "Columbia Threadneedle: 'approximately 984 biodiversity units across 365 acres'."
+      amount:
+        value: 17000000
+        currency: GBP
+        economic_type: projected_revenue
+        basis: >-
+          Columbia Threadneedle: "delivering anticipated revenues of around GBP 17 million over 10
+          years". This is a projection and carries its own economic type; it is never aggregated
+          with realised or committed amounts (CM-79, F8).
+        period: "10 years"
+      payer:
+        payer_state: class_identified
+        payer_class: "developers in England subject to the mandatory biodiversity net gain requirement of the Environment Act 2021"
+        class_basis: "As the endpoint class above: the duty constitutes the class and the manager's own statement evidences the purchase requirement."
+        payment_object: biodiversity_outcome
+        payment_driver: obligation
+        payer_benefit: unknown
+        payer_benefit_basis: >-
+          An evidence gap held open deliberately. The recovered sources establish that developers
+          must purchase units; they do not state what the developer receives. Recording permission
+          would be an inference from how the regime is generally understood to work rather than
+          from anything the recovered sources say, and CM-75 forbids inferring Payer Benefit. This
+          is the single most likely divergence on this record and is flagged as such.
+        binding_instrument: statutory_or_regulatory_rule
+        binding_instrument_basis: >-
+          The duty arises under the Environment Act 2021. The instrument binding a specific buyer to
+          this specific seller is not evidenced, and the two questions are separate (E10).
+        payer_stopping_rule: >-
+          E2 applied: the developer's own resources are diminished by the unit purchase; the analysis
+          does not continue to home buyers or occupiers.
+      evidence:
+        - source_ref: "Columbia Threadneedle insight page (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+      uncertainty: >-
+        No unit sale is evidenced. realisation is prospective and conditionality is unresolved: no
+        purchase agreement, price or delivery condition is published. The GBP 17 million figure is
+        described by its own source as anticipated.
+    - leg_id: F-128-L2
+      object_uid: NF-F128-TPUT
+      function: capital_deployment
+      from_entity: {entity_ref: EN-TPUT, identity: identified}
+      to_entity:
+        identity: unknown
+        entity_class: null
+      nature_relationship: none
+      realisation: realised
+      conditionality: none
+      deployment_class: ordinary_return_seeking_deployment
+      aggregation_boundary: at_delivery
+      amount:
+        value: null
+        currency: GBP
+        economic_type: capital_deployed
+        basis: "BE News: the farm was acquired at 'an undisclosed price'."
+        period: "2026"
+      quantity:
+        quantity_type: physical_asset_stock
+        value: 490
+        unit: "acres (approximately 198 hectares)"
+        basis: "BE News: '490-acre Carlshead Farm in North Yorkshire'; Agri Investor: '198ha'."
+      evidence:
+        - source_ref: "BE News (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+      uncertainty: >-
+        The vendor is not named. nature_relationship is none: the object of the acquisition is
+        agricultural land, a conventional asset, and ownership of a natural asset does not qualify
+        on its own (B3). The Nature payment is represented once, at F-128-L1.
+    - leg_id: F-128-L3
+      object_uid: NF-F128-TPUT
+      function: contractual_term
+      from_entity: {entity_ref: EN-TPUT, identity: identified}
+      to_entity:
+        identity: unknown
+        entity_class: null
+      nature_relationship: terms
+      realisation: contracted
+      conditionality: performance
+      binds: >-
+        A conservation covenant over 365 acres of Carlshead Farm "securing biodiversity delivery for
+        30-plus years" (Columbia Threadneedle). The covenant is the durability instrument on which
+        the biodiversity units depend.
+      payer:
+        payer_state: not_applicable
+        basis: "C4 and R3: a terms relationship has no Nature Payer by construction. The payment is represented once, at F-128-L1."
+      evidence:
+        - source_ref: "Columbia Threadneedle insight page (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+        - source_ref: "BE News (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+      uncertainty: >-
+        The responsible body to which the covenant runs is not named in the recovered sources. The
+        legacy record states a 30-year covenant; the manager's own page states "30-plus years".
+  nature_market_relationships:
+    - relationship_type: qualifying_payment_occurs_through_mechanism
+      counterpart: "Biodiversity Net Gain regime, England (Environment Act 2021)"
+      canonical_status: unresolved
+      canonical_status_basis: >-
+        The regime creates the purchase duty, but CM-03c holds that a legacy cross-reference is
+        lineage and never evidence of canonical Mechanism status, and no assessment of the regime
+        against canonical B1 has been made in this batch. Unresolved, not confirmed.
+      affected_legs: [F-128-L1]
+      evidence:
+        - source_ref: "Columbia Threadneedle insight page (opened 2026-08-26)"
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+  economic_support:
+    - support_type: earned_revenue_or_payment
+      revenue_source: biodiversity_payment
+      legs: [F-128-L1]
+      basis: "Prospective sale of approximately 984 off-site biodiversity units to BNG-liable developers."
+  investor_return:
+    - form: unresolved
+      legs: []
+      attribution:
+        state: unresolved
+        link_basis: not_established
+        basis: >-
+          Nothing about unit-holder returns is evidenced in the recovered sources, and under P-07 and
+          R20 no trust-level capital, revenue or return may be attributed to Nature without separate
+          evidence in any case. Coding fund_distribution would derive the form from the vehicle type
+          (CM-49).
+        confidence: low
+  derived:
+    qualifying_payment_state: unresolved
+    qualifying_payment_state_basis: >-
+      The conservation covenant is contracted but the qualifying payment relationship is not: no
+      unit sale agreement with any developer is evidenced, so the state is neither contracted nor
+      operating. Unresolved is written explicitly and is not a null (CM-86b, P-09).
+    mixed_economics: false
+    mixed_economics_basis: >-
+      One economic support entry. The legacy record names lease and agricultural revenue on the
+      remaining acreage, and the manager's page refers to farmland base value as downside
+      protection, but no agricultural or lease payment, tenant or amount is evidenced, and a support
+      entry may not be authored without a supporting relationship (CM-48, S6).
+  lifecycle:
+    existence: established
+    capital_formation: not_applicable
+    capital_formation_basis: "The trust is open-ended and pre-existing; this record concerns an allocation within it, and no capital formation event is evidenced for the allocation."
+    operation: operating
+    operation_basis: "Farm acquired and entering the covenant; habitat bank not yet selling units."
+    closure: unresolved
+    investor_accessibility: unresolved
+    investor_accessibility_basis: >-
+      The trust is described as open-ended, which bears on accessibility at trust level; no
+      accessibility state is recorded for the allocation, and trust-level accessibility is not
+      attributed to it (P-07).
+  quantities:
+    - quantity_type: area_under_covenant
+      value: 365
+      unit: acres
+      basis: "BE News and Columbia Threadneedle: 365 acres under conservation covenant as a BNG habitat bank."
+  unresolved:
+    - element: "F-128-L1.realisation"
+      what_is_missing: "any executed biodiversity unit sale; the revenue figure is a projection by its own source"
+    - element: "F-128-L1.payer.payer_benefit"
+      what_is_missing: "a statement of what the purchasing developer receives; the recovered sources establish the duty but not the benefit"
+    - element: "purchase price and fund share"
+      what_is_missing: >-
+        the acquisition price and the allocation's share of the trust; the legacy record records both
+        as unpublished, and the two subscription sources that might carry them were not accessible
+    - element: "covenant counterparty and duration"
+      what_is_missing: "the responsible body to which the conservation covenant runs, and its exact term"
+    - element: "agricultural and lease revenue"
+      what_is_missing: "any evidenced tenant, lease or agricultural payment on the remaining acreage"
+  escalations: []
+  uncertainty: >-
+    Source-access outcome. Two of the three cited sources for this record are subscription trade
+    press: Carbon Pulse article number 534126 and BE News. BE News proved openly readable and
+    carried the vehicle, the acreage and the undisclosed price. Carbon Pulse was not accessible and
+    the third cited source is a self-declared secondary aggregation. FR-1 therefore substituted a
+    source not in the manifest but stronger than the two it replaces: the manager's own published
+    insight page, which carries the 984 units, the approximately GBP 17 million over ten years and
+    the 30-plus year covenant directly. That the manifest's paywalled routes were not needed on this
+    record is an access outcome worth recording, not a general expectation.
+
+
+rejected_candidates:
+
+- candidate_uid: RC-F118-REBOUND
+  name: "RE.bound Resilience Bond (Program)"
+  legacy_lineage: [F-118]
+  disposition: rejected_no_entity_retained
+  rejection_rule: >-
+    B1 with B3. No identifiable Vehicle or Mechanism is established. RE.bound is a designed
+    framework, not a structure with its own capital through which money passes and not a system of
+    rules under which money passes between third parties. Its own concluding programme report states
+    that it "does not contemplate any specific financial transactions", and that the opportunities it
+    sets out "are not descriptions of any specific Resilience Bond transactions". B3 excludes an
+    announced ambition, a product label and a proposed asset class on their own, and CM-02a forbids
+    weakening B1's Mechanism limb to produce a positive test.
+  rejection_basis: >-
+    The rule supports the sentence "No identifiable financing structure established" and nothing
+    stronger. It is a statement about what the evidence establishes, not a verdict on re:focus
+    partners or on the resilience bond concept (CM-86a). No entity is retained: re:focus partners,
+    RMS, Swiss Re and the Rockefeller Foundation appear as programme participants in the recovered
+    sources, and none appears as a counterparty on any Leg of any Object in this batch.
+  legacy_snapshot:
+    id: F-118
+    name: "RE.bound Resilience Bond (Program)"
+    type: "Konzeptionelles Framework — Resilience Bond. NIE EMITTIERT."
+    quadrant: protect
+    anchor: contract
+    capital: institutional
+    mismatch: "yes — avoided-loss-Attribution als struktureller Blocker"
+    confidence: high
+    status: verified
+    scope: adjacent
+    market_role: instrument
+    nature_thesis: mixed
+    enabler_ref: "none"
+    note: "lineage only; governs nothing."
+  b2_assessment_at_rejection:
+    b2_1_identifiable_object:
+      state: not_met
+      basis: >-
+        Affirmatively established by a named source rather than inferred from silence, which is what
+        CM-05 requires before not_met may be used. The RE.bound Program Report of September 2017,
+        the programme's own concluding publication, states: "This report does not contemplate any
+        specific financial transactions, and re:focus does not endorse or recommend any specific
+        financial instruments", and "All of the opportunities highlighted in this report are general
+        examples intended to serve as inspiration for decision-makers facing similar risks; they are
+        not descriptions of any specific Resilience Bond transactions." The report describes the
+        programme as two design phases, the first validating "the conceptual basis for a new class
+        of Resilience Bonds" and the second engaging potential public sector sponsors. Artemis.bm,
+        writing independently on 9 December 2015, describes RE:bound as "a partnership between
+        re:focus partners, risk modeller RMS, reinsurance firm Swiss Re and The Rockefeller
+        Foundation" that created "a new framework", and reports the release of a conceptual report,
+        not an issuance. Neither B1 limb is satisfied: there is no structure with its own capital,
+        and there is no evidenced rule system with repeatability and governance under which money
+        passes between third parties.
+      qualification_support: []
+      evidence:
+        - source_ref: "re:focus partners, 'A Guide for Public-Sector Resilience Bond Sponsorship — Insuring for Resilience', RE.bound Program Report, September 2017 (refocuspartners.com, opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+        - source_ref: "Artemis.bm, 'Resilience (catastrophe) bond framework developed by RE:bound', 9 December 2015 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: medium
+    b2_2_relationship_evidenced:
+      state: unresolved
+      basis: >-
+        No payment, allocation or contractual term is evidenced. The resilience rebate is described
+        as a design: "The second step is to capture the cost savings from the reduction in coupons
+        paid to investors and distribute these savings to bond sponsor(s) in the form of a resilience
+        rebate which can be used to finance risk reduction investments." That is a mechanism
+        specification, not an evidenced relationship. Unresolved rather than not_met: the recovered
+        sources establish that the programme's own publications describe no transaction, which is
+        not the same as affirmative evidence that no relationship exists anywhere.
+      qualification_support: []
+      evidence:
+        - source_ref: "RE.bound Program Report, September 2017 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    b2_3_nature_object_as_such:
+      state: unresolved
+      basis: >-
+        Not assessable: the object of a relationship cannot be assessed where the relationship is not
+        established (R2b, CM-08). Had it been reached, the question would have been a hard one and
+        worth recording: the object of a resilience rebate is avoided catastrophe loss, and CM-69
+        holds that generic resilience, avoided financial loss and risk reduction are not ecosystem
+        service payments unless ecological mediation is evidenced. The programme's own account of
+        why it stalled is that the mediation could not be modelled robustly.
+      qualification_support: []
+      evidence: []
+    b2_4_receiving_side:
+      state: unresolved
+      basis: "Not assessable: no Object is identified and no qualifying relationship is established."
+      qualification_support: []
+      evidence: []
+    qualification: does_not_qualify
+  negative_findings:
+    - finding_type: no_issuance_under_the_programme
+      what_was_checked: >-
+        Whether any Resilience Bond was issued under the RE.bound programme, and specifically whether
+        the programme's own publications describe an executed transaction.
+      result: >-
+        Scoped negative, and scoped deliberately narrowly. The programme's concluding report of
+        September 2017 states in terms that it "does not contemplate any specific financial
+        transactions" and that its worked opportunities "are not descriptions of any specific
+        Resilience Bond transactions". Artemis.bm in December 2015 reports the framework and a
+        conceptual report, with no issuance. FR-1 therefore records: no issuance is described in any
+        recovered programme publication up to September 2017. FR-1 does not record the broader claim
+        that no Resilience Bond has ever been issued in the decade since, because the source that
+        would carry it could not be reached.
+      verification:
+        protocol: >-
+          Both named programme-level artefacts in the source-access manifest were pursued. The
+          re:focus programme report was opened in full at its published address. The Artemis.bm item
+          was opened. The RMS newsroom item of 9 December 2015 was pursued to its named address and
+          is gone: the publisher has been absorbed into Moody's and the URL now returns a 302
+          redirect to a Moody's insurance landing page. The manifest's standing web-archive fallback
+          could not be exercised from the FR-1 environment. The Insurance Insider ILS / Trading Risk
+          article, which is the only recovered-source candidate for the "never issued in ten years"
+          claim, is subscription trade press and is disallowed to automated retrieval by the
+          publisher's robots policy; no subscription route was available.
+        sources:
+          - "re:focus partners RE.bound Program Report, September 2017 — opened"
+          - "Artemis.bm, 9 December 2015 — opened"
+          - "RMS newsroom, 9 December 2015 — unrecoverable, publisher absorbed into Moody's, URL redirects"
+          - "Insurance Insider ILS / Trading Risk, 'Resilience bonds: A concept too ambitious or ahead of its time?' — unrecoverable, robots-disallowed subscription publisher"
+        as_of: "2026-08-26"
+      uncertainty: >-
+        Two of the four cited sources were not recoverable, and one of them is the source the legacy
+        record relies on for its strongest claim. The negative finding is therefore bounded to the
+        programme's own publications and to 2017, and the legacy assertion that no resilience bond
+        has been issued in approximately ten years is recorded as unverified rather than carried
+        forward. Source silence is never a negative finding (CM-83); what is recorded here is what
+        two named sources affirmatively state.
+  preserved_observations:
+    - observation: >-
+        The programme's own design places the payer at the insurance sponsor: "The sponsor of a cat
+        bond is the insurance policy holder. Sponsors (or co-sponsors) are responsible for paying
+        premiums and are direct beneficiaries of any payout." The rebate mechanism runs from reduced
+        expected loss to reduced coupons to a payment back to the sponsor.
+      why_preserved: >-
+        This is the clearest worked statement in Batch 1 of a beneficiary-pays structure in which the
+        Nature or green-infrastructure asset is monetised through avoided loss rather than through a
+        payment for a Nature outcome. It is preserved so that the reasoning is not lost when the
+        record leaves the Object population (CM-01a by analogy), and because it bears directly on the
+        CM-68/69 separator: whether avoided catastrophe loss with evidenced ecological mediation is
+        an ecosystem service payment is a question this record poses and does not answer.
+      evidence:
+        - source_ref: "RE.bound Program Report, September 2017 (opened 2026-08-26)"
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    - observation: >-
+        The Rockefeller Foundation is credited as the programme funder in the 2017 report; Artemis
+        additionally names RMS and Swiss Re as partners. The 2017 report itself does not name RMS,
+        Swiss Re or Goldman Sachs in the text recovered.
+      why_preserved: "Participant attribution differs between the two recovered sources; recorded rather than reconciled."
+  unresolved:
+    - element: "post-2017 issuance history"
+      what_is_missing: >-
+        a recoverable source covering the period after September 2017. Both candidates are
+        unrecoverable from the FR-1 environment.
+  escalations: []
+  source_recovery_note: >-
+    FR-1 opened no prior pilot encoding, pilot finding, pilot diff or selection note for this record.
+    Two of four cited sources were unrecoverable and the reasons are recorded above.
+  process_note_superseded: >-
+    The adopted reading's note recorded this candidate as the Batch-1 blind re-encode record, which
+    was true when FR-1 wrote it. It is no longer true: the sample was withdrawn under P-11 section 3
+    because a mandatory blind-re-encoder input states this candidate's disposition and Leg count
+    outright. The sampled record is F-03. The stale clause is corrected here rather than carried
+    forward as a false statement; nothing about the encoding of this candidate changes.
+
+held_out_records:
+# Not encoded here. Each is held out for a stated governance reason, not for want of evidence.
+# Absence from this file is never an encoding, a disposition or a verdict.
+
+- record: F-03
+  reason_class: information_state_of_this_integration_owner
+  reason: >-
+    F-03 is the Batch-1 blind re-encode sample (P-11 section 3). The session acting as integration
+    owner had already read the Blind Reader return in full, including its encoding summary, in an
+    earlier turn of the same conversation. P-13 requires the Batch-1 adjudicated encoding to be
+    constructed in isolation from the Blind Reader result, and QA section 9's controlling principle
+    is that a session which has seen a prohibited item does not become eligible by being told to
+    ignore it. Encoding F-03 here would make the later comparison uninterpretable: agreement could
+    not be distinguished from contamination.
+  required_action: >-
+    A session that has never seen the F-03 Blind Reader output produces this record's adjudicated
+    encoding from the same four inputs. Nothing else about F-03 is open — the reconciliation
+    reconciled it and A-6 disposed of its one adjudication item.
+  owner: "Product HQ to designate a clean integration session"
+
+- record: F-10
+  reason_class: open_adjudication_item
+  reason: >-
+    K-2 is undecided: the investor-return attribution state on the variable coupon is
+    attributable_to_specific_engine / instrument_mechanics on one read and unresolved /
+    not_established on the other, and A-2 OPTION C does not settle it. The frozen schema's
+    ATTRIBUTION_STATES vocabulary has no value meaning "pending adjudication", so writing this
+    record at all requires writing one of the two contested values and thereby deciding K-2.
+  owner: "Product HQ — K-2"
+
+- record: F-73
+  reason_class: open_adjudication_item
+  reason: >-
+    K-1 is undecided: b2_4 is met under one reading of the A-1 x A-4 interaction and unresolved
+    under the other, and the two derive different verdicts. B2 condition states admit no
+    "pending" value, so writing this record requires deciding K-1.
+  owner: "Product HQ — K-1"
+
+- record: F-114
+  reason_class: parked_pending_methodology
+  reason: >-
+    Parked on CM-02 / CM-69 (whether ProFloresta+ is a Mechanism, whether the winning suppliers are
+    the Objects, or whether there is no Object). Its material disagreement MD-7 (does an auction
+    award evidence a payment relationship under B2.2) is deferred, not decided, and the record has
+    not had a complete second read — SR-1 declared two of three revenue Legs not fully drafted.
+    Writing the disputed Legs from either read would decide MD-7.
+  owner: "Methodology — CM-02 / CM-69; then a completed second read (gate G3-5)"
+
+- record: F-134
+  reason_class: parked_pending_methodology
+  reason: >-
+    Parked on CM-28a (whether a dedicated Nature mandate constitutes a B7 allocation where the
+    evidence does not establish what is financed). Its material disagreement MD-8 (does the fund
+    have an evidenced credit-service revenue relationship when no borrower, loan or deployment is
+    evidenced) is deferred, not decided. A-1 has been applied to the Leg endpoints and to SR-1's
+    vehicle_entity, but that does not dispose of MD-8, and recording or omitting economic_support
+    would decide it.
+  owner: "Methodology — CM-28a"
+
+carried_to_g3:
+# Items the reconciliation or the adjudication routed to G3. Recorded here so they are visible on
+# the encoding they attach to. None is decided in this file.
+- item: "F-37 aggregation_boundary on the offtake Legs — at_entry (adopted reading) against at_delivery (other read). Must be settled before any figure from this batch is aggregated under F11. Entangled with K-7 (are the frozen model's worked-case tables normative or descriptive), because the F11 worked chain is what points to at_entry."
+- item: "F-37 investor-return attribution — recorded here as a consequential application of A-1 and flagged for G3 confirmation, not as an independent decision. See BATCH_01_K3_CONSTRUCTION.md section 3."
+- item: "Evidence linkage and confidence distribution across the batch (QA section 4), including the F-108 and F-128 pointer differences the reconciliation routed to G3."
+- item: "F-108 parked-flag inconsistency between the two reads."
+- item: "F-121 sponsor entity treatment against A-1's bar on manager substitution — a cross-record consistency question, not an adjudication item."
+- item: >-
+    Mandatory-input disclosure, batch-wide. Eight of the ten authorised records are named in the frozen
+    Minimum V1 Model or Coding Manual, and for several the frozen text states judgement values outright —
+    F-128's object merge, its P-07 allocation boundary and its Payer class; F-121's payment_object,
+    payer_benefit and deployment class; F-108's R2b correction and its downgraded attribution. Only F-03
+    and F-73 are named nowhere in either frozen document. Where the two reads agree on an element the
+    frozen text already states, that agreement is explained by shared disclosure at least as well as by
+    independent reproduction, and QA section 5 requires such agreement to be investigated rather than
+    counted. This is the same defect class that withdrew the original blind re-encode sample, found on
+    further records. Recorded here, not decided; it bears on G3 and on what the batch is allowed to
+    support under QA section 7.

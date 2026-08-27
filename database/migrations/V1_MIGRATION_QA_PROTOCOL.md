@@ -1,13 +1,15 @@
 # V1 Migration QA Protocol
 
 ```
-STATUS: MANDATORY — v1.2
+STATUS: MANDATORY — v1.3
 ```
 
-**Version:** v1.2, 2026-08-27 (v1.1, 2026-08-26)
+**Version:** v1.3, 2026-08-27 (v1.2, 2026-08-27; v1.1, 2026-08-26)
 **Authority:** Product Decision **P-06** (migration may not begin until this protocol is complete) and Product Decision **P-10** (migration review governance: independent second read and risk-based human adjudication)
 **Governs:** every record migrated from `database/legacy/` into `database/staging/`, and every promotion from staging into `database/source/`
-**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-10) → `MINIMUM_V1_MODEL_v1.0.md` → `V1_CODING_MANUAL_v1.0.md` → this protocol
+**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-13) → `MINIMUM_V1_MODEL_v1.0.md` → `V1_CODING_MANUAL_v1.0.md` → this protocol
+
+**What changed in v1.3 (P-12, P-13):** §9 carries the four prospective **Blind Reader isolation requirements** of P-12 §2 as preconditions verified before a BR session starts, and records the K-3 **integration owner** of P-13 as a role defined, like the others, by information state. The BR information condition itself is **not weakened** — the allowed and prohibited lists are unchanged; what changes is that three of the four requirements become properties of the delivered artefact and of the session setup rather than obligations a reader could only discharge after the fact. Nothing else in this protocol changes: the fourteen §3 areas, the gates, the halt conditions and the escalation classes are unchanged.
 
 **What changed in v1.2 (P-11):** the Batch-1 blind re-encode sample is **`F-03`** (§5, §9). The previously sampled record is withdrawn — its encoding outcome is stated in a mandatory blind-re-encoder input, so the blind condition is not satisfiable on it. §9 now states the BR information condition explicitly, in allowed/prohibited form, and §5 carries the standing eligibility test for every future sample. The blind re-encode requirement is **not** weakened: it remains mandatory, genuinely blind and a batch-level condition of promotion. Nothing else in this protocol changes — the fourteen §3 areas, the gates, the halt conditions and the escalation classes are unchanged.
 
@@ -241,6 +243,7 @@ Under P-10 the reading roles are defined by **information state**, not by job ti
 | **FR — first reader / coder** | reads the original sources and produces the migration encoding: the values, the bases, the escalations raised. Never the verdict (§2). | works from canonical governance, the frozen model and manual, the immutable legacy record and the original sources |
 | **SR — independent second reader** | the fourteen §3 areas, independently assessed against sources it reopened itself. Signs per area, not per record. | **separate session.** May receive: canonical governance; frozen model and manual; the immutable legacy record; the approved source-access manifest; the original sources. May **not** receive before completing its independent assessment: FR staging YAML, FR notes, FR reasoning, FR qualification result, FR judgement-field values |
 | **BR — blind re-encoder** | a full independent re-encode under the §5 sampling rate. **Batch 1: `F-03`** (P-11). | **further separate session.** Blind to FR output *and* to the FR/SR reconciliation *and* to every adjudication of the sampled record — see the BR information condition below |
+| **Integration owner** | the batch's **record of encoding**, produced under P-13 from the two reads, the reconciliation and the accepted adjudications | **non-reader**: not FR, SR or BR for any record it encodes. post-reconciliation + post-accepted-adjudication + **pre-blind-reader-comparison**; no BR output for a record it encodes; no new research |
 | **Human adjudicator** | decides material FR/SR disagreements in the twelve categories in §1; records the decision, its basis and the rejected reading | sees both readings — by definition, and only after both are complete |
 | **Database & Schema lead** | G3: cross-record consistency, methodology-drift detection, vocabulary first-use review, permitted and prohibited batch claims (§7), escalation classification (§6), batch promotion | sees the whole batch |
 | **Methodology** | methodological decisions; changes to the Constitution | — |
@@ -266,6 +269,31 @@ bundle carrying any of the above.
 **Consequences.** Exposure to a prohibited item is treated as §8.6 is treated: the BR is void and is redone by a clean
 session, not repaired. BR's own session identity and an explicit information-barrier confirmation are recorded with
 its encoding.
+
+**BR isolation preconditions (P-12 §2), verified before the session starts.** These are properties of the delivered
+artefact and of the session setup. A reader cannot discharge them after the fact, and a reader cannot un-see an
+injection that happens before its first turn.
+
+| # | Precondition | Owner |
+|---|---|---|
+| 1 | the BR basis is delivered as a **self-contained, single-ref** artefact; a bundle whose prerequisite commits the reader does not hold is not a basis | Database & Schema |
+| 2 | **no delivery artefact mixes permitted and prohibited refs** — the artefact handed to BR carries the basis ref and nothing else | Database & Schema |
+| 3 | the session **starts without project-memory exposure**, including any automatically injected memory index; where the environment injects memory before the first turn, project memory is disabled for that session | whoever starts the BR session; recorded in the handoff start gate and confirmed by the reader in its barrier statement |
+| 4 | the **permitted input basis is enumerated exhaustively by path** in the handoff alongside the prohibited list, and the sample's eligibility against every permitted input is recorded before sampling is confirmed (§5, P-11 §3) | Database & Schema |
+
+**One retrospective ruling, recorded so it is not mistaken for a standing tolerance.** P-12 §1 rules that the Batch-1
+`F-03` blind re-encode stands, on a finding that the involuntary exposure disclosed no encoding, disposition, Leg
+count, key figure or judgement value for the sampled record. It is case-specific and it does not weaken this section.
+The principle above is unchanged: a session that has seen a prohibited item does not become eligible by being told to
+ignore what it has read.
+
+**Integration owner (P-13) — the role that produces the batch's record of encoding.** A **non-reader**: not FR, not
+SR, not BR for any record it encodes. Its information state is **post-reconciliation + post-accepted-adjudication +
+pre-blind-reader-comparison**. It may receive the two independent reads, the reconciliation record, accepted
+adjudication outcomes and the decisions in force. It may **not** receive any Blind Reader output for a record it
+encodes — the same information-state test applied to this role — and it performs no new research. Where a material
+disagreement is open, deferred or parked, it writes nothing for the affected element and holds the record out with the
+reason and owner recorded. Neither reader's file is edited, and neither is canonical by default.
 
 Hard constraints:
 
