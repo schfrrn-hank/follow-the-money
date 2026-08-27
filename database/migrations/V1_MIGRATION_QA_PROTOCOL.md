@@ -1,13 +1,15 @@
 # V1 Migration QA Protocol
 
 ```
-STATUS: MANDATORY — v1.1
+STATUS: MANDATORY — v1.2
 ```
 
-**Version:** v1.1, 2026-08-26
+**Version:** v1.2, 2026-08-27 (v1.1, 2026-08-26)
 **Authority:** Product Decision **P-06** (migration may not begin until this protocol is complete) and Product Decision **P-10** (migration review governance: independent second read and risk-based human adjudication)
 **Governs:** every record migrated from `database/legacy/` into `database/staging/`, and every promotion from staging into `database/source/`
 **Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-10) → `MINIMUM_V1_MODEL_v1.0.md` → `V1_CODING_MANUAL_v1.0.md` → this protocol
+
+**What changed in v1.2 (P-11):** the Batch-1 blind re-encode sample is **`F-03`** (§5, §9). The previously sampled record is withdrawn — its encoding outcome is stated in a mandatory blind-re-encoder input, so the blind condition is not satisfiable on it. §9 now states the BR information condition explicitly, in allowed/prohibited form, and §5 carries the standing eligibility test for every future sample. The blind re-encode requirement is **not** weakened: it remains mandatory, genuinely blind and a batch-level condition of promotion. Nothing else in this protocol changes — the fourteen §3 areas, the gates, the halt conditions and the escalation classes are unchanged.
 
 **What changed in v1.1 (P-10):** G2 is performed by an **independent second reader** operating in a separate session under enforced information separation, rather than necessarily by a second human person. Roles are named explicitly (§9). Material FR/SR disagreement is adjudicated by a human (§1). Batch 1 additionally runs as an Economics Calibration (§11). **The fourteen mandatory G2 judgement areas in §3 are unchanged** — unchanged in number, in scope and in the requirement that each is signed individually. Nothing in v1.1 changes qualification rules, evidence states, Object architecture or permitted claims.
 
@@ -52,7 +54,7 @@ Exit 0 is the only passing result. A record with violations does not enter stagi
 - FR and SR **may not be the same model session**, and **may not share a context** — not the same conversation, not a continued session, not a session seeded with the first session's transcript, summary or output.
 - SR **may receive**: canonical governance (Product Brief, Methodological Constitution, `PRODUCT_DECISIONS.md`); the frozen `MINIMUM_V1_MODEL_v1.0.md` and `V1_CODING_MANUAL_v1.0.md`; the immutable legacy record; the approved source-access manifest; the original sources.
 - SR **may not receive, before completing its independent assessment**: FR's staging YAML; FR's notes; FR's reasoning; FR's qualification result; FR's judgement-field values.
-- **Prior pilot encodings are out of bounds for FR, SR and BR alike.** `database/staging/v1_pilot_reencoded.yaml` and `database/staging/v1_pilot_selection.md` contain earlier encodings of records that also appear in the migration batches — seven of the ten Batch-1 records (`F-10`, `F-37`, `F-108`, `F-114`, `F-121`, `F-128`, and the blind re-encode record `F-118`). They are prior readings, not evidence. A reader who opens one is no longer independent of it, and for `F-118` doing so voids the blind re-encode. This is also what makes the plan's reproduction test meaningful: the question is whether the frozen documents are usable by someone who has *not* seen the pilot encoding.
+- **Prior pilot encodings are out of bounds for FR, SR and BR alike.** `database/staging/v1_pilot_reencoded.yaml` and `database/staging/v1_pilot_selection.md` contain earlier encodings of records that also appear in the migration batches — seven of the ten Batch-1 records (`F-10`, `F-37`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`). They are prior readings, not evidence. A reader who opens one is no longer independent of it. The Batch-1 blind re-encode record `F-03` is **not** among them — that is why it is eligible (§5, P-11) — and a reader who opens a pilot encoding of any Batch-1 record has ended the independence of the read that follows it. This is also what makes the plan's reproduction test meaningful: the question is whether the frozen documents are usable by someone who has *not* seen the pilot encoding.
 - The separation is recorded per record: which session produced FR, which produced SR, and confirmation that SR completed its assessment before exposure. An unrecorded separation is treated as a breached one (§8.6).
 
 **Agreement is not verification.** Two independent readers with correlated priors can be confidently wrong in the same direction, and that is exactly this corpus's failure mode: the plausible, complete-looking record that overstates what is known. FR/SR agreement is permission to proceed to G3 and nothing more. It may never be described — internally or publicly — as verification, human review or audit.
@@ -160,7 +162,7 @@ Sampling applies to the remaining fields and to drift:
 
 | Check | Rate | Trigger |
 |---|---|---|
-| **BR — blind full re-encode**, in a further separate session, blind to FR output *and* to the FR/SR reconciliation | **1 in 10 records**, selected before the batch is coded — **Batch 1: `F-118`** | a material divergence on any §3 area escalates the whole batch to full re-review |
+| **BR — blind full re-encode**, in a further separate session, blind to FR output *and* to the FR/SR reconciliation *and* to any adjudication of the record | **1 in 10 records**, selected before the batch is coded — **Batch 1: `F-03`** (P-11; replaces the withdrawn original sample, see below) | a material divergence on any §3 area escalates the whole batch to full re-review |
 | FR-vs-FR consistency on the same construct across records | each batch | two records assigning different `revenue_source` to the same economic fact |
 | Vocabulary first use | every occurrence | a value reaching first use is reviewed and recorded (CM-47) — the pilot leaves `non_return_public_funding`, two deployment classes and several revenue sources unexercised |
 | Legacy field leakage | every batch, via R7 | a legacy classification reappearing outside `legacy_snapshot` |
@@ -168,6 +170,10 @@ Sampling applies to the remaining fields and to drift:
 | **FR/SR agreement rate** per §3 area | every batch | an agreement rate near 100% is investigated, not celebrated — under P-10 it is the expected signature of a leaked information barrier or of correlated readers, before it is evidence of quality |
 
 **Drift is expected to be downward in honesty, not upward.** The pressure at record 90 is to code faster and more confidently than at record 10. The blind re-encode exists to make that visible.
+
+**Sample eligibility — standing test, every batch (P-11).** Before a blind re-encode sample is confirmed, the candidate record is checked against **every document the blind re-encoder is required to read**. A record whose disposition, Leg count, verdict, key figures or judgement values are disclosed by a mandatory input is **not eligible**, and a run on such a record measures nothing while producing an artefact that looks like it measured something. Batch 1's original sample was withdrawn on exactly this test: the frozen Minimum V1 Model states its disposition and its Leg count outright. The replacement sample is `F-03`, which no mandatory input encodes.
+
+**A record adjudicated at record level is likewise ineligible unless the adjudication is held out of BR's inputs.** General rules registered in `PRODUCT_DECISIONS.md` are rules and are given to BR; record-level dispositions live in `database/migrations/` and are not.
 
 **BR is the only check that is blind to both readers.** Where FR and SR are model sessions, BR is the protocol's sole defence against correlated error, and its result is read as such: a BR divergence on a record that FR and SR agreed on is a finding about the *method*, not only about the record.
 
@@ -234,11 +240,32 @@ Under P-10 the reading roles are defined by **information state**, not by job ti
 |---|---|---|
 | **FR — first reader / coder** | reads the original sources and produces the migration encoding: the values, the bases, the escalations raised. Never the verdict (§2). | works from canonical governance, the frozen model and manual, the immutable legacy record and the original sources |
 | **SR — independent second reader** | the fourteen §3 areas, independently assessed against sources it reopened itself. Signs per area, not per record. | **separate session.** May receive: canonical governance; frozen model and manual; the immutable legacy record; the approved source-access manifest; the original sources. May **not** receive before completing its independent assessment: FR staging YAML, FR notes, FR reasoning, FR qualification result, FR judgement-field values |
-| **BR — blind re-encoder** | a full independent re-encode under the §5 sampling rate. **Batch 1: `F-118`.** | **further separate session.** Blind to FR output *and* to the FR/SR reconciliation and adjudication |
+| **BR — blind re-encoder** | a full independent re-encode under the §5 sampling rate. **Batch 1: `F-03`** (P-11). | **further separate session.** Blind to FR output *and* to the FR/SR reconciliation *and* to every adjudication of the sampled record — see the BR information condition below |
 | **Human adjudicator** | decides material FR/SR disagreements in the twelve categories in §1; records the decision, its basis and the rejected reading | sees both readings — by definition, and only after both are complete |
 | **Database & Schema lead** | G3: cross-record consistency, methodology-drift detection, vocabulary first-use review, permitted and prohibited batch claims (§7), escalation classification (§6), batch promotion | sees the whole batch |
 | **Methodology** | methodological decisions; changes to the Constitution | — |
 | **Product HQ** | architectural contradictions; changes to frozen v1.0; permitted public claims; authorisation of the next batch | — |
+
+**BR information condition, stated explicitly (P-11).** BR is a role defined by what it has *not* seen. A session
+that has seen any prohibited item below is not eligible to act as BR for that record, whatever its instructions say,
+and cannot become eligible by being told to ignore what it has read.
+
+**BR may receive:** canonical governance (`governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`,
+`methodology/02_METHODOLOGICAL_CONSTITUTION_v1.2_FINAL.md`, `governance/PRODUCT_DECISIONS.md`); the frozen
+`MINIMUM_V1_MODEL_v1.0.md` and `V1_CODING_MANUAL_v1.0.md` at their current versions; this protocol; the immutable
+legacy record; the approved source-access manifest; `V1_MIGRATION_PLAN.md`; the original sources; and the migration
+gate for its own G1 run.
+
+**BR may not receive, at any point before its encoding is complete and committed:** FR's staging YAML, log, notes,
+reasoning, qualification result or judgement values; SR's staging YAML or judgement values; the FR/SR reconciliation
+record or disagreement register; the adjudication packet; any adjudication outcome or record-level disposition; any
+prior pilot encoding (`database/staging/v1_pilot_reencoded.yaml`, `database/staging/v1_pilot_selection.md`); any
+Product HQ correspondence about the sampled record; any project memory, chat history, briefing note or delivered
+bundle carrying any of the above.
+
+**Consequences.** Exposure to a prohibited item is treated as §8.6 is treated: the BR is void and is redone by a clean
+session, not repaired. BR's own session identity and an explicit information-barrier confirmation are recorded with
+its encoding.
 
 Hard constraints:
 
