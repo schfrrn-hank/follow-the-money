@@ -1,0 +1,672 @@
+# Batch 1 — Blind Re-Encode (BR) of F-03
+#
+# Produced under V1_MIGRATION_QA_PROTOCOL.md v1.2 §5/§9 and
+# database/migrations/BATCH_01_BR_HANDOFF.md, on branch migration/batch-01-br-f03
+# cut from migration/batch-01-br-basis @ e8cc4ece63113dc8153ef8064351073993243b39.
+#
+# This file is a Blind Reader artefact. It is NOT canonical data, it is NOT a
+# reconciliation, and it has NOT been compared with any other encoding.
+# The execution log is database/migrations/BATCH_01_BR_LOG.md.
+
+meta:
+  artefact: batch_01_blind_re_encode
+  record: F-03
+  role: BR
+  produced_by_session: cowork-session-01LDSv4ZsobjSzgi3LprLmCC (Claude, claude-opus-5), 2026-08-27
+  basis_branch: migration/batch-01-br-basis
+  basis_commit: e8cc4ece63113dc8153ef8064351073993243b39
+  model_version: MINIMUM_V1_MODEL_v1.0.md v1.1
+  coding_manual_version: V1_CODING_MANUAL_v1.0.md v1.1
+  comparison_performed: none
+
+entities:
+  EN-EIB:
+    name: European Investment Bank
+    entity_type: multilateral_development_bank
+    basis: "Named as lender in the EIB project database entry for project 20150607 and in EIB press release 2017-102 (11/04/2017)."
+  EN-REWILDING-EUROPE-CAPITAL:
+    name: Rewilding Europe Capital
+    entity_type: financing_structure_counterparty
+    basis: "Named by the EIB project database as the promoter / financial intermediary of project 20150607, and named as the loan counterparty in EIB press release 2017-102: 'The EUR 6 million loan agreement with Rewilding Europe Capital'."
+    uncertainty: "The evidence does not establish whether Rewilding Europe Capital has separate legal personality. The EIB describes it as 'a special purpose financial intermediary' and names it as promoter; its own page describes it as 'a small loans facility of Rewilding Europe'. Recorded as the named counterparty of the evidenced relationships only. No vehicle or SPV is asserted (P-11 §1 distinction 1)."
+  EN-REWILDING-EUROPE:
+    name: Rewilding Europe
+    entity_type: foundation_or_ngo
+    basis: "rewildingeurope.com/rewilding-europe-capital/: 'Rewilding Europe Capital (REC) is a small loans facility of Rewilding Europe.'"
+  EN-DUTCH-POSTCODE-LOTTERY:
+    name: Dutch Postcode Lottery
+    entity_type: lottery_funder
+    basis: "rewildingeurope.com/rewilding-europe-capital/: 'With the support of the European Investment Bank and Dutch Postcode Lottery, Rewilding Europe Capital provides concessional loans to small businesses located in and around rewilding landscapes.'"
+  EN-SNOWCHANGE:
+    name: Snowchange
+    entity_type: ngo_borrower
+    basis: "EIB news item 11/01/2019: 'In 2017, REC provided a 75,000-euro loan to Snowchange to purchase and conserve the restored Linnunsuo wetland.'"
+
+objects:
+  - object_uid: F-03
+    name: Rewilding Europe Capital
+    object_class: vehicle
+    geography: European Union
+    vehicle_entity: EN-REWILDING-EUROPE-CAPITAL
+    operating_entity: EN-REWILDING-EUROPE
+    object_boundary: "One Object. D2 places the Object at Rewilding Europe Capital, the facility at which external counterparties (the EIB as lender; borrowing enterprises) transact. No split and no merge. The individual sub-loans are deployments within the facility, not separate Objects: they have no capital of their own and no separate financing counterparty (CM-12, CM-28b). Rewilding Europe, the foundation that operates the facility, is retained as an Entity and is not itself a candidate Object on this record's evidence (CM-01)."
+
+    legacy_lineage:
+      register: database/legacy/nature_funds_register.yaml.md
+      record_id: F-03
+      register_version: "1.21"
+
+    legacy_snapshot:
+      # Lineage only. Governs nothing (R7). Reproduced from the immutable legacy register.
+      id: F-03
+      name: Rewilding Europe Capital
+      type: "impact debt (konzessionäre Darlehen)"
+      size: "Kumulatives Portfolio ~€2,4M (>20 SMEs); EIB-Facility €6M; Max €100k/Empfänger"
+      geo: Europa
+      instrument: "Kleinstdarlehen an nature-based SMEs (Ökotourismus, Naturprodukte)"
+      flow: "SME-Umsätze (Tourismus, Naturprodukte)"
+      payer_obligation: "Kunden der SMEs; EIB-Backing auf Facility-Ebene"
+      quadrant: revenue_case
+      anchor: contract
+      capital: blended
+      mismatch: "no — ehrliches Kleinst-Impact-Debt-Instrument; kein Kostüm"
+      confidence: high
+      status: verified
+      scope: core
+      market_role: fund
+      nature_thesis: bio_onground
+      enabler_ref: "none"
+      updated: 2026-06-10
+      note: "Sehr kleines Volumen. Kein vergleichbarer Skalierungs-Kandidat zu größeren Funds."
+
+    qualification:
+      b2_1_identifiable_object:
+        state: met
+        basis: >-
+          Rewilding Europe Capital is an identifiable Vehicle under B1: a structure with its own capital
+          through which money passes. The EIB project database entry for project 20150607 records a signed
+          intermediated loan to 'a special purpose financial intermediary, providing loans to probiodiversity
+          businesses', and REC's own page describes 'a small loans facility' with stated instrument mechanics
+          (maximum 100,000 euros per loan, 2–6% interest, maximum repayment term 8 years). This is a distinct
+          financing structure, not a strategy, a label or a pipeline (B1, B3, CM-01). B2.1 is identifiability,
+          not existence (CM-07); existence is recorded separately under lifecycle.
+        qualification_support: [F-03-L1, F-03-L3]
+        evidence: [EV-EIB-PROJECT-01, EV-REC-PAGE-01]
+
+      b2_2_relationship_evidenced:
+        state: met
+        basis: >-
+          Available evidence establishes payments and a contractual term associated with the Object.
+          (i) A capital relationship into the facility: the EIB project database records project 20150607 as
+          'Signed' with signature date 07/04/2017, and EIB press release 2017-102 of 11/04/2017 records
+          'The EUR 6 million loan agreement with Rewilding Europe Capital'. The amount is in conflict across
+          authoritative sources and is left unresolved (see amounts and uncertainty); the existence of the
+          relationship is not in conflict. (ii) A deployment relationship out of the facility: REC's own page
+          records '2.3 million euros disbursed' and '22 REC loans provided', and the EIB news item of
+          11/01/2019 names an individual disbursement ('In 2017, REC provided a 75,000-euro loan to
+          Snowchange'). (iii) A contractual term: the EIB project database records that 'baseline
+          biodiversity/ecosystem LIFE indicators' are included in contractual frameworks. B2.2 asks whether a
+          payment, allocation or contractual term is evidenced, not what its object is; the object of the
+          relationship is assessed separately at B2.3.
+        qualification_support: [F-03-L1, F-03-L3, F-03-L4, F-03-L6]
+        evidence: [EV-EIB-PROJECT-01, EV-EIB-PR-2017, EV-REC-PAGE-01, EV-EIB-NEWS-2019]
+
+      b2_3_nature_object_as_such:
+        state: unresolved
+        basis: >-
+          Not established on the recovered evidence, and it turns on a question the frozen documents do not
+          settle. Two support forms can carry B2.3 met (R11 as amended by P-11 §2; CM-09): an `existence`
+          Nature Relationship, or a designated allocation.
+          (a) No `existence` relationship is evidenced. What the facility itself receives is debt service from
+          its borrowers. Under CM-13 the economic analysis stops at the Object boundary: a credit facility's
+          revenue source is `credit_service`, not its borrowers' tourism, forestry, fisheries or
+          nature-product sales, and B4 states in terms that tourism and comparable revenue do not become
+          payments for Nature because ecosystems contribute to production. No counterparty is evidenced as
+          paying REC for a Nature-related asset, activity, outcome or obligation as such. The contractual
+          biodiversity-indicator requirement is a `terms` relationship and, under the P-11 §2 disposition of
+          CM-09 / R11, does not carry B2.3 by itself.
+          (b) The remaining path is a B7 designated allocation. The evidence does establish a
+          Nature-dedicated lending mandate — the EIB records lending to 'probiodiversity businesses,
+          including commercial conservation projects', targeting businesses 'that will have a positive impact
+          on restoring landscapes, ecosystems and biodiversity', with biodiversity/ecosystem indicators
+          required in contractual frameworks, operations possibly inside Natura 2000 sites, and support for
+          Biodiversity Strategy Target 2 — and one individual loan whose stated object is a Nature asset
+          ('to purchase and conserve the restored Linnunsuo wetland'). Whether a dedicated Nature lending
+          mandate to third-party operating businesses is a B7 allocation that itself satisfies the
+          object-of-payment condition, as against a B3 thematic investment tilt, is the open methodological
+          question already registered against CM-28a and owned by Methodology. It is not resolved here
+          (QA protocol §6, standing rule 1). Escalation ESC-BR-F03-01 refers.
+          Recorded as `unresolved`, not `not_met`: a live qualification path exists and is unsettled, so
+          `not_met` would overstate what the evidence and the rules establish (CM-05).
+        qualification_support: []
+        evidence: [EV-EIB-PROJECT-01, EV-REC-PAGE-01, EV-EIB-NEWS-2019, EV-EIB-PR-2017]
+
+      b2_4_receiving_side:
+        state: met
+        basis: >-
+          On every relationship evidenced on this record the Object sits on the receiving, organising or
+          intermediation side. REC is the receiving side of the EIB capital relationship (F-03-L1: EIB →
+          REC), the organising side of the deployment relationships (F-03-L3, F-03-L4: REC → borrowers), and
+          the EIB describes it in terms as 'a special purpose financial intermediary'. This condition is
+          assessed independently of B2.3 (CM-04): it records that the Object is not a bystander to the
+          relationships evidenced on it, and it asserts nothing about whether any of those relationships is a
+          qualifying one. Where B2.3 remains unresolved, this condition does not carry the record.
+        qualification_support: [F-03-L1]
+        evidence: [EV-EIB-PROJECT-01, EV-REC-PAGE-01]
+
+      qualification: unresolved
+      qualification_derivation_note: >-
+        Derived, not authored (QA protocol §2, R1): three conditions met, B2.3 unresolved, none not_met,
+        therefore the verdict is `unresolved`. The verdict was not written before the four conditions were
+        assessed in order.
+
+    legs:
+      - leg_id: F-03-L1
+        object_uid: F-03
+        function: capital_in
+        from_entity:
+          entity_ref: EN-EIB
+          identity: identified
+        to_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        nature_relationship: none
+        realisation: contracted
+        conditionality: unresolved
+        capital_type: [debt]
+        return_expectation: unresolved
+        instrument_form: >-
+          Intermediated loan under the Natural Capital Financing Facility (NCFF), described by the EIB as a
+          joint initiative of the European Investment Bank and the European Commission with Commission
+          funding through the LIFE Programme.
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: unresolved
+          basis: >-
+            The amount is left unresolved because authoritative sources conflict and the approved evidence
+            rules do not resolve the conflict (P-11 §1 distinction 7). Verbatim: EIB project database, project
+            20150607, 'EIB Finance Amount: EUR 2,000,000', status 'Signed', signature date '07/04/2017'.
+            EIB press release 2017-102, 11/04/2017: 'The EUR 6 million loan agreement with Rewilding Europe
+            Capital'. EIB story, 09/08/2017: 'the European Investment Bank just lent them EUR 6 million'.
+            EIB news item, 11/01/2019: 'The EIB has already approved a 6 millon euro loan facility for
+            Rewilding Europe Capital, with the latter agreeing a 2 million euro loan under this facility in
+            April 2017.' The 2019 item offers a reading that would reconcile the two figures as facility
+            ceiling and drawn tranche, but two earlier EIB publications describe the EUR 6 million itself as
+            the loan agreed and lent. Selecting one reading is a silent resolution of the conflict and is not
+            performed here. No figure is carried forward as the canonical amount.
+          period: null
+        conditionality_note: "Loan conditions were not recovered."
+        realisation_basis: >-
+          A dated, signed loan agreement is `contracted` whatever its term (CM-65). Disbursement to REC was
+          not directly evidenced by any recovered source and is not asserted.
+        evidence: [EV-EIB-PROJECT-01, EV-EIB-PR-2017, EV-EIB-STORY-2017, EV-EIB-NEWS-2019]
+        uncertainty: >-
+          EIB press release 2017-102 describes the NCFF as providing 'tailored loans and investments, backed
+          by an EU guarantee', and its title records this as the 'First loan agreement backed by Natural
+          Capital Financing Facility'. Whether an EU guarantee attaches to this specific loan at pointer level
+          was not established, so `guarantee_backed` is not recorded as a capital type and no risk_cover
+          relationship is created. The statement is preserved in cross_level_observations.
+
+      - leg_id: F-03-L2
+        object_uid: F-03
+        function: capital_in
+        from_entity:
+          entity_ref: EN-DUTCH-POSTCODE-LOTTERY
+          identity: identified
+        to_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        nature_relationship: none
+        realisation: unresolved
+        conditionality: unresolved
+        capital_type: [other_evidenced]
+        return_expectation: unresolved
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: unresolved
+          basis: "No amount is stated in any recovered source."
+          period: null
+        evidence: [EV-REC-PAGE-01]
+        uncertainty: >-
+          The operator's own page names the Dutch Postcode Lottery as a supporter of the facility alongside
+          the EIB. The form of that support — capital, grant, or operational support — is not established, so
+          the capital type is `other_evidenced`, the amount is null and realisation is `unresolved`. The Leg
+          is recorded rather than dropped because a named capital provider is evidenced and CM-34 puts
+          Capital Provider on the capital_in Leg; it is not upgraded into a grant or a concessional
+          contribution by inference (CM-39, CM-95).
+
+      - leg_id: F-03-L3
+        object_uid: F-03
+        function: capital_deployment
+        from_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        to_entity:
+          identity: class_identified
+          entity_class: "small nature-based enterprises in and around rewilding landscapes receiving REC loans"
+          class_basis: >-
+            Independent evidence establishes that members of the class actually participate in the
+            relationship, not merely that they are targeted (CM-20): REC's own page records '22 REC loans
+            provided' and '2.3 million euros disbursed', and the EIB news item of 11/01/2019 names two actual
+            recipients — Snowchange (Finland) and Sociedade Agro-Florestal do Rio Maçãs (Portugal).
+        nature_relationship: none
+        realisation: continuing
+        conditionality: unresolved
+        deployment_class: ordinary_return_seeking_deployment
+        aggregation_boundary: at_delivery
+        amount:
+          value: 2300000
+          currency: EUR
+          economic_type: capital_deployed
+          basis: >-
+            rewildingeurope.com/rewilding-europe-capital/, retrieved 2026-08-27: '2.3 million euros
+            disbursed', alongside '22 REC loans provided'. Cumulative to the retrieval date.
+          period: "cumulative to 2026-08-27"
+        realisation_basis: >-
+          `continuing`: disbursements are evidenced across more than one period — an individual loan in 2017,
+          further loans reported in January 2019, and a cumulative disbursed total on the operator's page in
+          2026 (CM-64).
+        evidence: [EV-REC-PAGE-01, EV-EIB-NEWS-2019]
+        uncertainty: >-
+          The deployment is return-seeking on the evidenced instrument mechanics (2–6% interest, maximum
+          repayment term 8 years), so `ordinary_return_seeking_deployment` and no Payer (CM-40).
+          F-03-L4 is a component of this cumulative figure and the two are never summed (F11, CM-41).
+          The legacy register records '~€2,4M' as at 2026-06-10 against '2.3 million euros disbursed' on the
+          same page at 2026-08-27; the legacy register is the input under test and is not a source, and the
+          page is self-published and changes over time. The archive snapshot that would settle the earlier
+          state could not be retrieved (see the source-recovery log).
+
+      - leg_id: F-03-L4
+        object_uid: F-03
+        function: capital_deployment
+        from_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        to_entity:
+          entity_ref: EN-SNOWCHANGE
+          identity: identified
+        nature_relationship: unclear
+        realisation: realised
+        conditionality: unresolved
+        deployment_class: ordinary_return_seeking_deployment
+        aggregation_boundary: at_delivery
+        amount:
+          value: 75000
+          currency: EUR
+          economic_type: capital_deployed
+          basis: >-
+            EIB news item, 11/01/2019: 'In 2017, REC provided a 75,000-euro loan to Snowchange to purchase
+            and conserve the restored Linnunsuo wetland.'
+          period: "2017"
+        payer:
+          payer_state: not_applicable
+          basis: >-
+            An ordinary return-seeking deployment carries no Payer (CM-40, R15). The state is written rather
+            than omitted so that the record says which of the payer states applies (P-11 §1 distinction 6).
+        evidence: [EV-EIB-NEWS-2019]
+        uncertainty: >-
+          `unclear`, not `existence` and not `none`. The financing has a stated Nature-related object — the
+          purchase and conservation of a restored wetland — but it is a return-seeking loan, and whether that
+          makes the relationship a Nature relationship as such is the same unsettled question that leaves
+          B2.3 unresolved. Where B2.3 is unresolved the relationship is `unclear`, never `existence`
+          (CM-33). This Leg is a component of F-03-L3's cumulative amount and is never summed with it.
+
+      - leg_id: F-03-L5
+        object_uid: F-03
+        function: revenue_in
+        from_entity:
+          identity: class_identified
+          entity_class: "small nature-based enterprises in and around rewilding landscapes holding REC loans"
+          class_basis: >-
+            The same class evidenced at F-03-L3: 22 loans actually provided, two borrowers named in the EIB
+            news item of 11/01/2019.
+        to_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        nature_relationship: none
+        realisation: unresolved
+        conditionality: unresolved
+        support_type: earned_revenue_or_payment
+        revenue_source: credit_service
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: unresolved
+          basis: "No interest or principal received by the facility is disclosed in any recovered source."
+          period: null
+        evidence: [EV-REC-PAGE-01, EV-EIB-PROJECT-01]
+        uncertainty: >-
+          The facility's own revenue is debt service from its borrowers: `credit_service`, and the Nature
+          Relationship is `none`. This is the Object-boundary stopping rule (CM-13): the borrowers' tourism,
+          forestry, fisheries and nature-product sales are not this Object's revenue source, and B4 states
+          that such revenue does not become a payment for Nature because ecosystems contribute to it. The
+          legacy register's `flow: SME-Umsätze` is exactly the look-through CM-13 forbids and is not carried
+          forward. `realisation: unresolved`: the instrument is evidenced as interest-bearing (2–6%, maximum
+          8-year term) but no interest or principal actually received was recovered; absence is not coded as
+          realised and not coded as `not_realised` (CM-66).
+
+      - leg_id: F-03-L6
+        object_uid: F-03
+        function: contractual_term
+        from_entity:
+          entity_ref: EN-EIB
+          identity: identified
+        to_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        nature_relationship: terms
+        realisation: contracted
+        conditionality: unresolved
+        binds: >-
+          The EIB project database records for project 20150607 that 'baseline biodiversity/ecosystem LIFE
+          indicators' are included in contractual frameworks, and under Procurement that 'Investment
+          guidelines will be required to ensure that procurement procedures applied by the underlying
+          investments financed by the Fund are in line with the provisions of the EU Procurement Directive'.
+          The obligation binds the facility's lending framework.
+        payer:
+          payer_state: not_applicable
+        contracted_term: >-
+          Biodiversity/ecosystem indicator requirement in the contractual frameworks of underlying
+          investments; EU Procurement Directive alignment in investment guidelines.
+        evidence: [EV-EIB-PROJECT-01]
+        uncertainty: >-
+          Recorded as first-class evidence of design and obligation. Under the P-11 §2 disposition of
+          CM-09 / R11 a contractual term does not carry B2.3 by itself, and it is not used as B2.3 support
+          here. The wording recovered is the EIB's project-page summary; the underlying contractual
+          instrument was not recovered, so the exact obligation, its addressee and any consequence of breach
+          are not established.
+
+      - leg_id: F-03-L7
+        object_uid: F-03
+        function: capital_return
+        from_entity:
+          entity_ref: EN-REWILDING-EUROPE-CAPITAL
+          identity: identified
+        to_entity:
+          entity_ref: EN-EIB
+          identity: identified
+        nature_relationship: none
+        realisation: prospective
+        conditionality: unresolved
+        investor_return_form: unresolved
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: unresolved
+          basis: "No repayment or interest amount is disclosed in any recovered source."
+          period: null
+        evidence: [EV-EIB-STORY-2017]
+        uncertainty: >-
+          EIB story, 09/08/2017: 'the EIB loan to Rewilding Europe Capital is still expected to be repaid in
+          euros, not in any breed of animal.' That evidences an expectation of repayment and nothing more.
+          The form the return takes to the capital provider — principal only, principal and interest, or
+          another form — is not evidenced, so `unresolved` rather than `coupon`. Recorded as `prospective`:
+          no repayment is evidenced as made. Absence of a capital-side record would have been `unresolved`,
+          never `no_financial_return` (CM-51).
+
+    economic_support:
+      - support_type: earned_revenue_or_payment
+        revenue_source: credit_service
+        legs: [F-03-L5]
+        basis: >-
+          The structure's own earned revenue is debt service on the loans it makes (CM-13, CM-44). This is
+          the only support type the evidence types: the EIB relationship is repayable debt and therefore not
+          non-return public funding, and the form of the Dutch Postcode Lottery's support is not established,
+          so neither is coded as a support entry (CM-48, CM-95).
+        confidence_note: >-
+          The revenue source is established by the instrument mechanics recovered (interest-bearing loans);
+          no revenue actually received is evidenced.
+
+    investor_return:
+      - form: unresolved
+        legs: [F-03-L7]
+        attribution:
+          state: unresolved
+          link_basis: not_established
+          engines: []
+          basis: >-
+            Only one revenue source is observed on this Object (credit_service), and 'no other engine
+            evidenced' is not 'no other engine exists' (CM-52, R9). The facility is also supported by the
+            Dutch Postcode Lottery in an unestablished form, so it is not established what services the
+            capital provider's return. `attributable_to_specific_engine` is not available; nor is
+            `supported_by_general_vehicle_economics` asserted, because the vehicle's economics themselves are
+            only partly established.
+          confidence: low
+        basis: >-
+          Repayment to the EIB is evidenced as expected (EIB story, 09/08/2017) and nothing further. The
+          Nature-related side of this record and the investor-facing side are kept as separate relationships
+          and neither is substituted for the other (P-11 §1 distinction 4).
+
+    amounts:
+      - value: null
+        currency: EUR
+        economic_type: unresolved
+        basis: >-
+          Facility-level figure, left unresolved under P-11 §1 distinction 7. EIB press release 2017-102
+          (11/04/2017) and the EIB story of 09/08/2017 describe EUR 6 million as the loan agreed and lent to
+          Rewilding Europe Capital; the EIB news item of 11/01/2019 describes EUR 6 million as an approved
+          facility under which a EUR 2 million loan was agreed in April 2017; the EIB project database
+          records EUR 2,000,000 as the EIB finance amount for the signed operation. The conflict is preserved
+          and visible; no figure is silently selected, and the facility figure is not promoted into
+          contracted, raised or deployed capital.
+        period: null
+        evidence: [EV-EIB-PR-2017, EV-EIB-STORY-2017, EV-EIB-NEWS-2019, EV-EIB-PROJECT-01]
+      - value: null
+        currency: EUR
+        economic_type: unresolved
+        basis: >-
+          The EIB project database records 'Total Cost: EUR 14,000,000' for project 20150607. What that field
+          denotes for an intermediated facility — the size of the facility, the expected size of the
+          underlying investment programme, or something else — is not established by any recovered source.
+          The figure is recorded here verbatim rather than typed, and it is not read as the vehicle's size,
+          capital raised or assets.
+        period: null
+        evidence: [EV-EIB-PROJECT-01]
+
+    lifecycle:
+      existence: existing
+      existence_basis: >-
+        The facility is constituted and operating: a signed EIB operation dated 07/04/2017 and an operator
+        page recording loans provided and capital disbursed, retrieved 2026-08-27.
+      capital_formation: unresolved
+      capital_formation_basis: >-
+        The amount of capital into the facility is in conflict across authoritative sources (see amounts) and
+        the Dutch Postcode Lottery's contribution is unquantified, so the state of capital formation is not
+        established.
+      operation: operating
+      operation_basis: >-
+        22 loans provided and 2.3 million euros disbursed as at 2026-08-27. This is the lifecycle dimension
+        (Part 7) and is distinct from the derived Object state `qualifying_payment_state`, which is
+        `unresolved` (CM-64).
+      closure: unresolved
+      closure_basis: "No closure evidence was recovered. Absence of closure evidence is not `open` (CM-59)."
+      investor_accessibility: unresolved
+      investor_accessibility_basis: >-
+        No investor-facing offering was evidenced. The recovered capital providers are a lender and a
+        lottery funder; whether the facility transacts with investors at all is not established, so this is
+        `unresolved` rather than `not_applicable` (CM-63).
+
+    derived:
+      qualifying_payment_state: unresolved
+      qualifying_payment_state_basis: >-
+        No qualifying Nature payment is evidenced on any relationship, and B2.3 is unresolved, so the state
+        is neither `contracted` nor `operating`. Derived, not authored.
+      mixed_economics: false
+      mixed_economics_basis: "One economic_support entry only (credit_service); `mixed` is never authored (CM-45, R17)."
+
+    designated_allocation: null
+    designated_allocation_note: >-
+      No `designated_allocation` block is written, deliberately. Writing one would answer the antecedent
+      question — whether a dedicated Nature lending mandate to third-party operating businesses is a B7
+      allocation at all — which is the open methodological issue registered against CM-28a and owned by
+      Methodology, and which QA protocol §6 standing rule 1 forbids resolving in flight. The candidate
+      allocation and the evidence for it are recorded at B2.3 and at ESC-BR-F03-01 instead. Observation held
+      for whoever decides that question, and not coded as a value: on the recovered evidence no narrower
+      financing boundary below the facility appears identifiable, because the individual sub-loans have no
+      capital of their own and no separate financing counterparty (CM-28b); if Methodology answers that a
+      mandate of this kind is a B7 allocation, the P-07 boundary test still has to be run and recorded.
+
+    nature_market_relationships: []
+    nature_market_relationships_note: >-
+      None evidenced. The Natural Capital Financing Facility is a financing facility of the EIB and the
+      European Commission, not a Nature market rule-system, and nothing in the recovered evidence establishes
+      a system of rules under which money passes between third parties (B1, CM-02).
+
+    cross_level_observations:
+      - observation: >-
+          EIB press release 2017-102 (11/04/2017) describes the NCFF as providing 'tailored loans and
+          investments, backed by an EU guarantee', and records this operation as the 'First loan agreement
+          backed by Natural Capital Financing Facility'. The guarantee and the European Commission's LIFE
+          funding sit at the level of the NCFF facility, above this Object's boundary. No Leg is created for
+          them: the economic analysis does not travel upward without an evidenced cross-level contractual
+          reference (CM-13, CM-14), and no recovered source establishes that the EU guarantee attaches to
+          this loan at pointer level.
+        evidence: [EV-EIB-PR-2017]
+      - observation: >-
+          The borrowers' own economics — ecotourism, forestry, water management, sustainable fisheries,
+          nature products — sit below this Object's boundary and are not represented as this Object's revenue
+          (CM-13, B4). They are recorded here only to show that the look-through was considered and declined.
+        evidence: [EV-EIB-PR-2017, EV-EIB-PROJECT-01]
+
+    unresolved:
+      - element: "b2_3_nature_object_as_such"
+        basis: "No `existence` relationship evidenced; the B7 allocation path turns on the open CM-28a methodological question. See ESC-BR-F03-01."
+      - element: "capital_in amount (F-03-L1) and the facility figure"
+        basis: "EUR 6 million and EUR 2,000,000 are both stated by EIB publications with incompatible characterisations. Conflict preserved, not resolved (P-11 §1 distinction 7)."
+      - element: "return_expectation on F-03-L1"
+        basis: "No loan terms recovered. `concessional` is not inferred from the lender being a development bank (CM-39)."
+      - element: "form and amount of Dutch Postcode Lottery support (F-03-L2)"
+        basis: "'With the support of' establishes a supporter, not the form or size of the support."
+      - element: "realisation of F-03-L5 (debt service received)"
+        basis: "Interest-bearing instrument evidenced; no interest or principal actually received was recovered."
+      - element: "investor_return form and attribution"
+        basis: "Repayment evidenced as expected only; what services it is not established."
+      - element: "legal personality of Rewilding Europe Capital"
+        basis: "EIB names it as promoter and financial intermediary; its own page calls it a facility of Rewilding Europe. Not resolved, and no vehicle or SPV is invented (P-11 §1 distinction 1)."
+      - element: "meaning of the EIB 'Total Cost: EUR 14,000,000' field"
+        basis: "Not defined by any recovered source for an intermediated facility."
+      - element: "state of the facility at the legacy retrieval date 2026-06-10"
+        basis: "The archive snapshot route named as the manifest's standing fallback could not be retrieved in this session (egress refusal); the live page was used and its retrieval date recorded."
+
+    escalations:
+      - id: ESC-BR-F03-01
+        class: methodological_decision
+        goes_to: Methodology
+        statement: >-
+          Does a dedicated Nature lending mandate — a facility whose whole capital is designated to lending
+          to third-party operating businesses selected for biodiversity restoration, with biodiversity
+          indicators required in the contractual frameworks of the underlying investments — constitute a B7
+          designated allocation that itself satisfies the object-of-payment condition, or is it a B3 thematic
+          investment tilt that does not qualify on its own? The frozen documents do not settle it: B7 admits
+          qualification through an allocation 'where the allocation itself satisfies the object-of-payment
+          condition', B3 excludes thematic investment tilts, and the Coding Manual already carries the same
+          question as an open UMI against CM-28a ('Does a dedicated Nature mandate constitute a B7 allocation
+          at all where the evidence does not establish what is financed?'). On this record the evidence about
+          what is financed is better than none — one loan's object is a named wetland's purchase and
+          conservation — and worse than complete, which is why the answer is not obvious in either direction.
+        effect: "B2.3 coded `unresolved`; the record is parked on this point. Migration continues (QA §6)."
+      - id: ESC-BR-F03-02
+        class: coding_manual_gap
+        goes_to: Database & Schema
+        statement: >-
+          The monetary `economic_type` vocabulary has no value for an approved-but-undrawn facility ceiling —
+          a lender's approved facility of which a smaller amount has been agreed or drawn. `capital_target`
+          is a target raise, `expected_financing` is an expectation of financing, and neither describes an
+          approved committed facility. On this record the question is entangled with a genuine source
+          conflict, so the amount is `unresolved` in any event; but the gap would bite on a record where the
+          facility ceiling and the drawn amount were not in dispute. Recorded under CM-97, not patched in
+          flight.
+        effect: "No effect on this record's coded values beyond the amount already left unresolved."
+
+    evidence_register:
+      - pointer_id: EV-EIB-PROJECT-01
+        source_ref: "EIB project database, project 20150607 'REWILDING EUROPE (NCFF)', https://www.eib.org/en/projects/pipelines/all/20150607, retrieved 2026-08-27"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+        covers: >-
+          Promoter 'Rewilding Europe Capital'; status 'Signed'; signature date '07/04/2017'; EIB finance
+          amount 'EUR 2,000,000'; total cost 'EUR 14,000,000'; sector 'Agriculture, fisheries, forestry';
+          location 'EU Countries'; description 'Intermediated loan to a special purpose financial
+          intermediary, providing loans to probiodiversity businesses, including commercial conservation
+          projects'; environmental aspects including 'baseline biodiversity/ecosystem LIFE indicators' in
+          contractual frameworks, Natura 2000 operations and 'Target 2 of the Biodiversity Strategy';
+          procurement guideline requirement.
+      - pointer_id: EV-REC-PAGE-01
+        source_ref: "Rewilding Europe, 'Rewilding Europe Capital', https://rewildingeurope.com/rewilding-europe-capital/, retrieved 2026-08-27"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: medium
+        covers: >-
+          'Rewilding Europe Capital (REC) is a small loans facility of Rewilding Europe'; 'Maximum amount:
+          100,000 euros'; '2–6% interest rate'; 'Maximum repayment term: 8 years'; '2.3 million euros
+          disbursed'; '22 REC loans provided'; '152 businesses supported by the REC team and local enterprise
+          officers'; 'With the support of the European Investment Bank and Dutch Postcode Lottery, Rewilding
+          Europe Capital provides concessional loans to small businesses located in and around rewilding
+          landscapes.'
+        confidence_basis: >-
+          `medium`, not `high`: the source is self-published by the operator, states its figures without a
+          date or a definition of the disbursement period, and changes over time. The archive snapshot that
+          would have made it a stable citation could not be retrieved in this session.
+      - pointer_id: EV-EIB-PR-2017
+        source_ref: "EIB press release 2017-102, 'Bank On Nature: First loan agreement backed by Natural Capital Financing Facility signed in Brussels', 11/04/2017, https://www.eib.org/en/press/all/2017-102-bank-on-nature-first-loan-agreement-backed-by-natural-capital-financing-facility-signed-in-brussels.htm, retrieved 2026-08-27"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+        covers: >-
+          'The EUR 6 million loan agreement with Rewilding Europe Capital'; NCFF as a partnership of 'the
+          European Investment Bank (EIB) and the European Commission' providing 'tailored loans and
+          investments, backed by an EU guarantee'; 'expected to provide support for over 30 nature-focused
+          businesses across Europe'; target sectors 'forestry, water management, sustainable fisheries and
+          tourism'; '38 different sites in the Natura 2000 network'; 'Today's agreement is expected to create
+          250 jobs.'
+        found_via: >-
+          Not listed in the source-access manifest. Reached from the record's own evidence trail: the EIB
+          project-database entry named in the manifest identifies the operation and the NCFF, and this is the
+          EIB's own press release for the signature of that operation.
+      - pointer_id: EV-EIB-STORY-2017
+        source_ref: "EIB, 'Interest payments in wild horses', 09/08/2017, https://www.eib.org/en/stories/interest-payments-in-wild-horses, retrieved 2026-08-27"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: medium
+        covers: >-
+          'the European Investment Bank just lent them EUR 6 million. The loan is backed by the Natural
+          Capital Financing Facility'; 'the EIB loan to Rewilding Europe Capital is still expected to be
+          repaid in euros, not in any breed of animal'.
+        confidence_basis: >-
+          `medium`: the publication is the lender's own, but the format is editorial storytelling rather than
+          a project or transaction record, and its figures are stated without the precision of the project
+          database entry.
+        found_via: "Reached from the EIB's own site while recovering the project-database entry."
+      - pointer_id: EV-EIB-NEWS-2019
+        source_ref: "EIB, 'New Rewilding Europe Capital loans to enable transformative rewilding projects in Finland and Portugal', 11/01/2019, https://www.eib.org/en/press/news/new-rewilding-europe-capital-loans-to-enable-transformative-rewilding-projects-in-finland-and-portugal, retrieved 2026-08-27"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+        covers: >-
+          'The EIB has already approved a 6 millon euro loan facility for Rewilding Europe Capital, with the
+          latter agreeing a 2 million euro loan under this facility in April 2017.'; 'In 2017, REC provided a
+          75,000-euro loan to Snowchange to purchase and conserve the restored Linnunsuo wetland.'; 'New
+          financing for Rewilding Europe Capital totalling 800,000 euros'; the two named recipients Snowchange
+          and Sociedade Agro-Florestal do Rio Maçãs; 'Backed by the Natural Capital Financing Facility, a
+          joint initiative of the European Investment Bank and the European Commission'.
+        found_via: >-
+          Not listed in the manifest. Reached from the record's own evidence trail: the EIB project-database
+          entry and the EIB's own news index for the same operation.
+        uncertainty: >-
+          The sentence 'New financing for Rewilding Europe Capital totalling 800,000 euros' is ambiguous as
+          between financing into the facility and lending out of it. It is not coded on any Leg.
+
+    negative_findings: []
+    negative_findings_note: >-
+      None recorded. Nothing on this record is asserted not to be the case. Source silence about a Nature
+      payment, about loan terms, about repayment received and about the Dutch Postcode Lottery's
+      contribution is recorded as `unresolved`, never converted into `none` (CM-83, F12, G4).
+
+rejected_candidates: []
