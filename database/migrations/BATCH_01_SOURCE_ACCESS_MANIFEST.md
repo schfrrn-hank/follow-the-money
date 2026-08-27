@@ -1,14 +1,14 @@
 # Batch 1 — Source-Access Manifest
 
 ```
-STATUS: APPROVED INPUT — v1.0
+STATUS: APPROVED INPUT — v1.1
 ```
 
-**Version:** v1.0, 2026-08-26
+**Version:** v1.1, 2026-08-27 (v1.0, 2026-08-26)
 **Authority:** Product Decision **P-10**; Product HQ pre-start decision, 2026-08-26 (Database & Schema owns creation)
 **Scope:** the ten approved Batch-1 records — `F-03`, `F-10`, `F-37`, `F-73`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`, `F-134`
 **Issued to:** FR-1, SR-1 and BR — **the same manifest, unchanged**
-**Governed by:** `V1_MIGRATION_QA_PROTOCOL.md` v1.1 → this manifest
+**Governed by:** `V1_MIGRATION_QA_PROTOCOL.md` v1.2 → this manifest
 
 ---
 
@@ -29,7 +29,7 @@ A manifest that starts telling a reader what they will find is no longer an acce
 3. **A source that cannot be recovered is recorded as unrecoverable**, with what was attempted, and the element follows the existing `unresolved` and parking rules. It is never substituted by inference (Coding Manual; QA protocol §6).
 4. **The legacy citations are reproduced verbatim**, including their imprecision. Where a citation names a verification act rather than an artefact, that is shown as it stands rather than tidied into something more locatable than it is.
 5. **The legacy register is not a source.** It is the immutable input whose claims are being tested. Neither is this manifest.
-6. **Prior pilot encodings are out of bounds.** `database/staging/v1_pilot_reencoded.yaml` and `database/staging/v1_pilot_selection.md` contain earlier encodings of seven Batch-1 records (`F-10`, `F-37`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`), including the mandatory blind re-encode record. FR, SR and BR do not open them for any Batch-1 record. They are prior readings, not evidence, and reading one ends the independence of the read that follows it.
+6. **Prior pilot encodings are out of bounds.** `database/staging/v1_pilot_reencoded.yaml` and `database/staging/v1_pilot_selection.md` contain earlier encodings of seven Batch-1 records (`F-10`, `F-37`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`). FR, SR and BR do not open them for any Batch-1 record. They are prior readings, not evidence, and reading one ends the independence of the read that follows it.
 7. **This manifest is versioned.** If a Batch-1 source route is corrected during the batch, the correction is committed here so that FR, SR and BR remain on the same access basis, and the change is recorded in §4.
 
 ---
@@ -192,7 +192,8 @@ Every entry is additionally **`verified: no`** — see rule 1.2. Verification is
 
 | Date | Change | Commit |
 |---|---|---|
-| 2026-08-26 | v1.0 issued for Batch 1 | this commit |
+| 2026-08-26 | v1.0 issued for Batch 1 | `6cd8592` |
+| 2026-08-27 | v1.1 — rule 6 no longer asserts that the mandatory blind re-encode record is among the pilot-encoded seven. The Batch-1 blind re-encode sample was changed to `F-03` under P-11, and the sentence would otherwise have told a blind re-encoder something false about its own record. **No source line, route, status, access limitation or claim-level limitation changed**; the ten records and their 29 source lines are untouched, so the evidentiary universe FR-1 and SR-1 worked from is identical to the one issued to BR. FR-1 and SR-1 read v1.0; the delta is access-neutral. | this commit |
 
 ---
 

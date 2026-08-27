@@ -1,10 +1,11 @@
 # Minimum V1 Model — v1.0
 
 ```
-STATUS: FROZEN — v1.0
+STATUS: FROZEN — v1.1
 ```
 
-**Version:** v1.0, frozen 2026-08-26 by Product HQ decision **P-06** on the evidence of Pilot v3
+**Version:** v1.1, 2026-08-27 — documentary harmonisation under change control clause 3. v1.0 was frozen 2026-08-26 by Product HQ decision **P-06** on the evidence of Pilot v3 and is not reopened; the file name retains `_v1.0` so that existing references resolve.
+**What changed in v1.1:** one non-operative rider inside R11 is marked **superseded** (Part 2, R11) on Product HQ's decision of 2026-08-27. No rule, threshold, vocabulary, evidence state or gate behaviour changes, and `v1_migration_gate.py` is unmodified. Batch 1 was coded against v1.0 at `6cd8592`; because v1.1 has no operative effect, the Batch-1 audit trail stands unaltered.
 **Supersedes:** pilot candidates v3 (`3ffa38e`), v2 (`f3a46ea`), v1 (`b7516e6`)
 **Governing:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-09) → this document → `V1_CODING_MANUAL_v1.0.md` → data
 **Tested against:** `database/staging/v1_pilot_reencoded.yaml` — 16 legacy records → 12 canonical Objects + 4 rejected/entity-only outcomes
@@ -23,6 +24,33 @@ v1.0 is frozen. It changes only through explicit versioned change control:
 4. An **architectural contradiction** found during migration is escalated to Product HQ and Methodology. It does not authorise an in-flight model change and it does not authorise a further pilot without an explicit decision.
 
 Silent revision is not permitted. Superseded text is marked superseded, not deleted.
+
+### v1.1 — 2026-08-27 (documentary harmonisation, clause 3)
+
+**Authority:** Product HQ decision of 2026-08-27, registered as **P-11** in `governance/PRODUCT_DECISIONS.md`.
+**Raised against:** Part 2, rule **R11**.
+**Supersedes:** the second sentence of R11 ("An `existence`/revenue Leg is *not* required where qualification validly
+arises through allocation **or contractual term**"), in so far as it asserts a contractual-term path to `b2_3` met.
+
+**Evidence that motivated it.** R11's operative clause admits two support forms — `existence` or a designated
+allocation. R11's own rider, and `V1_CODING_MANUAL_v1.0.md` **CM-09** and **CM-28**, each assert a third: qualification
+through a contractual term. No frozen rule defines that path, no support form in the schema carries it, and it is not
+implementable from the text as written: a `contractual_term` Leg carries `nature_relationship: terms`, and C4/R3 give a
+`terms` relationship `payer_state: not_applicable` and no Payer, so it can never satisfy `existence`.
+`v1_migration_gate.py` implements the operative clause exactly and is **not** in error.
+
+**What is decided.** The operative clause is controlling. A `contractual_term` by itself does not satisfy an
+existence / realised-allocation qualification requirement. The promise is withdrawn; the threshold is unchanged.
+
+**What is expressly preserved.** `contractual_term` remains first-class evidence of design, obligation, terms or
+binding wherever the canonical model admits it. The distinction this revision protects is:
+
+> contractual obligation / design **≠** evidenced existence / payment / allocation.
+
+**Why this is clause 3 and not clause 2.** Nothing that qualified before qualifies differently after. The gate
+enforced the operative clause throughout, so no encoding produced under v1.0 changes state under v1.1. Opening a
+contractual-term qualification path — as against withdrawing the promise of one — *would* alter qualification and is a
+**clause 2 methodological change** for Methodology, not a v1.x revision. It is not made here.
 
 ## Decisions applied at freeze (2026-08-26)
 
@@ -101,7 +129,7 @@ Four independently assessed conditions, each with `state ∈ {met, not_met, unre
 | R2 | `b2_1` consistent with `object_class` (met → vehicle/mechanism; not_met → neither; unresolved → unresolved) |
 | **R2b** | `b2_3` met **requires** `b2_2` met — the object of a relationship cannot be assessed where the relationship is not established |
 | **R10** | `b2_2` met requires a resolvable `qualification_support` that is a Leg of a function capable of evidencing a payment, allocation or contractual term, **or** a designated allocation |
-| **R11** | `b2_3` met requires a support whose Nature Relationship is `existence`, **or** a designated allocation. An `existence`/revenue Leg is *not* required where qualification validly arises through allocation or contractual term |
+| **R11** | `b2_3` met requires a support whose Nature Relationship is `existence`, **or** a designated allocation. ~~An `existence`/revenue Leg is *not* required where qualification validly arises through allocation or contractual term~~ — **rider SUPERSEDED v1.1, 2026-08-27** (Product HQ; see Change control, v1.1 entry). The operative clause is controlling: `existence` and designated allocation are the only two support forms that satisfy `b2_3` met. A `contractual_term` Leg carries `nature_relationship: terms` by construction (C4/R3) and does not satisfy this requirement **by itself**. It remains first-class evidence of design, obligation, terms or binding wherever this model otherwise admits it, and is not to be discarded because it cannot carry qualification |
 | **R12** | `b2_4` met requires the Object's own entity to be a party to a qualification-supporting relationship (Vehicles only; Mechanism candidates are exempt by construction) |
 | **R13** | **No circular qualification.** Every `existence` relationship carries an `independent_evidence_basis` stating what evidences it independently of the Object's qualification status |
 

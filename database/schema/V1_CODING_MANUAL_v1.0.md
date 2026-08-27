@@ -1,10 +1,11 @@
 # V1 Coding Manual — v1.0
 
 ```
-STATUS: FROZEN — v1.0
+STATUS: FROZEN — v1.1
 ```
 
-**Version:** v1.0, frozen 2026-08-26 by Product HQ decision **P-06**
+**Version:** v1.1, 2026-08-27 — documentary harmonisation tracking `MINIMUM_V1_MODEL_v1.0.md` v1.1. v1.0 was frozen 2026-08-26 by Product HQ decision **P-06** and is not reopened; the file name retains `_v1.0` so that existing references resolve.
+**What changed in v1.1:** the contractual-term qualification rider is marked **superseded** in **CM-09** and **CM-28** only. No other rule, tag, vocabulary or evidence state changes; the gate is unmodified; Batch 1 was coded against v1.0 at `6cd8592` and its audit trail stands unaltered.
 **Supersedes:** candidate v0.3 (Pilot v3, `3ffa38e`), v0.2 (Pilot v2)
 **Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-09) → `MINIMUM_V1_MODEL_v1.0.md`
 **Enforced where machine-checkable by:** `database/schema/v1_migration_gate.py`
@@ -84,7 +85,7 @@ B2.1 asks whether the structure is identifiable; whether it has been constituted
 The object of a relationship cannot be assessed where the relationship is not established. *v3 correction:* `F-116` and `F-108` both carried `b2_3: met` above an unresolved `b2_2`.
 
 **CM-09 — Every met condition names its support.** `DMC` (R10, R11, R12)
-`qualification_support` references the Legs or the designated allocation that carry the condition. B2.3 does **not** require an existence/revenue Leg where qualification validly arises through a designated allocation or a contractual term.
+`qualification_support` references the Legs or the designated allocation that carry the condition. ~~B2.3 does **not** require an existence/revenue Leg where qualification validly arises through a designated allocation or a contractual term.~~ — **contractual-term limb SUPERSEDED v1.1, 2026-08-27** (Product HQ; `MINIMUM_V1_MODEL_v1.0.md` change control, v1.1 entry). B2.3 met is carried by an `existence` support **or** a designated allocation, and by nothing else. A `contractual_term` does not carry B2.3 **by itself**; it remains first-class evidence of design, obligation, terms or binding, and is recorded rather than discarded.
 
 **CM-10 — No circular qualification.** `CI` (R13)
 A relationship is never labelled `existence` because the Object is already classified as qualifying. Every `existence` relationship carries an `independent_evidence_basis` stating what evidences it independently of the qualification conclusion.
@@ -152,7 +153,7 @@ A statutory duty constitutes a class (`F-128`: developers under the BNG duty). A
 **CM-27 — A market label is never a Leg.** `CI` (D6)
 
 **CM-28 — Qualification may be supported by something other than a Leg.** `DMC`
-Where a Leg is not the appropriate representation — a designated allocation, a contractual term — the support is referenced directly. `F-128` qualifies through a designated allocation plus a unit-sale relationship plus a covenant. Where the support is an allocation, CM-28a applies before qualification is derived.
+Where a Leg is not the appropriate representation — a designated allocation, ~~a contractual term~~ (**contractual-term limb SUPERSEDED v1.1, 2026-08-27**; a contractual term is recorded as evidence but does not carry qualification on its own) — the support is referenced directly. `F-128` qualifies through a designated allocation plus a unit-sale relationship plus a covenant. Where the support is an allocation, CM-28a applies before qualification is derived.
 
 ### 6.1 Allocation scope (P-07)
 

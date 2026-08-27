@@ -215,7 +215,7 @@ A project-financing structure may nevertheless qualify where it is itself an ide
 3. **Agreement between two AI readers is not proof of correctness.** Two systems with correlated priors can be confidently wrong in the same direction, and the pilot's failure mode — a plausible, complete-looking record that overstates what is known — is precisely the kind of error correlated readers reproduce rather than catch. Agreement is a permission to proceed to G3, not a warrant of accuracy, and it may never be reported as verification.
 4. **Material disagreement triggers human adjudication.** FR/SR disagreement requires a human adjudicator where it materially affects: qualification; Object boundary; Nature Relationship; Payer / Payment Object / Payment Driver / Payer Benefit; economic support or revenue source; economic engines or return interpretation; investor-return attribution; evidence linkage or confidence in a way that materially affects a public claim; allocation boundary; new precedent or new controlled vocabulary; Product interpretation; Methodological interpretation. Non-material disagreement is reconciled and recorded without adjudication.
 5. **G3 remains mandatory.** FR/SR agreement does not promote a record. Cross-record consistency, drift detection, vocabulary first use, permitted and prohibited batch claims and escalation classification remain a distinct blocking gate owned by the Database & Schema lead.
-6. **The blind re-encode remains mandatory and must be genuinely blind.** For Batch 1 it is `F-118`. The blind re-encoder sees neither FR output nor the FR/SR reconciliation.
+6. **The blind re-encode remains mandatory and must be genuinely blind.** ~~For Batch 1 it is `F-118`.~~ — **sample superseded by P-11 §3, 2026-08-27: the Batch-1 blind re-encode record is `F-03`.** The requirement itself is unchanged and unweakened. The blind re-encoder sees neither FR output nor the FR/SR reconciliation, and under P-11 §3 no adjudication of the sampled record either.
 7. **Batch 1 is also an Economics Calibration.** Actual FR time, SR time, source-recovery time, disagreement rate, material disagreement rate, human-adjudication time, blind-re-encode time and total time per record are measured and recorded per record. The earlier 75–105 hour figure is an estimate, **not an accepted steady-state run rate**. Product HQ reviews observed Batch-1 Research Economics before Batch 2 is authorised.
 
 **Batch 1 scope, approved under the same gate:** `F-03`, `F-10`, `F-37`, `F-73`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`, `F-134`. Source access for this batch is approved. Existing claim-level source limitations are not blockers: where evidence does not support a claim, uncertainty is preserved and the element is left `unresolved` or at the confidence the evidence earns. A claim is never completed by inference. **No Batch 2 work is authorised, and no corpus-level Vehicle count, qualification count, prevalence estimate or other 134-record extrapolation is authorised.**
@@ -240,3 +240,85 @@ A project-financing structure may nevertheless qualify where it is itself an ide
 4. **CI enforcement of the migration gate does not block Batch 1.** It is carried as a separate follow-up item (`MIGRATION_FOLLOW_UPS.md`, FU-01) rather than expanding the pre-start task.
 
 **Start gate:** FR-1 is authorised to begin Batch 1 once the source-access manifest exists and has been checked for access-only neutrality, the migration-plan housekeeping patch is complete, and the Batch-1 Human Adjudicator is recorded. No Batch 2 work is authorised. The commit SHA and a pre-start confirmation are returned to Product HQ before FR-1 begins.
+
+---
+
+## P-11 — Data distinctions carried forward from Batch-1 adjudication, and the CM-09 / R11 disposition
+
+**Status:** APPROVED
+**Date:** 2026-08-27
+**Decided by:** Product HQ (René Schäfer), as Batch-1 Human Adjudicator and as Product HQ
+**Applies to:** V1 migration from Batch 1 onward, and to every downstream representation of migrated data
+**Implemented in:** `MINIMUM_V1_MODEL_v1.0.md` v1.1 (R11 rider superseded); `V1_CODING_MANUAL_v1.0.md` v1.1 (CM-09, CM-28 riders superseded); `V1_MIGRATION_QA_PROTOCOL.md` v1.2 (§5, §9)
+
+**Scope note, deliberate and load-bearing.** This entry states **rules only**. It names no record, reports no
+record's assessment, and reproduces no encoding outcome. `PRODUCT_DECISIONS.md` is an allowed input for the
+independent second reader and the blind re-encoder under QA protocol §9, and a governance document that carries a
+record's answer destroys the read that is required to reach that answer independently — which is precisely how the
+originally sampled Batch-1 blind re-encode was lost. The record-level application of these decisions lives in
+`database/migrations/`, which is **not** a reader input.
+
+### 1. Seven distinctions that must remain representable
+
+These are approved data distinctions. They constrain migration coding now, and they are intended to remain
+representable downstream — schema, API and frontend may not collapse them.
+
+| # | Distinction | What it forbids |
+|---|---|---|
+| 1 | **Financial object ≠ legal entity** | An identifiable financing structure may be an Object without being a separate legal entity. Do not require the two to coincide — and do not invent a vehicle or SPV merely because a structure exists. |
+| 2 | **Manager ≠ fund** | A manager entity is not substituted for the entity of a financial structure unless the evidence establishes that relationship. Where the structure is identifiable but its vehicle/entity cannot be established, the entity relationship is preserved as **unresolved**. Managing a structure does not make the manager its contractual or payment counterparty. |
+| 3 | **Operating-company capital ≠ fund capital** | Capital invested in a manager or operating company is not attributed to a financial structure it manages unless the evidence establishes that allocation. |
+| 4 | **Nature payment / revenue ≠ investor return** | The Nature-related payment relationship and the investor-facing coupon or return are separate economic relationships. Neither is substituted for the other merely because the two are linked in one instrument. |
+| 5 | **Multiple Money Legs may coexist** | Where a linked instrument separately evidences both a Nature-related economic relationship and an investor-facing linked return, **both** are modelled, as separate relationships. A complex linked instrument is not forced into one canonical "Nature payment". The F11 boundary rule continues to forbid summing across chains. |
+| 6 | **Payer identified ≠ Payer unknown ≠ Payer not investigated** | Every payer-eligible relationship carries an **explicit Payer state**. This does not require an identified Payer: identified, class-identified, unknown/unresolved and not-applicable are all valid results, as permitted by the model and manual. Absence of a Payer block is not an acceptable way of saying either "unknown" or "not investigated". **Unknown is a valid research result. A Payer is never invented to satisfy this requirement.** |
+| 7 | **Target ≠ contracted / raised / deployed; conflict ≠ resolution** | A prospective, target, ambition or future-fundraising amount is never promoted into contracted, raised or deployed capital; where the schema supports it, it stays in its actual semantic state. Where authoritative sources report conflicting figures and the approved evidence rules cannot resolve the conflict, the canonical amount remains **null/unresolved** and the conflicting evidence is preserved and stays visible as a conflict. One figure is never silently selected. |
+
+**Unresolved is a meaningful evidence state**, not a gap to be closed by inference, and must be representable and
+displayable as such (this reinforces P-09; it does not replace it).
+
+**Enforcement gap recorded, not closed.** The migration gate enforces Payer-block *absence* rules but does not
+enforce Payer-block *presence* on eligible relationships. Distinction 6 is therefore, for now, a coding requirement
+without machine enforcement. Carried as `MIGRATION_FOLLOW_UPS.md` **FU-02** for Database & Schema; it is not patched
+in flight and it does not block the current batch.
+
+### 2. CM-09 / R11 — disposition
+
+**The operative R11 threshold is controlling.** A `contractual_term` by itself does **not** satisfy an existence /
+realised-allocation qualification requirement. The riders in R11, CM-09 and CM-28 promised a third qualification path
+that no rule defined, that no support form in the schema carried, and that the gate could not have implemented from
+the text as written. Those riders are withdrawn.
+
+**What is preserved:** a `contractual_term` remains first-class evidence of design, obligation, terms or binding
+wherever the canonical model admits it, and is recorded rather than discarded because it cannot carry qualification.
+The distinction being protected is *contractual obligation / design ≠ evidenced existence / payment / allocation*.
+
+**Recorded, not silently rewritten.** The harmonisation is made through the documents' own change control: the rider
+text is marked **superseded** in place, dated and attributed, and is not deleted (`MINIMUM_V1_MODEL_v1.0.md` v1.1;
+`V1_CODING_MANUAL_v1.0.md` v1.1). `v1_migration_gate.py` is **unmodified** — it already implemented the operative
+clause. Nothing that qualified before qualifies differently after, so the Batch-1 audit trail, coded against v1.0 at
+`6cd8592`, stands unaltered.
+
+**Not decided here:** whether a contractual-term qualification path should be *opened*. That would alter
+qualification, is a methodological change under the model's change-control clause 2, and belongs to Methodology.
+
+### 3. Blind re-encode — replacement sample
+
+**P-10 clause 6 is amended for Batch 1.** The originally sampled blind re-encode record is **withdrawn**: its
+disposition and Leg count are stated verbatim in a document the blind re-encoder is required to read, so the blind
+condition cannot be satisfied on it and a run would measure nothing.
+
+**The Batch-1 blind re-encode record is `F-03`.** The blind re-encode requirement itself remains in force and
+unweakened; it remains a **batch** condition, and no Batch-1 record is promoted until it is met.
+
+**Standing rule for every future batch:** the sampled blind re-encode record is checked, before sampling is
+confirmed, against every document the blind re-encoder is required to read. A record whose encoding outcome is
+disclosed by a mandatory input is not eligible to be the sample.
+
+### 4. What this decision does not do
+
+- It authorises no Batch 2, and no corpus-level, prevalence or extrapolated claim from a ten-record batch.
+- It is not verification. Reader agreement and human adjudication are neither verification, audit nor human review of
+  the underlying evidence.
+- It resolves no open Methodology question and no evidence question beyond the distinctions stated above.
+- It authorises no frontend or schema redesign. Where the current frozen schema cannot represent one of these
+  distinctions without methodological or architectural change, the point is **escalated**, not invented around.
