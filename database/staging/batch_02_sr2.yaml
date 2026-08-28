@@ -1,0 +1,265 @@
+artifact: batch_02_sr2_independent_assessment
+status: complete_independent_second_read
+batch: 2
+reader_role: SR-2
+session_identity: codex:/root/batch02_sr
+assessment_date: 2026-08-28
+information_barrier:
+  confirmed: true
+  statement: >-
+    This separate session completed every assessment before exposure to any Batch-2 FR, BR,
+    reconciliation, integration, adjudication, prior encoding, or v1 pilot material. None was opened.
+scope_note: >-
+  This is an independent G2 assessment, not a review, comparison, canonical encoding, or verdict.
+  Qualification states below are reader assessments in B2.1 through B2.4 order; no authored verdict is supplied.
+records:
+  - legacy_id: F-01
+    name: Goldman Sachs Biodiversity Bond Fund
+    observed_minutes: 18
+    source_access: ["GSAM launch release: opened", "GSAM prospectus: opened", "ESG Dive: locator found; underlying item not relied on"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met—named Article 9 bond fund; B2.2 met—investor capital is allocated through the fund; B2.3 met—prospectus expressly restricts selection to labelled proceeds or issuers contributing to specified biodiversity-related SDGs; B2.4 met—the fund is the allocation vehicle. Basis recorded sequentially."}
+      nature_relationship: {signed: true, assessment: "Designated-allocation route, not a Nature-payment existence claim; underlying issuer coupons are none/unclear for Nature relationship at fund boundary."}
+      independent_evidence_basis: {signed: true, assessment: "Not applicable absent an existence relationship; allocation basis is the prospectus investment policy, independent of qualification."}
+      support_type_revenue_source: {signed: true, assessment: "No earned Nature revenue evidenced at fund boundary; bond coupons should not be relabelled as biodiversity revenue."}
+      attribution: {signed: true, assessment: "supported_by_general_vehicle_economics / not_established; returns arise from bond portfolio mechanics, not an evidenced specific Nature engine."}
+      payer: {signed: true, assessment: "No Nature payer established; ordinary bond issuers pay coupons, payment object/driver/benefit for Nature unresolved or not applicable."}
+      allocation_boundary: {signed: true, assessment: "No narrower financing boundary identified within this dedicated fund; qualifying level parent vehicle; vehicle-level biodiversity attribution remains limited to the investment policy."}
+      return_expectation: {signed: true, assessment: "market only if prospectus mechanics are used as basis; target return and size remain unresolved."}
+      evidence_linkage_confidence: {signed: true, assessment: "GSAM release and prospectus explicit/high for existence and policy; size claim unsupported; ESG Dive unavailable for substantive reliance."}
+      deployment_class: {signed: true, assessment: "ordinary_return_seeking_deployment for bond purchases."}
+      negative_findings: {signed: true, assessment: "No negative finding beyond source-bounded statements; absence of direct outcome linkage is not coded none without protocol."}
+      rejected_candidates: {signed: true, assessment: "not applicable on this reading."}
+      cross_level_relationships: {signed: true, assessment: "No issuer/project look-through; underlying corporate revenues and labelled uses remain contextual unless separately represented."}
+      object_boundary: {signed: true, assessment: "One fund Object; no split/merge evidenced."}
+
+  - legacy_id: F-02
+    name: Eurazeo Planetary Boundaries Fund
+    observed_minutes: 14
+    source_access: ["Eurazeo first-close release: opened", "Eurazeo Q1 release: opened", "New Private Markets/later trade items: not relied on"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met—named buyout fund; B2.2 met—capital deployment and portfolio investment established; B2.3 unresolved—the evidence establishes environmental-solutions companies, not that the fund's financial relationships have Nature as their object; B2.4 met—the fund is party to investment relationships."}
+      nature_relationship: {signed: true, assessment: "unclear for deployment; ordinary portfolio-company equity must not be converted to existence merely from mandate language."}
+      independent_evidence_basis: {signed: true, assessment: "Not applicable unless existence is later established."}
+      support_type_revenue_source: {signed: true, assessment: "Fund return is portfolio-company/exit economics; no Nature revenue source established at Object boundary."}
+      attribution: {signed: true, assessment: "supported_by_general_vehicle_economics / not_established."}
+      payer: {signed: true, assessment: "Nature payer unknown; customers of investees are beyond Object boundary."}
+      allocation_boundary: {signed: true, assessment: "No qualifying designated Nature allocation established; broad planetary-boundaries mandate is insufficient for a narrower Nature boundary."}
+      return_expectation: {signed: true, assessment: "market supported by buyout mechanics and stated best-in-class return ambition; legacy 20% claim not reached in primary sources."}
+      evidence_linkage_confidence: {signed: true, assessment: "Issuer materials explicit/high for fund, first close and strategy; non-primary €360m/20% claims unavailable or not relied on."}
+      deployment_class: {signed: true, assessment: "ordinary_return_seeking_deployment."}
+      negative_findings: {signed: true, assessment: "No affirmative finding that Nature payments do not exist; evidence is insufficient."}
+      rejected_candidates: {signed: true, assessment: "If excluded, basis is B2.3 unresolved/not established, not 'no fund'; disposition should preserve that a real fund exists."}
+      cross_level_relationships: {signed: true, assessment: "No look-through to Bioline/SMP customers or operating sales."}
+      object_boundary: {signed: true, assessment: "One EPBF Object; portfolio companies remain Entities/investments, not merged Objects."}
+
+  - legacy_id: F-04
+    name: Mirova Sustainable Land Fund 2
+    observed_minutes: 20
+    source_access: ["GCF FP263 page: opened", "Mirova 2025 coalition release: opened", "FMO 64312: route attempted; no usable page reached"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met—MSLF2 SCSp fund; B2.2 met—flexible finance to SLM investees; B2.3 met through dedicated allocation to regenerative agriculture, agroforestry and sustainable forestry; B2.4 met—fund is financing vehicle."}
+      nature_relationship: {signed: true, assessment: "Allocation existence is explicit; deployment Nature relationship existence only to the extent source names eligible SLM investments, not commodity payments."}
+      independent_evidence_basis: {signed: true, assessment: "GCF and Mirova independently describe actual fund financing and eligible Nature activities."}
+      support_type_revenue_source: {signed: true, assessment: "No fund-level earned-revenue source directly evidenced; grants are philanthropic/non-return funding, never earned revenue."}
+      attribution: {signed: true, assessment: "supported_by_general_vehicle_economics / not_established; no disclosed link from investor return to a specific engine."}
+      payer: {signed: true, assessment: "No Nature payer established at fund boundary; commodity buyers are downstream and not imported."}
+      allocation_boundary: {signed: true, assessment: "MSLF2 itself is the narrow named boundary; parent Mirova and MSLF1 excluded."}
+      return_expectation: {signed: true, assessment: "unresolved by sources reviewed; equity/fund form alone does not establish market or concessional terms for each capital leg."}
+      evidence_linkage_confidence: {signed: true, assessment: "GCF explicit/high for project/funding; Mirova explicit/high for structure and investors; inaccessible FMO pointer absent."}
+      deployment_class: {signed: true, assessment: "ordinary_return_seeking_deployment unless a specific non-return technical-assistance leg is separately evidenced."}
+      negative_findings: {signed: true, assessment: "No negative finding authored from absent final-close or FMO detail."}
+      rejected_candidates: {signed: true, assessment: "not applicable."}
+      cross_level_relationships: {signed: true, assessment: "MSLF1, investee revenues and projects not pulled upward."}
+      object_boundary: {signed: true, assessment: "Split legacy label: encode MSLF2 only on current evidence; MSLF1 requires its own source basis."}
+
+  - legacy_id: F-05
+    name: Gaia Sciences Innovation Fund
+    observed_minutes: 13
+    source_access: ["National Wealth Fund release: opened", "Greensphere/Kew routes: located but not needed for stronger claims", "New Private Markets: access not relied on"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met—named fund; B2.2 met—capital raise and business investments; B2.3 unresolved—tackling biodiversity loss does not establish Nature as object of a financial relationship; B2.4 met."}
+      nature_relationship: {signed: true, assessment: "unclear on deployment; no existence payment for Nature evidenced."}
+      independent_evidence_basis: {signed: true, assessment: "not applicable absent existence."}
+      support_type_revenue_source: {signed: true, assessment: "No earned Nature revenue evidenced; VC exits are investor mechanics, not Nature revenue."}
+      attribution: {signed: true, assessment: "supported_by_general_vehicle_economics / not_established."}
+      payer: {signed: true, assessment: "Nature payer unknown/not established."}
+      allocation_boundary: {signed: true, assessment: "Dedicated fund is narrowest boundary, but its science/innovation mandate does not itself prove B2.3."}
+      return_expectation: {signed: true, assessment: "market is inferable from VC mechanics only with documented basis; otherwise unresolved."}
+      evidence_linkage_confidence: {signed: true, assessment: "NWF explicit/high for conditional £66.3m raise and up-to-£50m commitment; other economic claims lower/record-level-only."}
+      deployment_class: {signed: true, assessment: "ordinary_return_seeking_deployment."}
+      negative_findings: {signed: true, assessment: "No 'no direct payer' negative claim without verification; use unresolved."}
+      rejected_candidates: {signed: true, assessment: "If excluded, preserve real fund and B2.3 evidence gap; do not state no financing structure."}
+      cross_level_relationships: {signed: true, assessment: "No look-through to portfolio-company customers or exits."}
+      object_boundary: {signed: true, assessment: "Object is Gaia Sciences Innovation Fund, not manager Greensphere or partner institutes."}
+
+  - legacy_id: F-06
+    name: Climate Asset Management
+    observed_minutes: 15
+    source_access: ["CAM final-close release PDF: opened", "Apple linked manager material: opened", "internal A8.21: not found in permitted basis"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 not_met at legacy boundary—record names an asset manager, not a Vehicle/Mechanism; B2.2-B2.4 unresolved/not assessed for an unidentified aggregate. Named NCF and NBCF may be separate candidate Objects."}
+      nature_relationship: {signed: true, assessment: "No relationship assigned to manager aggregate; fund-level relationships require separate Objects."}
+      independent_evidence_basis: {signed: true, assessment: "not applicable."}
+      support_type_revenue_source: {signed: true, assessment: "Do not aggregate agriculture and carbon sources at manager level."}
+      attribution: {signed: true, assessment: "not_applicable at rejected manager boundary."}
+      payer: {signed: true, assessment: "not established at manager boundary."}
+      allocation_boundary: {signed: true, assessment: "Narrower boundaries are identified: Natural Capital Fund and Nature Based Carbon Fund; manager parent cannot qualify by their allocations."}
+      return_expectation: {signed: true, assessment: "not applicable at manager boundary."}
+      evidence_linkage_confidence: {signed: true, assessment: "CAM release explicit/high for two funds and >$1bn combined commitments; legacy aggregate remains unsuitable as Object."}
+      deployment_class: {signed: true, assessment: "not applicable at manager boundary."}
+      negative_findings: {signed: true, assessment: "Affirmative boundary finding based on named separate funds, not source silence."}
+      rejected_candidates: {signed: true, assessment: "entity_retained_leaves_object_population; rejection rule: asset manager aggregate is not itself a distinct financing structure."}
+      cross_level_relationships: {signed: true, assessment: "Apple Restore Fund and CAM funds not merged into manager."}
+      object_boundary: {signed: true, assessment: "Legacy record must split into separate candidate fund records if migrated; no complete encoding possible from this record alone."}
+
+  - legacy_id: F-07
+    name: Lestari Capital / SCCM
+    observed_minutes: 21
+    source_access: ["Lestari explanatory StoryMap: opened", "Conservation Finance Alliance SCCM page: opened", "RSPO ACOP/minutes: opened as corroboration"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met for SCCM as a repeatable governed mechanism; B2.2 met—corporate payments are collected and channelled; B2.3 met—payments redeem environmental liabilities and finance conservation; B2.4 not applicable to Mechanism path."}
+      nature_relationship: {signed: true, assessment: "existence: corporate-to-mechanism payments and mechanism-to-project conservation funding are described as operating relationships."}
+      independent_evidence_basis: {signed: true, assessment: "Published process states collection, contracting, performance payments and 25-year funding independently of qualification."}
+      support_type_revenue_source: {signed: true, assessment: "earned_revenue_or_payment / biodiversity_payment for liability-redemption payments; downstream transfers are movements of identified Nature payment."}
+      attribution: {signed: true, assessment: "not_applicable unless investor return is separately evidenced; no investor-return claim found."}
+      payer: {signed: true, assessment: "class_identified RSPO members with remediation/compensation liabilities; payment object biodiversity/conservation, driver private_standard, benefit obligation discharge."}
+      allocation_boundary: {signed: true, assessment: "not applicable; SCCM itself is the named mechanism boundary."}
+      return_expectation: {signed: true, assessment: "none/not applicable for corporate conservation payments; no capital investor terms found."}
+      evidence_linkage_confidence: {signed: true, assessment: "Lestari process explicit/high for mechanics; CFA explicit/medium corroboration; exact current legal/governance documents not fully reached."}
+      deployment_class: {signed: true, assessment: "downstream_movement_of_identified_nature_payment with upstream payer relationship required."}
+      negative_findings: {signed: true, assessment: "No claim that every RSPO member participates; class limited to evidenced liable participating companies."}
+      rejected_candidates: {signed: true, assessment: "not applicable for SCCM; Lestari company itself remains Entity."}
+      cross_level_relationships: {signed: true, assessment: "Cross-level chain allowed only through explicitly described brokered contracts and payment routing."}
+      object_boundary: {signed: true, assessment: "One SCCM/Solutions mechanism Object; Lestari is operator Entity, not the Object."}
+
+  - legacy_id: F-08
+    name: Lombard Odier Natural Capital Strategy
+    observed_minutes: 16
+    source_access: ["LOIM 2021 strategy page: opened", "Lombard Odier holistiQ launch: opened", "specific current product documents: not reached"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 unresolved—strategy is described, but a specific investable Vehicle is not unambiguously identified; B2.2-B2.4 unresolved."}
+      nature_relationship: {signed: true, assessment: "No canonical Leg assigned; strategy-level thematic screening is not an existence relationship."}
+      independent_evidence_basis: {signed: true, assessment: "not applicable."}
+      support_type_revenue_source: {signed: true, assessment: "Company earnings/stock returns are not Nature revenue at an unidentified Object boundary."}
+      attribution: {signed: true, assessment: "unresolved / not_established."}
+      payer: {signed: true, assessment: "not established."}
+      allocation_boundary: {signed: true, assessment: "unresolved because current sources do not identify whether strategy, sub-fund, share class, or holistiQ platform is narrowest financing boundary."}
+      return_expectation: {signed: true, assessment: "unresolved; listed-equity mechanics alone insufficient without specific product identity."}
+      evidence_linkage_confidence: {signed: true, assessment: "LOIM explicit/high for strategy concept; absent for the precise legacy product identity and size."}
+      deployment_class: {signed: true, assessment: "unresolved pending Object identity."}
+      negative_findings: {signed: true, assessment: "No assertion that product does not exist; identity remains unresolved."}
+      rejected_candidates: {signed: true, assessment: "Park rather than reject until a specific Vehicle is identified."}
+      cross_level_relationships: {signed: true, assessment: "No look-through to portfolio companies or real-asset strategy."}
+      object_boundary: {signed: true, assessment: "Material identity/boundary gap; legacy label appears to conflate listed strategy, holistiQ platform and real-assets activity."}
+
+  - legacy_id: F-09
+    name: Apple Restore Fund
+    observed_minutes: 17
+    source_access: ["Apple 2021 launch: opened", "Apple 2023 expansion: opened", "Apple 2024 update: opened"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met—two named fund phases/structures; B2.2 met—Apple capital invested through them; B2.3 met—forestry/restoration/carbon-removal allocation and investment explicit; B2.4 met for each fund vehicle."}
+      nature_relationship: {signed: true, assessment: "existence for fund investments in identified forestry/restoration projects and carbon-credit delivery; phase-specific relationships required."}
+      independent_evidence_basis: {signed: true, assessment: "Apple identifies actual investments/projects and contracted carbon-removal delivery independently of qualification."}
+      support_type_revenue_source: {signed: true, assessment: "earned_revenue_or_payment: land_resource_production and carbon_payment where linked; do not collapse timber and credits."}
+      attribution: {signed: true, assessment: "attributable_to_multiple_engines_allocation_undisclosed / instrument_mechanics for phase two only if both accrue to same fund; phase one requires separate assessment."}
+      payer: {signed: true, assessment: "Apple is evidenced carbon-credit beneficiary/offtaker; payment driver voluntary net-zero commitment; payment object carbon removal; payer benefit emissions balancing, explicitly stated."}
+      allocation_boundary: {signed: true, assessment: "Two narrower fund phases are identifiable and should not be merged merely to state $400m total."}
+      return_expectation: {signed: true, assessment: "market/return-seeking mechanics supported by explicit financial-return aim, but exact terms unresolved."}
+      evidence_linkage_confidence: {signed: true, assessment: "Apple primary pages explicit/high for commitments, objectives and projects; manager detail medium where not independently reopened."}
+      deployment_class: {signed: true, assessment: "ordinary_return_seeking_deployment."}
+      negative_findings: {signed: true, assessment: "No negative finding; prospective vs invested projects kept distinct."}
+      rejected_candidates: {signed: true, assessment: "not applicable."}
+      cross_level_relationships: {signed: true, assessment: "Phase-one Goldman/CI projects and phase-two CAM projects must remain bounded."}
+      object_boundary: {signed: true, assessment: "Split into at least 2021 fund and 2023 CAM fund; legacy $400m aggregate is not one Object amount."}
+
+  - legacy_id: F-11
+    name: Wildlife Conservation Bond
+    observed_minutes: 19
+    source_access: ["World Bank Treasury WCB page: opened", "World Bank 2022 case study: opened", "World Bank 2025/2026 results pages: opened"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met—$150m outcome bond; B2.2 met—foregone coupons and GEF outcome payment relationships; B2.3 met—rhino conservation/population outcome is explicit object; B2.4 met—IBRD bond structure is party."}
+      nature_relationship: {signed: true, assessment: "existence for investor coupon foregone into conservation funding; terms/contracted for GEF success payment until paid; realised conservation funding evidenced."}
+      independent_evidence_basis: {signed: true, assessment: "World Bank transaction documents describe actual issuance, funding flow, protected areas and verified outcome formula."}
+      support_type_revenue_source: {signed: true, assessment: "foregone coupon is other_evidenced_support/non-return conservation funding; GEF success payment is biodiversity_payment, not market operating revenue."}
+      attribution: {signed: true, assessment: "attributable_to_specific_engine / instrument_mechanics for outcome-linked payment; principal repayment remains IBRD general credit and must be separated."}
+      payer: {signed: true, assessment: "GEF is identified payer of success payment; payment object biodiversity/species recovery; driver contractual outcome mechanism; benefit is not inferred."}
+      allocation_boundary: {signed: true, assessment: "not applicable; bond itself is narrow Object."}
+      return_expectation: {signed: true, assessment: "market for principal-protected IBRD bond mechanics; biodiversity-linked component is contingent outcome payment, not ordinary coupon."}
+      evidence_linkage_confidence: {signed: true, assessment: "World Bank primary materials explicit/high; legacy Toth secondary unnecessary."}
+      deployment_class: {signed: true, assessment: "non_return_capital_funding_qualifying_activity for coupon foregone/conservation transfer, with payer analysis preserved."}
+      negative_findings: {signed: true, assessment: "No 'investors bear no biodiversity risk' claim without careful instrument comparison; they forgo fixed coupons and face contingent upside."}
+      rejected_candidates: {signed: true, assessment: "not applicable."}
+      cross_level_relationships: {signed: true, assessment: "Protected-area implementation may be represented only via explicit grant/implementation chain."}
+      object_boundary: {signed: true, assessment: "One bond Object; conservation project remains related implementation, not merged Object."}
+
+  - legacy_id: F-12
+    name: Mombak / Amazon Reforestation Fund
+    observed_minutes: 18
+    source_access: ["Microsoft-Mombak announcement: opened", "Microsoft CDR report: opened", "ESG Today/ESG News: locators not relied on"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 met only for the expressly named Amazon Reforestation Fund, not Mombak company; B2.2 met—fund supplies contracted credits; B2.3 met—native Amazon reforestation carbon removal; B2.4 met if fund is counterparty/vehicle, otherwise unresolved pending contract identity."}
+      nature_relationship: {signed: true, assessment: "existence/contracted for Microsoft offtake up to 1.5m credits by 2032."}
+      independent_evidence_basis: {signed: true, assessment: "Microsoft directly confirms signed long-term offtake, quantity, delivery horizon and native reforestation."}
+      support_type_revenue_source: {signed: true, assessment: "earned_revenue_or_payment / carbon_payment."}
+      attribution: {signed: true, assessment: "attributable_to_specific_engine / explicit_evidence for offtake-backed credit revenue; investor-return linkage still unresolved without fund terms."}
+      payer: {signed: true, assessment: "Microsoft identified; payment object carbon removal; driver voluntary corporate carbon-negative goal plus contract; benefit emissions-removal procurement."}
+      allocation_boundary: {signed: true, assessment: "Amazon Reforestation Fund is narrower financing boundary than Mombak company."}
+      return_expectation: {signed: true, assessment: "unresolved for fund investors; VC/company capital claims do not transfer to fund."}
+      evidence_linkage_confidence: {signed: true, assessment: "Microsoft primary announcement explicit/high for offtake; fundraising and $150m contract stack unavailable in primary evidence reviewed."}
+      deployment_class: {signed: true, assessment: "ordinary_return_seeking_deployment for fund project finance; credit purchase is revenue, not deployment."}
+      negative_findings: {signed: true, assessment: "No claims about Google/Meta/McLaren or total signed value without opened sources."}
+      rejected_candidates: {signed: true, assessment: "Mombak company retained as Entity; candidate Object is the named fund."}
+      cross_level_relationships: {signed: true, assessment: "Company VC raise excluded from fund capital absent explicit cross-level contract."}
+      object_boundary: {signed: true, assessment: "Split company and Amazon Reforestation Fund; encode only the latter as candidate Object."}
+
+  - legacy_id: F-13
+    name: Terra Natural Capital
+    observed_minutes: 13
+    source_access: ["Bain Capital launch release: opened", "Business Wire named route: search located but Bain duplicate relied on", "Terra site: route attempted"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 not_met at company boundary—environmental commodities investment company, no distinct fund/facility/SPV named; B2.2-B2.4 unresolved for any unidentified financing structure."}
+      nature_relationship: {signed: true, assessment: "Company supply agreements are not assigned to a canonical Object absent distinct structure."}
+      independent_evidence_basis: {signed: true, assessment: "not applicable at rejected boundary."}
+      support_type_revenue_source: {signed: true, assessment: "Carbon-credit economics evidenced for company, but not encoded as Object economic support."}
+      attribution: {signed: true, assessment: "not_applicable at rejected boundary."}
+      payer: {signed: true, assessment: "Public/private buyers described only as broad classes; no named payer in opened source."}
+      allocation_boundary: {signed: true, assessment: "No narrower financing vehicle identified; 'portfolio of supply agreements' is an asset set, not necessarily a structure."}
+      return_expectation: {signed: true, assessment: "not applicable/unresolved."}
+      evidence_linkage_confidence: {signed: true, assessment: "Bain issuer/backer release explicit/high for company launch and strategy; counterparties, amounts and terms absent."}
+      deployment_class: {signed: true, assessment: "not applicable at company boundary."}
+      negative_findings: {signed: true, assessment: "No claim that no financing vehicle exists; only not established in reviewed evidence."}
+      rejected_candidates: {signed: true, assessment: "entity_retained_leaves_object_population; no distinct financing structure established."}
+      cross_level_relationships: {signed: true, assessment: "Do not turn project finance or supply agreements into a company-level fund Object."}
+      object_boundary: {signed: true, assessment: "Terra company remains Entity; any future named facility requires separate Object evidence."}
+
+  - legacy_id: F-14
+    name: Milkywire
+    observed_minutes: 15
+    source_access: ["Milkywire main/Climate Transformation Fund pages: opened", "Nature Transformation Fund page: opened", "Klarna-Milkywire report: opened"]
+    areas:
+      b2_conditions: {signed: true, assessment: "B2.1 not_met for Milkywire company/platform aggregate; separately named Climate Transformation Fund and Nature Transformation Fund are candidate structures requiring their own boundaries; B2.2-B2.4 unresolved at legacy boundary."}
+      nature_relationship: {signed: true, assessment: "No aggregate company Leg; fund contributions and grants need fund-specific relationships."}
+      independent_evidence_basis: {signed: true, assessment: "not applicable at rejected boundary."}
+      support_type_revenue_source: {signed: true, assessment: "Corporate donations are philanthropic_grant/non-return support, never earned revenue; keep fund-specific."}
+      attribution: {signed: true, assessment: "not_applicable; no investor financial return evidenced."}
+      payer: {signed: true, assessment: "Corporate contributors may be payers on specific fund contribution relationships; identity and benefit require fund documents."}
+      allocation_boundary: {signed: true, assessment: "Narrower named funds are identifiable; platform parent cannot qualify through their allocations."}
+      return_expectation: {signed: true, assessment: "none for grants where explicitly evidenced; no investment-return claim."}
+      evidence_linkage_confidence: {signed: true, assessment: "Milkywire pages explicit/high for fund purposes; current numerical rendering on report page was unreliable and not encoded."}
+      deployment_class: {signed: true, assessment: "non_return_capital_funding_qualifying_activity for fund grants, not at company aggregate."}
+      negative_findings: {signed: true, assessment: "No 'no revenue' negative inference; only philanthropic structure is positively described."}
+      rejected_candidates: {signed: true, assessment: "entity_retained_leaves_object_population for Milkywire aggregate; named funds may be separately assessed."}
+      cross_level_relationships: {signed: true, assessment: "Klarna contributions and grantee projects must not be merged into Milkywire company economics."}
+      object_boundary: {signed: true, assessment: "Legacy record conflates operator with multiple funds; split required before encoding."}
+
+potential_escalations:
+  - {record: F-08, class: evidence_gap, issue: "Specific investable product identity and narrowest financing boundary not established."}
+  - {record: F-09, class: coding_manual_gap_candidate, issue: "Legacy aggregate spans two expressly different Restore Fund phases; migration should split rather than attach $400m to one Object."}
+  - {record: F-11, class: coding_manual_gap_candidate, issue: "Foregone-coupon conservation funding does not map cleanly to a single support_type without risking grant/revenue distortion."}
+  - {record: F-06, class: evidence_gap, issue: "Manager record identifies at least two narrower funds; each requires separate source-based encoding."}
+  - {record: F-14, class: evidence_gap, issue: "Platform record identifies multiple narrower funds and cannot be encoded canonically as one Object."}
+representation_failure: none_observed
+gate:
+  run: false
+  reason: "Assessment-only G2 artefact, deliberately not structured as a complete canonical encoding."

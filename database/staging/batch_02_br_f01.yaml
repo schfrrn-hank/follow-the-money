@@ -1,0 +1,314 @@
+schema_version: minimum_v1_v1.1
+batch: batch_02_br_f01
+reader:
+  role: BR
+  session: BR-2-F01
+  information_barrier_confirmed: true
+entities:
+  EN-GS-BIODIVERSITY-BOND:
+    name: Goldman Sachs Funds III - Goldman Sachs Biodiversity Bond
+    entity_type: investment_fund_sub_fund
+    evidence:
+      - source_ref: GS-KID-2025-01-29
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+        locator: "page 1, lines 7-20 in the opened document"
+objects:
+  - object_uid: F-01
+    name: Goldman Sachs Biodiversity Bond
+    object_class: vehicle
+    geography: global
+    vehicle_entity: EN-GS-BIODIVERSITY-BOND
+    operating_entity: null
+    object_boundary:
+      basis: "The Object is the specifically named Luxembourg UCITS sub-fund, not Goldman Sachs Asset Management generally and not the issuers of portfolio bonds."
+      evidence:
+        - source_ref: GS-KID-2025-01-29
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    qualification:
+      b2_1_identifiable_object:
+        state: met
+        basis: "The KID identifies a specific sub-fund of Goldman Sachs Funds III, and the issuer states that it launched on 26 February 2025."
+        evidence:
+          - source_ref: GS-KID-2025-01-29
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: GSAM-PRESS-2025-02-27
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      b2_2_relationship_evidenced:
+        state: met
+        basis: "The binding investment policy establishes an identifiable fund capital base and restricts investment selection to labelled bonds with specified proceeds uses or unlabelled bonds meeting specified issuer-revenue criteria."
+        qualification_support:
+          - DA-F01-LABELLED-BONDS
+        evidence:
+          - source_ref: GS-PROSPECTUS-2025-12-17
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      b2_3_nature_object_as_such:
+        state: met
+        basis: "For the bounded labelled-bond portion only, the policy requires proceeds to be applied to projects or activities aligned with biodiversity-related SDGs. The unlabelled issuer-revenue screen is not used to establish this condition."
+        qualification_support:
+          - DA-F01-LABELLED-BONDS
+        evidence:
+          - source_ref: GS-PROSPECTUS-2025-12-17
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      b2_4_receiving_side:
+        state: met
+        basis: "The identified sub-fund receives investor subscriptions and organises the qualifying designated-allocation path by actively selecting and holding the eligible labelled bonds under its investment policy."
+        qualification_support:
+          - DA-F01-LABELLED-BONDS
+        evidence:
+          - source_ref: GS-KID-2025-01-29
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: GS-PROSPECTUS-2025-12-17
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      qualification: qualifies
+    designated_allocation:
+      allocation_id: DA-F01-LABELLED-BONDS
+      object_uid: F-01
+      basis: "The fund's capital base is the sub-fund portfolio. Its investment policy expressly permits a bounded class of labelled bonds whose proceeds are applied to green, social or sustainability projects or activities and requires alignment to SDG 6, 12, 14 and/or 15. The allocation amount or minimum portfolio share is not established."
+      what_is_allocated: "The portion of sub-fund capital invested in eligible labelled green, social and sustainability bonds."
+      nature_object: "Projects or activities supported through labelled-bond proceeds and aligned to SDG 6, 12, 14 and/or 15, including biodiversity conservation and remediation purposes."
+      monetary_amount:
+        value: null
+        currency: null
+        economic_type: designated_allocation
+        basis: "No amount or minimum share for the labelled-bond portion was established in the reviewed sources."
+      allocation_boundary:
+        narrower_financing_boundary: not_identifiable
+        boundary_test_basis: "The labelled holdings are a portfolio category within the identified sub-fund. The reviewed evidence does not establish a separate sleeve, facility, mandate, legal counterparty or capital pool for that category."
+        qualifying_level: parent_vehicle
+        vehicle_level_attribution_prohibited: true
+        bounded_scope_note: "This allocation must not be read as making all fund assets, AUM, coupons, issuer revenues, or the unlabelled-bond portion Nature-attributable."
+      evidence:
+        - source_ref: GS-PROSPECTUS-2025-12-17
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+        - source_ref: GSAM-PRESS-2025-02-27
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    legs:
+      - leg_id: F-01-L1
+        object_uid: F-01
+        function: capital_in
+        from_entity:
+          identity: class_identified
+          entity_class: fund_investors
+          class_basis: "The KID states that purchasers buy shares in the sub-fund and describes investor subscription and redemption rights."
+        to_entity:
+          identity: identified
+          entity_ref: EN-GS-BIODIVERSITY-BOND
+        nature_relationship: none
+        realisation: realised
+        conditionality: none
+        capital_type: fund_equity
+        return_expectation: market
+        evidence:
+          - source_ref: GS-KID-2025-01-29
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: GS-FACTSHEET-2026-05-31
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "Investor identities and subscription totals by class are not established."
+      - leg_id: F-01-L2
+        object_uid: F-01
+        function: capital_deployment
+        from_entity:
+          identity: identified
+          entity_ref: EN-GS-BIODIVERSITY-BOND
+        to_entity:
+          identity: class_identified
+          entity_class: eligible_corporate_bond_issuers
+          class_basis: "The prospectus defines the portfolio as global bonds from corporate issuers selected through the labelled or unlabelled eligibility routes."
+        nature_relationship: unclear
+        realisation: realised
+        conditionality: none
+        deployment_class: ordinary_return_seeking_deployment
+        evidence:
+          - source_ref: GS-PROSPECTUS-2025-12-17
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: GS-FACTSHEET-2026-05-31
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "The portfolio combines labelled and unlabelled bonds. The reviewed evidence does not support one Nature Relationship classification for every purchase relationship."
+      - leg_id: F-01-L3
+        object_uid: F-01
+        function: revenue_in
+        from_entity:
+          identity: class_identified
+          entity_class: portfolio_corporate_bond_issuers
+          class_basis: "The fund holds corporate debt instruments whose issuers owe the instrument payments."
+        to_entity:
+          identity: identified
+          entity_ref: EN-GS-BIODIVERSITY-BOND
+        nature_relationship: none
+        realisation: realised
+        conditionality: none
+        support_type: earned_revenue_or_payment
+        revenue_source: credit_service
+        instrument_form: corporate_bond_interest_and_principal
+        evidence:
+          - source_ref: GS-FACTSHEET-2026-05-31
+            linkage: explicit
+            statement: analyst_interpretation
+            confidence: medium
+          - source_ref: GS-PROSPECTUS-2025-12-17
+            linkage: explicit
+            statement: analyst_interpretation
+            confidence: medium
+        uncertainty: "The reviewed materials establish a live bond portfolio but do not provide transaction-level coupon or principal receipts. Realisation is based on the operating portfolio and reported NAV/performance, not a payment ledger."
+      - leg_id: F-01-L4
+        object_uid: F-01
+        function: capital_return
+        from_entity:
+          identity: identified
+          entity_ref: EN-GS-BIODIVERSITY-BOND
+        to_entity:
+          identity: class_identified
+          entity_class: fund_investors
+          class_basis: "The KID identifies holders of sub-fund shares and redemption rights; the factsheet reports investment performance and reinvestment for the reviewed accumulation share class."
+        nature_relationship: none
+        realisation: realised
+        conditionality: none
+        investor_return_form: fund_distribution
+        evidence:
+          - source_ref: GS-KID-2025-01-29
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: GS-FACTSHEET-2026-05-31
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "Fund distribution is used as the available canonical form for investor value returned through redemption/NAV or distribution. Principal and positive return are not separately quantified."
+    economic_support:
+      - support_type: earned_revenue_or_payment
+        revenue_source: credit_service
+        legs:
+          - F-01-L3
+        basis: "At the Object boundary, the fund's earned support comes from the debt-service economics of its bond portfolio, not from looking through to issuer operating revenues."
+    investor_return:
+      - form: fund_distribution
+        legs:
+          - F-01-L4
+        attribution:
+          state: supported_by_general_vehicle_economics
+          link_basis: instrument_mechanics
+          basis: "Investor value is supported by the pooled bond portfolio. No evidence establishes that the bounded labelled-bond allocation or another Nature-linked payment engine specifically funds investor return."
+    derived:
+      mixed_economics: true
+      mixed_economics_basis: "The qualifying labelled-bond allocation is bounded within a broader portfolio that also contains unlabelled issuer-screened bonds and conventional bond credit-service economics."
+      qualifying_payment_state: unresolved
+    amounts:
+      - value: 20.22
+        currency: EUR
+        unit_scale: million
+        economic_type: asset_value
+        time_basis: "2026-05-31"
+        basis: "Fund total net assets reported in the May 2026 factsheet; this is not a Nature-attributable amount."
+        evidence:
+          - source_ref: GS-FACTSHEET-2026-05-31
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+    negative_findings:
+      - finding_type: nature_linked_payment_not_established
+        statement: "No Nature-linked payment was established in the reviewed evidence as of 2026-08-28."
+        verification:
+          object_boundary: "Goldman Sachs Funds III - Goldman Sachs Biodiversity Bond sub-fund"
+          reviewed_sources:
+            - GSAM-PRESS-2025-02-27
+            - ESG-DIVE-2025-03-04
+            - GS-KID-2025-01-29
+            - GS-PROSPECTUS-2025-12-17
+            - GS-FACTSHEET-2026-05-31
+          result: "The sources establish investment selection, designated use-of-proceeds exposure, conventional bond economics and investor returns, but no separate payment whose object is a Nature outcome at the fund boundary."
+          uncertainty: "This is non-establishment in the reviewed evidence, not evidence that no such payment can ever occur."
+    lifecycle:
+      launch: realised
+      capital: realised
+      deployment: realised
+      payments: unresolved
+      investor_return: realised
+    legacy_lineage:
+      source_file: database/legacy/nature_funds_register.yaml.md
+      legacy_id: F-01
+    legacy_snapshot:
+      id: F-01
+      name: Goldman Sachs Biodiversity Bond Fund
+      type: bond fund (Art. 9 SFDR)
+      size: "$300–500M Ziel (Launch Feb 2025; AUM nicht offengelegt)"
+      geo: global
+      instrument: "labeled bonds (use-of-proceeds, ~20%) + unlabeled Corp Bonds mit Biodiversitätsumsatz (~80%)"
+      flow: "Bond-Coupons; Biodiversität nur via Label/Umsatz der Emittenten"
+      payer_obligation: "Bond-Emittenten; keine naturgebundene Obligation im Produkt"
+      quadrant: unclear
+      anchor: voluntary
+      capital: institutional
+      mismatch: "watch — Biodiversitäts-Claim über Use-of-Proceeds-Label und Umsatz-Screen, kein direkter Payer für Naturoutcome"
+      confidence: medium
+      status: verified
+      scope: core
+      market_role: fund
+      nature_thesis: label_screen
+      enabler_ref: none
+      updated: 2026-06-10
+      note: "Kein direktes Payer-Instrument für Naturoutcome. Gelistet als Beispiel für Label-basiertes institutionelles Produkt."
+    evidence_register:
+      - source_ref: GSAM-PRESS-2025-02-27
+        title: Goldman Sachs Asset Management Launches Biodiversity Bond Fund
+        publisher: Goldman Sachs Asset Management
+        date: 2025-02-27
+        url: https://am.gs.com/en-be/advisors/news/press-release/2025/biodiversity-bond
+        access: opened
+        found_via: F-01 manifest named issuer route
+      - source_ref: ESG-DIVE-2025-03-04
+        title: Goldman Sachs launches biodiversity bond fund to support SDGs
+        publisher: ESG Dive
+        date: 2025-03-04
+        url: https://www.esgdive.com/news/goldman-sachs-launches-biodiversity-bond-fund-to-support-sdgs/741533/
+        access: opened
+        found_via: title/date search from F-01 manifest route; manifest listed 3 March but opened article displays 4 March 2025
+      - source_ref: GS-KID-2025-01-29
+        title: Goldman Sachs Biodiversity Bond - I Cap EUR Key Information Document
+        publisher: Goldman Sachs Asset Management B.V.
+        date: 2025-01-29
+        url: https://am.gs.com/public-assets/documents/b2f9e8f4-f81c-11ef-b24c-2b9ff67a6e32?view=true
+        access: opened
+        found_via: issuer document-library trail from the manifest issuer route
+      - source_ref: GS-PROSPECTUS-2025-12-17
+        title: Goldman Sachs Funds III Prospectus - Goldman Sachs Biodiversity Bond section
+        publisher: Goldman Sachs Asset Management
+        date: 2025-12-17
+        url: https://am.gs.com/public-assets/documents/47d5ccfd-84ac-11ef-907d-2be1167f4d5f
+        access: opened
+        found_via: issuer document-library/search trail from the manifest issuer route
+      - source_ref: GS-FACTSHEET-2026-05-31
+        title: Goldman Sachs Funds III Goldman Sachs Biodiversity Bond - I Cap EUR Factsheet
+        publisher: Goldman Sachs Asset Management B.V.
+        date: 2026-05-31
+        url: https://am.gs.com/public-assets/documents/aa4e54f3-1c10-11f0-b638-1305025c09f6?view=true
+        access: opened
+        found_via: issuer document-library/search trail from the manifest issuer route
+rejected_candidates: []

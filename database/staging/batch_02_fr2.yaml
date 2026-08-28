@@ -1,0 +1,276 @@
+batch:
+  batch_id: batch-02
+  role: FR-2 first reader / coder
+  session_id: /root/batch02_fr
+  encoded_at: '2026-08-28'
+  information_barrier: confirmed; no Batch-2 FR/SR/BR output, prior encoding of these records, or v1_pilot staging file opened
+  records_encoded: [F-01, F-02, F-04, F-05, F-07, F-08, F-09, F-11, F-14]
+  records_rejected: [F-06, F-12, F-13]
+  corpus_level_claims: none
+
+entities:
+  EN-GS-BIODIVERSITY-FUND: {name: Goldman Sachs Biodiversity Bond Fund, entity_type: investment_fund}
+  EN-EPBF: {name: Eurazeo Planetary Boundaries Fund, entity_type: investment_fund}
+  EN-MSLF2: {name: Mirova Sustainable Land Fund 2, entity_type: investment_fund}
+  EN-GCF: {name: Green Climate Fund, entity_type: multilateral_fund}
+  EN-GAIA: {name: Gaia Sciences Innovation Fund, entity_type: investment_fund}
+  EN-NWF: {name: UK National Wealth Fund, entity_type: public_finance_institution}
+  EN-LESTARI-SOLUTIONS: {name: Lestari Capital Solutions, entity_type: financial_intermediary}
+  EN-LO-NATCAP: {name: LO Funds Natural Capital / Circular Economy strategy, entity_type: investment_fund}
+  EN-APPLE-RESTORE: {name: Apple Restore Fund, entity_type: investment_fund}
+  EN-APPLE: {name: Apple Inc., entity_type: corporate}
+  EN-IBRD: {name: International Bank for Reconstruction and Development, entity_type: development_bank}
+  EN-GEF: {name: Global Environment Facility, entity_type: multilateral_fund}
+  EN-MILKYWIRE-NTF: {name: Milkywire Nature Transformation Fund, entity_type: philanthropic_fund}
+  EN-KLARNA: {name: Klarna, entity_type: corporate}
+  EN-CAM: {name: Climate Asset Management, entity_type: asset_manager}
+  EN-MOMBAK: {name: Mombak, entity_type: operating_company}
+  EN-TERRA-NC: {name: Terra Natural Capital, entity_type: operating_company}
+
+objects:
+- object_uid: F-01#fund
+  name: Goldman Sachs Biodiversity Bond Fund
+  object_class: vehicle
+  geography: global
+  vehicle_entity: EN-GS-BIODIVERSITY-FUND
+  operating_entity: EN-GS-BIODIVERSITY-FUND
+  legacy_lineage: [F-01]
+  legacy_snapshot: {id: F-01, name: Goldman Sachs Biodiversity Bond Fund, type: bond fund, scope: core, market_role: fund, note: lineage only; governs nothing}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: The issuer prospectus identifies a launched sub-fund with its own portfolio and investor capital., qualification_support: [], evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus and launch release, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: Investor subscriptions and bond investments are established by the prospectus., qualification_support: [F-01-L1], evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: unresolved, basis: The fund combines labelled use-of-proceeds bonds and unlabelled issuer-revenue screens; reviewed evidence does not establish a designated allocation at the fund boundary or a distinct Nature payment received or organised by the fund., qualification_support: [], evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus, linkage: explicit, statement: analyst_interpretation, confidence: medium}]}
+    b2_4_receiving_side: {state: unresolved, basis: No qualifying B2.3 path is established for the fund entity., qualification_support: [], evidence: []}
+    qualification: unresolved
+  legs:
+  - {leg_id: F-01-L1, object_uid: F-01#fund, function: capital_in, from_entity: {identity: class_identified, entity_class: fund investors, class_basis: launched collective investment sub-fund}, to_entity: {entity_ref: EN-GS-BIODIVERSITY-FUND, identity: identified}, nature_relationship: unclear, realisation: realised, conditionality: none, capital_type: [equity], return_expectation: market, payer: {payer_state: unknown, basis: The Nature relationship of the financing leg cannot be resolved.}, evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  derived: {qualifying_payment_state: unresolved, mixed_economics: false}
+
+- object_uid: F-02#fund
+  name: Eurazeo Planetary Boundaries Fund
+  object_class: vehicle
+  geography: Europe
+  vehicle_entity: EN-EPBF
+  operating_entity: EN-EPBF
+  legacy_lineage: [F-02]
+  legacy_snapshot: {id: F-02, name: Eurazeo Planetary Boundaries Fund, type: impact buyout, scope: adjacent, market_role: fund, note: lineage only; governs nothing}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: Eurazeo identifies a buyout fund with a EUR 300 million first close and EUR 750 million target., qualification_support: [], evidence: [{source_ref: Eurazeo newsroom release 2025-03-03, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: Institutional capital was secured at first close., qualification_support: [F-02-L1], evidence: [{source_ref: Eurazeo newsroom release 2025-03-03, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: unresolved, basis: The fund scales profitable environmental-solution companies; reviewed evidence establishes thematic buyout exposure, not a payment or allocation whose object is Nature as such., qualification_support: [], evidence: [{source_ref: Eurazeo newsroom release 2025-03-03, linkage: explicit, statement: analyst_interpretation, confidence: medium}]}
+    b2_4_receiving_side: {state: unresolved, basis: No qualifying B2.3 path is established., qualification_support: [], evidence: []}
+    qualification: unresolved
+  legs:
+  - {leg_id: F-02-L1, object_uid: F-02#fund, function: capital_in, from_entity: {identity: class_identified, entity_class: institutional investors and family offices, class_basis: Eurazeo identifies the investor classes at first close}, to_entity: {entity_ref: EN-EPBF, identity: identified}, nature_relationship: none, realisation: realised, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 300000000, currency: EUR, economic_type: capital_raised, basis: first close, period: '2025-03-03'}, evidence: [{source_ref: Eurazeo newsroom release 2025-03-03, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  derived: {qualifying_payment_state: unresolved, mixed_economics: false}
+
+- object_uid: F-04#mslf2
+  name: Mirova Sustainable Land Fund 2
+  object_class: vehicle
+  geography: multiple countries
+  vehicle_entity: EN-MSLF2
+  operating_entity: EN-MSLF2
+  legacy_lineage: [F-04]
+  legacy_snapshot: {id: F-04, name: Mirova Sustainable Land Management Fund, type: impact fund, scope: core, market_role: fund, note: lineage only; MSLF2 encoded as the evidenced boundary}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: GCF FP263 identifies MSLF2 as a private-sector fund under implementation., qualification_support: [], evidence: [{source_ref: GCF FP263 project page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: GCF financing and co-financing are quantified and the financing agreement is effective., qualification_support: [F-04-L1], evidence: [{source_ref: GCF FP263 project page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: unresolved, basis: The fund finances sustainable agriculture and forestry; the accessible page does not establish the allocation antecedents or a concrete payment component at the fund boundary whose object is Nature as such., qualification_support: [], evidence: [{source_ref: GCF FP263 project page, linkage: explicit, statement: analyst_interpretation, confidence: medium}]}
+    b2_4_receiving_side: {state: unresolved, basis: No qualifying B2.3 path is established., qualification_support: [], evidence: []}
+    qualification: unresolved
+  legs:
+  - {leg_id: F-04-L1, object_uid: F-04#mslf2, function: capital_in, from_entity: {entity_ref: EN-GCF, identity: identified}, to_entity: {entity_ref: EN-MSLF2, identity: identified}, nature_relationship: unclear, realisation: realised, conditionality: none, capital_type: [equity, grant], return_expectation: unresolved, amount: {value: 86625086.63, currency: USD, economic_type: capital_committed, basis: GCF equity plus grant, period: approved 2025; effective 2026}, payer: {payer_state: unknown, basis: Nature relationship of the financing leg is unresolved.}, evidence: [{source_ref: GCF FP263 project page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  derived: {qualifying_payment_state: unresolved, mixed_economics: false}
+
+- object_uid: F-05#gaia
+  name: Gaia Sciences Innovation Fund
+  object_class: vehicle
+  geography: United Kingdom
+  vehicle_entity: EN-GAIA
+  operating_entity: EN-GAIA
+  legacy_lineage: [F-05]
+  legacy_snapshot: {id: F-05, name: Greensphere Capital / GAIA Sciences Innovation Fund, type: nature and biodiversity VC, scope: adjacent, market_role: fund, note: lineage only; governs nothing}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: The National Wealth Fund release identifies a named venture fund and conditional capital raise., qualification_support: [], evidence: [{source_ref: National Wealth Fund release 2024-03-20, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: NWF committed up to GBP 50 million within a GBP 66.3 million conditional raise., qualification_support: [F-05-L1], evidence: [{source_ref: National Wealth Fund release 2024-03-20, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: unresolved, basis: Evidence establishes VC investment in businesses commercialising bioscience and environmental science, not a Nature payment or valid designated allocation at the fund boundary., qualification_support: [], evidence: [{source_ref: National Wealth Fund release 2024-03-20, linkage: explicit, statement: analyst_interpretation, confidence: medium}]}
+    b2_4_receiving_side: {state: unresolved, basis: No qualifying B2.3 path is established., qualification_support: [], evidence: []}
+    qualification: unresolved
+  legs:
+  - {leg_id: F-05-L1, object_uid: F-05#gaia, function: capital_in, from_entity: {entity_ref: EN-NWF, identity: identified}, to_entity: {entity_ref: EN-GAIA, identity: identified}, nature_relationship: none, realisation: contracted, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 50000000, currency: GBP, economic_type: capital_committed, basis: match-funding commitment, period: '2024-03-20'}, evidence: [{source_ref: National Wealth Fund release 2024-03-20, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  derived: {qualifying_payment_state: unresolved, mixed_economics: false}
+
+- object_uid: F-07#solutions
+  name: Lestari Capital Solutions
+  object_class: vehicle
+  geography: Southeast Asia
+  vehicle_entity: EN-LESTARI-SOLUTIONS
+  operating_entity: EN-LESTARI-SOLUTIONS
+  legacy_lineage: [F-07]
+  legacy_snapshot: {id: F-07, name: Lestari Capital, type: conservation finance, scope: core, market_role: operator, note: lineage only; the evidenced Solutions vehicle is the Object}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: Lestari identifies Solutions as a vehicle collecting corporate payments and financing conservation., qualification_support: [], evidence: [{source_ref: Lestari Capital About page and ArcGIS case study, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: Corporate payments and 25-year conservation contracts are explicitly described., qualification_support: [F-07-L1], evidence: [{source_ref: Lestari Capital case study, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: met, basis: Corporate payments redeem environmental liabilities and fund verified conservation outcomes under performance-based contracts., qualification_support: [F-07-L1], evidence: [{source_ref: Lestari Capital case study and About page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_4_receiving_side: {state: met, basis: The own entity collects corporate payments and separately is evidenced as brokering and overseeing the same performance-based conservation contracts., qualification_support: [F-07-L1], evidence: [{source_ref: Lestari Capital case study, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    qualification: qualifies
+  legs:
+  - leg_id: F-07-L1
+    object_uid: F-07#solutions
+    function: revenue_in
+    from_entity: {identity: class_identified, entity_class: companies meeting RSPO compensation and sustainability commitments, class_basis: Lestari and RSPO materials identify the participant class}
+    to_entity: {entity_ref: EN-LESTARI-SOLUTIONS, identity: identified}
+    nature_relationship: existence
+    independent_evidence_basis: Lestari explicitly says the vehicle collects payments from corporates to redeem environmental liabilities and ties them to verified conservation outcomes.
+    realisation: continuing
+    conditionality: performance
+    support_type: earned_revenue_or_payment
+    revenue_source: biodiversity_payment
+    payer: {payer_state: class_identified, payer_class: companies with RSPO compensation obligations or corporate conservation commitments, class_basis: Lestari and RSPO materials, payment_object: biodiversity_outcome, payment_driver: obligation, payer_benefit: permission, payer_benefit_basis: certification compliance is explicitly the corporate use, binding_instrument: scheme_rule, payer_stopping_rule: companies are the first actors whose resources are diminished, time_basis: [{phase: operating period, effective_from: null, relationship_state: continuing, payer_state: class_identified}]}
+    evidence: [{source_ref: Lestari Capital About page and conservation-finance case study, linkage: explicit, statement: explicit_fact, confidence: high}]
+  economic_support: [{support_id: F-07-ES1, legs: [F-07-L1], support_type: earned_revenue_or_payment, revenue_source: biodiversity_payment}]
+  derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: continuing corporate conservation payments are described, mixed_economics: false}
+
+- object_uid: F-08#strategy
+  name: LO Funds Natural Capital / Circular Economy strategy
+  object_class: vehicle
+  geography: global
+  vehicle_entity: EN-LO-NATCAP
+  operating_entity: EN-LO-NATCAP
+  legacy_lineage: [F-08]
+  legacy_snapshot: {id: F-08, name: Lombard Odier Natural Capital Strategie, type: listed equity strategy, scope: adjacent, market_role: fund, note: lineage only; identity resolved to renamed Circular Economy strategy}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: Lombard Odier identifies the former LO Funds Natural Capital as its renamed Circular Economy equity strategy., qualification_support: [], evidence: [{source_ref: Lombard Odier Circular Economy product page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: The product page establishes a listed-equity investment strategy., qualification_support: [F-08-L1], evidence: [{source_ref: Lombard Odier Circular Economy product page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: unresolved, basis: The strategy invests in companies benefiting from circularity and the bioeconomy; no Nature payment, designated allocation, or Nature-linked contractual term at the strategy boundary is established., qualification_support: [], evidence: [{source_ref: Lombard Odier Circular Economy product page, linkage: explicit, statement: analyst_interpretation, confidence: medium}]}
+    b2_4_receiving_side: {state: unresolved, basis: No qualifying B2.3 path is established., qualification_support: [], evidence: []}
+    qualification: unresolved
+  legs:
+  - {leg_id: F-08-L1, object_uid: F-08#strategy, function: capital_in, from_entity: {identity: class_identified, entity_class: fund investors, class_basis: collective investment product documentation}, to_entity: {entity_ref: EN-LO-NATCAP, identity: identified}, nature_relationship: none, realisation: realised, conditionality: none, capital_type: [equity], return_expectation: market, evidence: [{source_ref: Lombard Odier Circular Economy product page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  derived: {qualifying_payment_state: unresolved, mixed_economics: false}
+
+- object_uid: F-09#restore
+  name: Apple Restore Fund
+  object_class: vehicle
+  geography: Brazil and Paraguay
+  vehicle_entity: EN-APPLE-RESTORE
+  operating_entity: EN-APPLE-RESTORE
+  legacy_lineage: [F-09]
+  legacy_snapshot: {id: F-09, name: Apple Restore Fund, type: corporate restoration fund, scope: core, market_role: fund, note: lineage only; governs nothing}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: Apple identifies two funds with committed capital and managed portfolios; this record uses the overall Restore Fund programme boundary disclosed by Apple., qualification_support: [], evidence: [{source_ref: Apple Newsroom 2023-04-11, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: Apple committed up to USD 200 million to each phase and describes portfolio investments., qualification_support: [F-09-L1], evidence: [{source_ref: Apple Newsroom 2023-04-11, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: unresolved, basis: Carbon-removal and restoration purposes are explicit, but the combined programme boundary does not permit a reliable single allocation-boundary test and the evidence does not establish receipt of a distinct carbon payment by the programme., qualification_support: [], evidence: [{source_ref: Apple Newsroom 2023-04-11, linkage: explicit, statement: analyst_interpretation, confidence: medium}]}
+    b2_4_receiving_side: {state: unresolved, basis: No qualifying path is established at the combined programme boundary., qualification_support: [], evidence: []}
+    qualification: unresolved
+  legs:
+  - {leg_id: F-09-L1, object_uid: F-09#restore, function: capital_in, from_entity: {entity_ref: EN-APPLE, identity: identified}, to_entity: {entity_ref: EN-APPLE-RESTORE, identity: identified}, nature_relationship: unclear, realisation: contracted, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 400000000, currency: USD, economic_type: capital_committed, basis: two up-to-USD-200m commitments; not treated as realised AUM, period: 2021 and 2023}, payer: {payer_state: unknown, basis: The financing leg's Nature relationship is unresolved.}, evidence: [{source_ref: Apple Newsroom 2021-04 and 2023-04-11, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  derived: {qualifying_payment_state: unresolved, mixed_economics: false}
+
+- object_uid: F-11#wcb
+  name: Wildlife Conservation Bond
+  object_class: vehicle
+  geography: South Africa
+  vehicle_entity: EN-IBRD
+  operating_entity: EN-IBRD
+  legacy_lineage: [F-11]
+  legacy_snapshot: {id: F-11, name: Wildlife Conservation Bond, type: outcome bond, scope: core, market_role: instrument, note: lineage only; governs nothing}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: World Bank identifies a USD 150 million five-year issued bond., qualification_support: [], evidence: [{source_ref: World Bank Wildlife Conservation Bond page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: The bond and contracted GEF conservation success payment are established., qualification_support: [F-11-L1], evidence: [{source_ref: World Bank Wildlife Conservation Bond page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: met, basis: The GEF payment is calculated from independently verified black-rhino population growth., qualification_support: [F-11-L1], evidence: [{source_ref: World Bank Wildlife Conservation Bond page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_4_receiving_side: {state: met, basis: IBRD is the bond entity and is separately evidenced as organising the outcome-payment structure and transmitting the GEF-funded success payment to bondholders., qualification_support: [F-11-L1], evidence: [{source_ref: World Bank Wildlife Conservation Bond page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    qualification: qualifies
+  legs:
+  - leg_id: F-11-L1
+    object_uid: F-11#wcb
+    function: revenue_in
+    from_entity: {entity_ref: EN-GEF, identity: identified}
+    to_entity: {entity_ref: EN-IBRD, identity: identified}
+    nature_relationship: existence
+    independent_evidence_basis: World Bank states the conservation success payment is calculated from independently verified black-rhino population growth.
+    realisation: contracted
+    conditionality: performance
+    support_type: non_return_public_funding
+    payer: {payer_state: identified, payer_entity: EN-GEF, payment_object: biodiversity_outcome, payment_driver: commitment, payer_benefit: none_identified, binding_instrument: contract, payer_stopping_rule: GEF funds bear the success payment, time_basis: [{phase: bond term, effective_from: '2022', relationship_state: contracted, payer_state: identified}]}
+    amount: {value: 13760000, currency: USD, economic_type: contracted_future_payment, basis: maximum conservation success payment, period: bond maturity}
+    evidence: [{source_ref: World Bank Wildlife Conservation Bond page and 2026 results feature, linkage: explicit, statement: explicit_fact, confidence: high}]
+  economic_support: [{support_id: F-11-ES1, legs: [F-11-L1], support_type: non_return_public_funding}]
+  derived: {qualifying_payment_state: contracted, qualifying_payment_state_basis: outcome payment is contracted but not yet evidenced as paid, mixed_economics: false}
+
+- object_uid: F-14#ntf
+  name: Milkywire Nature Transformation Fund
+  object_class: vehicle
+  geography: global
+  vehicle_entity: EN-MILKYWIRE-NTF
+  operating_entity: EN-MILKYWIRE-NTF
+  legacy_lineage: [F-14]
+  legacy_snapshot: {id: F-14, name: Milkywire, type: donation and impact platform, scope: out, market_role: operator, note: lineage only; the named fund is the evidenced Object}
+  qualification:
+    b2_1_identifiable_object: {state: met, basis: Milkywire identifies a curated fund that pools corporate donations for a portfolio of nature projects., qualification_support: [], evidence: [{source_ref: Milkywire Nature Transformation Fund pages, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: Corporate donations and funded projects are reported over multiple years., qualification_support: [F-14-L1], evidence: [{source_ref: Milkywire NTF and Klarna pages, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: met, basis: Donations fund biodiversity protection and ecosystem restoration as such., qualification_support: [F-14-L1], evidence: [{source_ref: Milkywire NTF and Klarna pages, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_4_receiving_side: {state: met, basis: The fund entity receives pooled donations and is separately described as curating and channelling them to nature projects., qualification_support: [F-14-L1], evidence: [{source_ref: Milkywire NTF pages, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    qualification: qualifies
+  legs:
+  - leg_id: F-14-L1
+    object_uid: F-14#ntf
+    function: revenue_in
+    from_entity: {identity: class_identified, entity_class: participating corporate donors, class_basis: Klarna is named and the fund invites other companies to contribute}
+    to_entity: {entity_ref: EN-MILKYWIRE-NTF, identity: identified}
+    nature_relationship: existence
+    independent_evidence_basis: Milkywire states that corporate donations are channelled to projects protecting biodiversity and restoring ecosystems.
+    realisation: continuing
+    conditionality: none
+    support_type: philanthropic_grant
+    payer: {payer_state: class_identified, payer_class: participating corporate donors, class_basis: Klarna and other companies are described as contributors, payment_object: biodiversity_outcome, payment_driver: mandate_to_spend, payer_benefit: none_identified, binding_instrument: internal_policy, payer_stopping_rule: contributing companies are the first actors whose resources are diminished, time_basis: [{phase: programme operation, effective_from: '2021', relationship_state: continuing, payer_state: class_identified}]}
+    evidence: [{source_ref: Milkywire Nature Transformation Fund pages, linkage: explicit, statement: explicit_fact, confidence: high}]
+  economic_support: [{support_id: F-14-ES1, legs: [F-14-L1], support_type: philanthropic_grant}]
+  derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: donations across multiple years are reported, mixed_economics: false}
+
+rejected_candidates:
+- candidate_uid: RC-F06-CAM
+  name: Climate Asset Management
+  legacy_lineage: [F-06]
+  disposition: entity_retained_leaves_object_population
+  entity_retained: EN-CAM
+  rejection_rule: B1 and P-05. The cited record is an asset manager and no single financing Vehicle or common-rule Mechanism is identified at this record boundary.
+  rejection_basis: No distinct financing structure established; the manager's separate Natural Capital and Nature Based Carbon funds require distinct boundaries and are not collapsed into the company record.
+  legacy_snapshot: {id: F-06, name: Climate Asset Management, type: natural capital asset manager, scope: core, market_role: fund, note: lineage only; governs nothing}
+  b2_assessment_at_rejection:
+    b2_1_identifiable_object: {state: not_met, basis: Primary material identifies the record name as the asset-management company and separately identifies multiple funds., qualification_support: [], evidence: [{source_ref: Climate Asset Management final-close release 2024-09-20, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: unresolved, basis: Relationships exist for distinct funds but are not attributed to one record-level Object., qualification_support: [], evidence: []}
+    b2_3_nature_object_as_such: {state: unresolved, basis: Not assessable without an established Object-level relationship., qualification_support: [], evidence: []}
+    b2_4_receiving_side: {state: unresolved, basis: No Object is established at the company record boundary., qualification_support: [], evidence: []}
+    qualification: does_not_qualify
+
+- candidate_uid: RC-F12-MOMBAK
+  name: Mombak
+  legacy_lineage: [F-12]
+  disposition: entity_retained_leaves_object_population
+  entity_retained: EN-MOMBAK
+  rejection_rule: P-05. The record identifies an operating reforestation and carbon-credit company, not a Vehicle with its own capital or a common-rule Mechanism.
+  rejection_basis: No distinct financing structure established at the company boundary; the Microsoft offtake is preserved as an operating-company relationship but does not convert the company into a Vehicle.
+  legacy_snapshot: {id: F-12, name: Mombak, type: ARR developer, scope: core, market_role: operator, note: lineage only; governs nothing}
+  b2_assessment_at_rejection:
+    b2_1_identifiable_object: {state: not_met, basis: Microsoft describes Mombak as the developer/operator supplying removals, not as a financing structure., qualification_support: [], evidence: [{source_ref: Microsoft News Center Brazil 2023-12-06, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: A multi-year purchase agreement for up to 1.5 million removal credits is established., qualification_support: [], evidence: [{source_ref: Microsoft News Center Brazil 2023-12-06, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: met, basis: The contract purchases carbon-removal credits generated by native-species reforestation., qualification_support: [], evidence: [{source_ref: Microsoft News Center Brazil 2023-12-06, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_4_receiving_side: {state: unresolved, basis: No V1 Object exists at this candidate boundary., qualification_support: [], evidence: []}
+    qualification: does_not_qualify
+  preserved_observations: [{observation: Microsoft contracted to purchase up to 1.5 million carbon-removal credits through 2032., why_preserved: Economically material Nature payment on an operating company that leaves the Object population., evidence: [{source_ref: Microsoft News Center Brazil 2023-12-06, linkage: explicit, statement: explicit_fact, confidence: high}]}]
+
+- candidate_uid: RC-F13-TERRA
+  name: Terra Natural Capital
+  legacy_lineage: [F-13]
+  disposition: entity_retained_leaves_object_population
+  entity_retained: EN-TERRA-NC
+  rejection_rule: P-05. Primary evidence identifies an environmental commodities investment company, not a distinct Vehicle or common-rule Mechanism at the company record boundary.
+  rejection_basis: No distinct financing structure established; project financings and carbon-credit supply agreements are company activities and cannot be collapsed into one synthetic Object.
+  legacy_snapshot: {id: F-13, name: Terra Natural Capital, type: environmental commodities investment company, scope: core, market_role: fund, note: lineage only; governs nothing}
+  b2_assessment_at_rejection:
+    b2_1_identifiable_object: {state: not_met, basis: Bain's launch release calls Terra a company providing flexible finance and holding a portfolio of supply agreements., qualification_support: [], evidence: [{source_ref: Bain Capital release 2024-01-18, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_2_relationship_evidenced: {state: met, basis: The company is reported to hold carbon-credit supply agreements and provide project finance., qualification_support: [], evidence: [{source_ref: Bain Capital release 2024-01-18, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_3_nature_object_as_such: {state: met, basis: Carbon credits and carbon-removal projects are the objects of those relationships., qualification_support: [], evidence: [{source_ref: Bain Capital release 2024-01-18, linkage: explicit, statement: explicit_fact, confidence: high}]}
+    b2_4_receiving_side: {state: unresolved, basis: No V1 Object exists at this candidate boundary., qualification_support: [], evidence: []}
+    qualification: does_not_qualify
