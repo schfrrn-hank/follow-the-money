@@ -38,15 +38,16 @@ Rules implemented
   R7   legacy anchor/quadrant/mismatch/nature_thesis/market_role/enabler_ref/
        scope may not appear outside legacy_snapshot
   R8   record_level_only evidence caps confidence at medium          (v3, §4)
-  R9   attributable_to_specific_engine requires link_basis of
-       explicit_evidence or instrument_mechanics                      (v3, §5)
+  R9   attributable_to_specific_engine requires a distinct identified return
+       form, identified canonical engine, allowed link_basis and structurally
+       present support for human adjudication                         (P-17)
   R10  b2_2 met requires at least one qualification_support that resolves to a
        Leg of the right function or to a designated allocation        (v3, §9)
   R11  b2_3 met requires at least one qualification_support whose Nature
        Relationship is `existence`, or a designated allocation        (v3, §9)
-  R12  b2_4 met requires the Object's own entity to sit on the receiving or
-       organising side of at least one qualification_support, unless the Object
-       is a Mechanism candidate                                       (v3, §9)
+  R12  strict Vehicle test: b2_4 met requires an eligible B2.3 path, an
+       established own entity, party match and separately structured
+       directional evidence; endpoint match is never directional proof (P-16)
   R13  no circular qualification: every `existence` relationship carries an
        independent_evidence_basis                                     (v3, §9)
   R14  capital_return legs must be reflected in the Object's investor_return
@@ -181,6 +182,44 @@ def evidence_pointers(node):
             yield from evidence_pointers(val)
 
 
+def structurally_valid_evidence(items):
+    """Evidence presence only; never a semantic judgement about its contents."""
+    return isinstance(items, list) and bool(items) and all(
+        isinstance(item, dict)
+        and bool(str(item.get("source_ref") or "").strip())
+        and bool(str(item.get("linkage") or "").strip())
+        for item in items
+    )
+
+
+def allocation_r12_eligible(alloc, uid, object_uids):
+    """P-14/P-07 structural antecedents for an allocation used as a P-16 path."""
+    if not isinstance(alloc, dict):
+        return False
+    if any(not alloc.get(key) for key in (
+            "allocation_id", "basis", "what_is_allocated", "nature_object")):
+        return False
+    if alloc.get("object_uid") != uid or not structurally_valid_evidence(alloc.get("evidence")):
+        return False
+    boundary = alloc.get("allocation_boundary")
+    if not isinstance(boundary, dict):
+        return False
+    narrower = boundary.get("narrower_financing_boundary")
+    if narrower not in {"identified", "not_identifiable"}:
+        return False
+    if not str(boundary.get("boundary_test_basis") or "").strip():
+        return False
+    if boundary.get("vehicle_level_attribution_prohibited") is not True:
+        return False
+    if not str(boundary.get("bounded_scope_note") or "").strip():
+        return False
+    if narrower == "not_identifiable":
+        return boundary.get("qualifying_level") == "parent_vehicle"
+    ref = boundary.get("narrower_boundary_object_uid")
+    return bool(ref and ref in object_uids
+                and boundary.get("qualifying_level") == "narrower_structure")
+
+
 def main(path=None):
     global violations
     violations = []
@@ -273,17 +312,52 @@ def main(path=None):
                               "nature_relationship: existence and no designated allocation")
         if b24 == "met" and oc == "vehicle":
             ve = o.get("vehicle_entity")
-            items = (support_items("b2_2_relationship_evidenced")
-                     or support_items("b2_3_nature_object_as_such"))
-            legs_only = [i for k, i in items if k == "leg"]
-            if ve and legs_only:
-                receiving = any(
-                    (l.get("to_entity") or {}).get("entity_ref") == ve
-                    or (l.get("from_entity") or {}).get("entity_ref") == ve
-                    for l in legs_only)
-                if not receiving:
-                    v("R12", uid, "b2_4 met but the Object's own entity is not a party to "
-                                  "any qualification-supporting relationship")
+            b23_items = support_items("b2_3_nature_object_as_such")
+            eligible_legs = [item for kind, item in b23_items
+                             if kind == "leg"
+                             and item.get("nature_relationship") == "existence"]
+            eligible_allocation = any(
+                kind == "allocation" and allocation_r12_eligible(item, uid, object_uids)
+                for kind, item in b23_items)
+            eligible_refs = [leg.get("leg_id") for leg in eligible_legs]
+            if eligible_allocation:
+                eligible_refs.append(alloc_id)
+
+            if not eligible_refs:
+                v("R12_MISSING_QUALIFYING_PATH", uid,
+                  "b2_4 met but no B2.3-establishing existence Leg or valid designated "
+                  "allocation resolves; B2.2 support is not a fallback")
+            if not ve or str(ve).strip().lower() in {"unresolved", "unknown", "null"}:
+                v("R12_MISSING_VEHICLE_ENTITY", uid,
+                  "b2_4 met but the Vehicle's own entity is missing or unresolved; the "
+                  "strict Vehicle test cannot be skipped")
+            ve_resolves = bool(ve and ve in entities)
+
+            # Endpoint matching proves party identity only. For a structurally valid
+            # allocation, the existing allocation/object evidence is the only available
+            # entity-linkage representation; no synthetic endpoint is created.
+            leg_entity_match = ve_resolves and any(
+                (leg.get("to_entity") or {}).get("entity_ref") == ve
+                or (leg.get("from_entity") or {}).get("entity_ref") == ve
+                for leg in eligible_legs)
+            allocation_entity_match = bool(
+                ve_resolves and eligible_allocation
+                and structurally_valid_evidence(alloc.get("evidence")))
+            entity_match = leg_entity_match or allocation_entity_match
+            if ve and eligible_refs and not entity_match:
+                v("R12_ENTITY_MATCH_FAILED", uid,
+                  f"vehicle_entity {ve!r} does not match any eligible B2.3 path; "
+                  f"checked {eligible_refs!r}")
+
+            b24_block = q.get("b2_4_receiving_side") or {}
+            directional_evidence_present = (
+                bool(str(b24_block.get("basis") or "").strip())
+                and structurally_valid_evidence(b24_block.get("evidence")))
+            if eligible_refs and ve and entity_match and not directional_evidence_present:
+                v("R12_DIRECTIONAL_EVIDENCE_MISSING", uid,
+                  "entity/path match is present but endpoint or party status is insufficient; "
+                  "separate structurally valid receiving, organising or intermediation "
+                  "evidence must be present for human adjudication")
 
         # ---- S7 / R19 / R20 : designated allocation scope (P-07) --------
         if isinstance(alloc, dict):
@@ -475,8 +549,18 @@ def main(path=None):
         # ---- R14 : capital_return reflected in investor_return ----------
         cr_legs = {l["leg_id"] for l in legs if l.get("function") == "capital_return"}
         ir_legs = set()
+        support_by_engine = {}
+        for es in (o.get("economic_support") or []):
+            engine = es.get("revenue_source")
+            if engine:
+                support_by_engine.setdefault(engine, set()).update(es.get("legs") or [])
         for ir in (o.get("investor_return") or []):
-            if ir.get("form") not in INVESTOR_RETURN_FORMS:
+            return_form = ir.get("form")
+            if isinstance(return_form, (list, tuple, set)):
+                v("R9_RETURN_FORMS_MERGED", uid,
+                  "one investor_return item contains multiple explicitly represented forms; "
+                  "keep each Investor Return form separate")
+            if not isinstance(return_form, str) or return_form not in INVESTOR_RETURN_FORMS:
                 v("R5", uid, f"investor_return.form {ir.get('form')!r} outside vocabulary")
             att = ir.get("attribution") or {}
             if att.get("state") not in ATTRIBUTION_STATES:
@@ -484,10 +568,41 @@ def main(path=None):
             if att.get("link_basis") not in ATTRIBUTION_LINK_BASES:
                 v("R9", uid, f"attribution.link_basis {att.get('link_basis')!r} missing or invalid")
             # ---- R9 -----------------------------------------------------
-            if att.get("state") == "attributable_to_specific_engine" and \
-                    att.get("link_basis") not in {"explicit_evidence", "instrument_mechanics"}:
-                v("R9", uid, "attributable_to_specific_engine without explicit evidence or "
-                             "instrument mechanics linking return to that source")
+            if att.get("state") == "attributable_to_specific_engine":
+                if not isinstance(return_form, str) or return_form in {"", "unresolved"}:
+                    v("R9_RETURN_FORM_MISSING", uid,
+                      "specific-engine attribution requires an identified canonical Investor "
+                      "Return form")
+                engines = att.get("engines") or []
+                if not isinstance(engines, list):
+                    engines = []
+                canonical_engines = [engine for engine in engines if engine in REVENUE_SOURCES]
+                if not engines or len(canonical_engines) != len(engines):
+                    v("R9_ENGINE_MISSING", uid,
+                      "specific-engine attribution requires at least one identified canonical "
+                      f"economic engine; authored engines={engines!r}")
+                if att.get("link_basis") not in {"explicit_evidence", "instrument_mechanics"}:
+                    v("R9_LINK_BASIS_INVALID", uid,
+                      "specific-engine attribution requires link_basis explicit_evidence or "
+                      "instrument_mechanics")
+
+                return_refs = ir.get("legs") or []
+                resolved_return_legs = [leg_by_id[ref] for ref in return_refs if ref in leg_by_id]
+                return_support_present = bool(resolved_return_legs) and all(
+                    structurally_valid_evidence(leg.get("evidence"))
+                    for leg in resolved_return_legs)
+                engine_support_present = bool(canonical_engines) and all(
+                    support_by_engine.get(engine) and all(
+                        ref in leg_by_id
+                        and structurally_valid_evidence(leg_by_id[ref].get("evidence"))
+                        for ref in support_by_engine[engine])
+                    for engine in canonical_engines)
+                basis_present = bool(str(att.get("basis") or "").strip())
+                if not (basis_present and return_support_present and engine_support_present):
+                    v("R9_ATTRIBUTION_SUPPORT_MISSING", uid,
+                      "specific-engine attribution lacks structurally present attribution basis, "
+                      "resolvable return evidence, or matching authored engine support; presence "
+                      "is only support for human adjudication, not machine proof of linkage")
             for ref in (ir.get("legs") or []):
                 if ref not in leg_by_id:
                     v("S3", uid, f"investor_return references unknown leg {ref!r}")
