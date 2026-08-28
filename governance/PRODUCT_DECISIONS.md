@@ -442,6 +442,21 @@ Nature revenue, Nature mandate, Nature-metric indexation, outcome variation, abs
 
 **CM-53 resolution:** The prior worked-case outcome of `unresolved` for the prospective CRU-linked variable coupon is superseded. The current authoritative outcome is `attributable_to_specific_engine` / `instrument_mechanics` / `carbon_payment`. The fixed coupon remains separately `supported_by_general_vehicle_economics` / `instrument_mechanics`. The two return forms and the payment versus investor-return relationships remain separate.
 
+### P-17 Batch-1 operational registration
+
+**Status:** APPLIED by Database & Schema on 2026-08-28.
+
+**Operational record:** `database/migrations/BATCH_01_P17_OPERATIONAL_ADJUDICATION.md`.
+
+P-17 is the authoritative operational return-attribution rule for Batch 1 without reinterpretation or
+broadening. Existing Batch-1 evidence establishes both required limbs for F-10's prospective variable coupon:
+the affirmative statement that CRU revenues received by IBRD through HSBC will be used to fund that coupon,
+and mechanics under which lower CRU production produces a lower or zero CRU-linked coupon. The variable
+coupon is therefore `attributable_to_specific_engine` / `instrument_mechanics` / `carbon_payment`, limited to
+economic support by that engine. The fixed coupon and the distinct Nature-payment relationship remain
+separate. K-2 is operationally closed. Validator alignment for P-16 and P-17 is specified together but not
+implemented; no G3 run or promotion occurred.
+
 ## P-12 — Batch-1 `F-03` blind re-encode stands; prospective Blind Reader isolation requirements
 
 **Status:** APPROVED
@@ -639,9 +654,13 @@ K-1 remains open and is decided together with the R12 interpretation after Metho
 `F-73`'s current G1 pass is not evidence for K-1: the full re-review established that R12 was skipped when
 `vehicle_entity` was null.
 
+**Subsequent status:** superseded operationally by P-16 and its Batch-1 registration above; K-1 is closed.
+
 ### P-14.9 — K-2 remains open
 
 K-2 remains open for Product HQ.
+
+**Subsequent status:** superseded operationally by P-17 and its Batch-1 registration above; K-2 is closed.
 
 ### P-14.10 — V1 architecture remains frozen
 

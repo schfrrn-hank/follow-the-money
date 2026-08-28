@@ -1,7 +1,7 @@
 # Batch 1 — post-`F-03` governance and provenance register
 
 ```
-STATUS: GOVERNED; P-16 APPLIED; G3 BLOCKED
+STATUS: GOVERNED; P-16 AND P-17 APPLIED; G3 BLOCKED
 ```
 
 **Authority:** Product Decision P-14 (2026-08-28)
@@ -24,7 +24,7 @@ STATUS: GOVERNED; P-16 APPLIED; G3 BLOCKED
 | P-14.6 | Cross-Reader Consistency Review required for future calibration batches; Batch-2 follow-up |
 | P-14.7 | D1 routed to Methodology; FR convention is not a rule |
 | P-14.8 | K-1 remains open jointly with R12 after Methodology clarification; `F-73` G1 pass is not evidence because R12 skipped the null `vehicle_entity` case |
-| P-14.9 | K-2 remains open for Product HQ |
+| P-14.9 | Historical open state; subsequently closed operationally under P-17 (see `BATCH_01_P17_OPERATIONAL_ADJUDICATION.md`) |
 | P-14.10 | V1 architecture remains frozen; full re-review found no empirical redesign case |
 
 ## 2. `F-03` provenance states
@@ -70,14 +70,14 @@ commit only; it is not and must never be cited as either artefact's historical c
 G3 is **not authorised** and was not run. P-14.3 forbids the previously contemplated reduced-set route.
 P-16 / PH-K1 has since been applied operationally through
 `database/migrations/BATCH_01_P16_OPERATIONAL_ADJUDICATION.md`. K-1 is therefore closed: `F-73` is
-`b2_4: unresolved` with derived qualification `unresolved`. K-2 remains open. State D now exists in staging,
+`b2_4: unresolved` with derived qualification `unresolved`. K-2 was subsequently closed under P-17. State D now exists in staging,
 but its existence is not promotion and does not remove the remaining G3 blockers.
 The remaining blocking state after P-16 operational application is:
 
-- K-2 remains open for Product HQ;
+- K-2 is operationally closed under P-17; F-10 remains unpromoted pending the clean full Batch-1 construction, consolidated validator implementation and G3;
 - `F-114` still requires a completed second read after P-15 application;
 - the intended full Batch-1 adjudicated encoding must be constructed from the now-authoritative decisions;
-- the P-16 validator specification must be implemented and its regression suite passed;
+- the consolidated P-16 + P-17 validator specification must be implemented and its regression suite passed;
 - the remaining cross-record/G3 items recorded in the K-3 construction log must be closed;
 - state D exists in staging but has not been promoted or passed G3.
 

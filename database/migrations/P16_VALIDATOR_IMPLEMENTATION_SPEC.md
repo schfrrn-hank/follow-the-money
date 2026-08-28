@@ -1,9 +1,10 @@
-# P-16 validator implementation specification
+# Consolidated P-16 + P-17 validator implementation specification
 
 **Status:** implementation-ready specification only. `database/schema/v1_migration_gate.py` is unchanged.
 
-**Normative basis:** Constitution v1.5; Economic Reconstruction Addendum v1.4; P-16 / PH-K1 at
-`a1df044ec1eb82d3db3035cddd063b8df885ecc9`. P-13 and P-14 remain independent and cumulative.
+**Normative basis:** Constitution v1.5; Economic Reconstruction Addendum v1.5; P-16 / PH-K1 at
+`a1df044ec1eb82d3db3035cddd063b8df885ecc9`; P-17 / PH-K2 at
+`da9d6ed28b2b3ef05cdf8a2dfab4b79d39e68982`. P-13 and P-14 remain independent and cumulative.
 
 ## 1. Required R12 evaluation order
 
@@ -79,7 +80,7 @@ non-Leg path.
 | Record | Expected P-16 validator outcome |
 |---|---|
 | F-03 D | no R12 error because B2.4 is `unresolved`; B2.3 path remains absent and qualification unresolved |
-| F-10 | P-16 pass on F-10-L4/L5; K-2 remains outside R12 and keeps the record parked |
+| F-10 | P-16 pass on F-10-L4/L5; P-17 structural fixture must accept the separately evidenced variable-coupon attribution; K-2 is operationally closed |
 | F-37 | no R12 error because B2.4 is `unresolved`; null entity remains visible |
 | F-73 after adjudication | no R12 error because B2.4 is `unresolved`; a regression fixture with old `b2_4: met` must emit missing-entity and, where applicable, missing-directional-evidence errors |
 | F-108 | no R12 error because B2.4 is `unresolved`; no qualifying path |
@@ -113,9 +114,71 @@ non-Leg path.
 16. Run all existing gate fixtures unchanged to demonstrate P-13, P-07/R19/R20 and non-R12 behaviour have no
     regression.
 
-## 8. Implementation boundary
+## 8. P-17 structural validation for specific-engine attribution
 
-Modify the validator and tests in a later authorised change only. Do not change the frozen schema or introduce
-a directional-role field in this implementation. If Product HQ later requires semantic machine validation of
-receiving/organising/intermediation rather than structural evidence presence, that is a separate model/change-
-control decision.
+For every authored `investor_return[].attribution.state: attributable_to_specific_engine`, validate the
+following structure without attempting to decide the truth of the evidence:
+
+1. the containing Investor Return has an identified canonical `form`, not `unresolved`;
+2. `engines` contains at least one identified canonical economic engine;
+3. `link_basis` is an allowed canonical value for this state (`explicit_evidence` or
+   `instrument_mechanics` under the current vocabulary); and
+4. the attribution carries structurally valid, non-empty support for both P-17 limbs:
+   - affirmative evidence connecting receipts from the identified engine to the specified return form; and
+   - corresponding mechanics connecting performance of that same engine to the amount or existence of that
+     return.
+
+The implementation must keep each Investor Return form as a separate authored item. It must not merge a fixed
+coupon and variable coupon, or merge a Nature-linked payment relationship with an investor-facing return.
+Engine references used by the two P-17 limbs must resolve to the same authored engine.
+
+The frozen schema has no dedicated fields for the two P-17 evidence limbs. Without an authorised schema
+change, the validator may enforce only the existing attribution structure, canonical values, engine identity,
+non-empty basis and valid referenced support where the current representation permits it. It must report such
+support as **present for human adjudication**, not as machine proof of economic linkage. The implementation
+must not parse free prose and infer that a funding connection or matching mechanics exists.
+
+## 9. P-17 failure semantics
+
+Use separate stable errors (names illustrative) for machine-enforceable failures:
+
+| Error | Structural trigger | Boundary |
+|---|---|---|
+| `R9_RETURN_FORM_MISSING` | specific-engine state on an unresolved or missing return form | machine-enforceable |
+| `R9_ENGINE_MISSING` | no identified canonical engine | machine-enforceable |
+| `R9_LINK_BASIS_INVALID` | basis is absent or outside the canonical allowed set | machine-enforceable |
+| `R9_ATTRIBUTION_SUPPORT_MISSING` | existing representation contains no non-empty attribution basis or resolvable support | machine-enforceable presence check only |
+| `R9_RETURN_FORMS_MERGED` | one authored return item improperly combines distinct evidenced forms where this is structurally detectable | machine-enforceable only when distinct forms are explicitly represented |
+
+Human evidentiary judgement must determine whether the cited material actually states that engine receipts
+fund or support the specified return and whether matching mechanics connect the same engine's performance to
+that return's amount or existence. Human review must reject indexation alone, Nature revenue alone, thematic
+proximity, outcome variation alone, or the absence of another observed engine. The validator must never treat
+any of those as affirmative linkage, infer exclusivity, or infer linkage from prose.
+
+## 10. Required P-17 tests
+
+1. F-10 variable coupon: identified `outcome_linked_payment`, `carbon_payment`,
+   `instrument_mechanics`, and adjudicated two-limb support: structural pass.
+2. F-10 fixed coupon remains a separate `coupon` item with
+   `supported_by_general_vehicle_economics` / `instrument_mechanics`: no merge or P-17 trigger.
+3. Specific-engine state with no return form: fail `R9_RETURN_FORM_MISSING`.
+4. Specific-engine state with no engine: fail `R9_ENGINE_MISSING`.
+5. Specific-engine state with `not_established` or another disallowed link basis: fail
+   `R9_LINK_BASIS_INVALID`.
+6. Specific-engine state supported only by metric indexation: human-adjudication failure; no semantic pass may
+   be inferred by the validator.
+7. Nature revenue exists but no affirmative connection to the specified return: human-adjudication failure.
+8. No other engine is observed: must not create attribution or exclusivity.
+9. Distinct fixed and variable coupons represented as one return item: fail where structurally detectable and
+   always flag for human review.
+10. CRU payment relationship and investor-facing variable coupon remain distinct: structural regression pass.
+11. F-37 unresolved return, F-121 no-financial-return, F-128 unresolved return and F-134 unresolved return:
+    unchanged; no P-17 specific-engine state may be manufactured.
+
+## 11. Implementation boundary
+
+Modify the validator and tests in a later authorised consolidated change only. Do not change the frozen schema
+or introduce directional-role or P-17 evidence-limb fields in this implementation. If Product HQ later
+requires semantic machine validation of receiving/organising/intermediation or the two P-17 evidentiary limbs
+rather than structural evidence presence, that is a separate model/change-control decision.

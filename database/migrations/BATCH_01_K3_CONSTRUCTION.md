@@ -142,6 +142,13 @@ re-encode sample, found on further records. Carried to G3 and reported to Produc
 The specific case of `F-10` is set out in `BATCH_01_K1_K2_DECISION_PACKET.md` §K-2, because there the frozen
 manual states the contested attribution value itself, which makes K-2 dependent on K-7.
 
+**Subsequent operational disposition (2026-08-28):** P-17 supersedes the prior CM-53 worked-case outcome and
+K-2 is operationally closed. F-10's variable coupon is
+`attributable_to_specific_engine` / `instrument_mechanics` / `carbon_payment`, limited to evidenced economic
+support by the CRU engine. See `BATCH_01_P17_OPERATIONAL_ADJUDICATION.md`. This does not retroactively rewrite
+the historical partial K-3 construction, run G3 or promote F-10; the later clean full Batch-1 construction must
+consume the operational adjudication.
+
 ## 7. Gate
 
 ```
