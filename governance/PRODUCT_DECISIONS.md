@@ -391,3 +391,18 @@ Allocation remains an attribute and is not a Leg, Nature-linked Payment or Payer
 **Decision:** A programme, auction or scheme is a Mechanism only where evidence establishes an identifiable common rule system governing third-party transfers, including a bounded rule system, participant roles/classes, economic object, formation rule, and transfer/payment rule with material conditions. B2 qualification and lifecycle are assessed separately. Labels, general policy objectives and winner lists are insufficient.
 
 Winning suppliers and projects do not automatically become V1 Objects and must independently satisfy the existing Object requirements. CM-69 classifies the object of an already established Payment; it does not determine Mechanism or Object status.
+
+## P-16 — Strict R12 / B2.4 Vehicle test
+
+**Status:** APPROVED
+**Date:** 2026-08-28
+**Decided by:** Product HQ
+**Implemented in:** Methodological Constitution v1.5; V1 Coding Manual Economic Reconstruction Addendum v1.4
+
+**Decision:** For a Vehicle, B2.4 is met only where two cumulative requirements are established: (1) the Vehicle's established own entity is evidenced in the qualifying relationship or valid designated-allocation path that establishes B2.3; and (2) separate evidence establishes that the Object receives, organises or intermediates that same qualifying path.
+
+For R12/B2.4, `qualification-supporting relationship` is interpreted narrowly. A relationship supporting only another B2 condition cannot supply the required entity match. Entity identification does not establish R12; R12 does not establish directional participation; participation as a party does not establish receiving, organising or intermediation; B2.3 does not establish B2.4; and a cited `qualification_support` does not establish directionality.
+
+For a Vehicle, `b2_4: met` with `vehicle_entity: null` is not a coherent final V1 state. A null entity may coexist with `b2_4: unresolved` during research or adjudication. Structure-level participation without an established own entity is insufficient.
+
+P-13 is unchanged. The qualifying relationship must independently satisfy the Leg-level Nature Relationship semantics.
