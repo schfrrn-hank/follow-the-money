@@ -427,6 +427,21 @@ all ten records using existing Batch-1 evidence only. `F-73` changed from `b2_4:
 modifying A or B or reconstructing C. Validator alignment is specified but not implemented. K-2 and G3 remain
 open and untouched.
 
+## P-17 — Specific-engine return attribution threshold
+
+**Status:** APPROVED
+**Date:** 2026-08-28
+**Decided by:** Product HQ
+**Implemented in:** V1 Coding Manual Economic Reconstruction Addendum v1.5
+
+**Decision:** `attributable_to_specific_engine` is established where evidence provides both (1) an affirmative connection stating that receipts from an identified economic or Nature-linked payment engine fund, support or are used to fund a specified Investor Return form, and (2) instrument mechanics connecting performance of that same engine to the amount or existence of that return form.
+
+This state establishes economic support by the identified engine. It does not by itself establish exclusivity, full magnitude, one-to-one pass-through, legal source of payment, segregation, realisation or complete settlement mechanics. A complete cash-flow formula, segregated account, realised payment or exclusive legal funding source is not required.
+
+Nature revenue, Nature mandate, Nature-metric indexation, outcome variation, absence of another observed engine or thematic/structural proximity alone are insufficient. Indexation alone is insufficient, and absence of another observed engine is not evidence of attribution or exclusivity.
+
+**CM-53 resolution:** The prior worked-case outcome of `unresolved` for the prospective CRU-linked variable coupon is superseded. The current authoritative outcome is `attributable_to_specific_engine` / `instrument_mechanics` / `carbon_payment`. The fixed coupon remains separately `supported_by_general_vehicle_economics` / `instrument_mechanics`. The two return forms and the payment versus investor-return relationships remain separate.
+
 ## P-12 — Batch-1 `F-03` blind re-encode stands; prospective Blind Reader isolation requirements
 
 **Status:** APPROVED
