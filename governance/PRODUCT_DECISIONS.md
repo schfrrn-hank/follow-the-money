@@ -666,3 +666,57 @@ K-2 remains open for Product HQ.
 
 The V1 architecture remains frozen. The completed Batch-1 full re-review found no empirical case requiring
 architectural redesign.
+
+---
+
+## P-18 — Batch-1 Economic Reconstruction acceptance and V1 Production Baseline Freeze
+
+**Status:** APPROVED AND FROZEN
+**Date:** 2026-08-28
+**Decided by:** Product HQ
+**Implemented in:** `database/migrations/V1_PRODUCTION_BASELINE_FREEZE.md`
+
+### PH-ER1 — Batch-1 Product Test completion
+
+The Batch-1 n=10 Economic Reconstruction Product Test is complete. Product HQ accepts its verdict:
+**PASS WITH MATERIAL PRODUCT LIMITATION**. No empirical V1 representation failure was observed in Batch 1.
+The accepted report is `database/migrations/BATCH_01_ECONOMIC_RECONSTRUCTION_PRODUCT_TEST.md`, committed at
+`b97788c8b805d61881fd6c35cb5e548022a88fb0`.
+
+### PH-ER2 — Economic Reconstruction continuity is a Product / UX requirement
+
+The continuity risk identified by the test is a **Product / UX presentation requirement**, not a schema,
+Methodology, validator, adjudication or Production Baseline blocker.
+
+FTM must not represent Economic Reconstruction as a single continuous flow unless continuity between the
+individual relationships is itself established by evidence. The analytical sequence may remain a question or
+research sequence; it must not be interpreted as evidence that every stage forms one continuous economic flow.
+
+Applicable future product representation must visibly preserve:
+
+- relationship identity;
+- lifecycle / realisation state;
+- designated-allocation boundaries;
+- counterparties;
+- Capital Provider ≠ Payer;
+- Economic Source ≠ Nature-linked Payment;
+- Nature-linked Payment ≠ support for Investor Return; and
+- attribution state.
+
+This decision creates no new Methodology or schema semantics. It authorises no change to the schema,
+Methodology, validator, canonical records or product-test records to solve the presentation requirement.
+
+### V1 Production Baseline Freeze
+
+Product HQ authorises and this decision registers the V1 Production Baseline Freeze. The exact frozen paths,
+versions, checksums, provenance and verification result are recorded in
+`database/migrations/V1_PRODUCTION_BASELINE_FREEZE.md`. All governed unresolved, `not_applicable` and rejected
+states remain preserved. No substantive normalisation is part of the freeze.
+
+Corpus migration starts only from the durable freeze commit. It is authorised in principle but is not begun by
+this decision. If migration exposes an economically material relationship that frozen V1 cannot represent, work
+stops on that issue, the empirical failure is documented and returned to Product HQ; V1 is not redesigned
+autonomously.
+
+The separate Homepage track prioritises F-10, F-121 and F-128 for later consideration only. This decision does
+not make them publication-ready, modify them or authorise a publication-readiness review.
