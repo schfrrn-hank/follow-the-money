@@ -1,0 +1,580 @@
+# =============================================================================
+# F-03 — ADJUDICATED PRE-BR ENCODING (CLEAN CONSTRUCTION)
+# -----------------------------------------------------------------------------
+# STATUS: ADJUDICATED CONSTRUCTION — non-canonical. No record promoted. Not a
+#         reader output. Produced by an isolated integration worker, not by FR,
+#         not by SR, not by BR, not by the adjudicator.
+#
+# Information state: POST-RECONCILIATION + POST-ACCEPTED-ADJUDICATION +
+#                    PRE-BLIND-READER-COMPARISON.
+#
+# Construction rule: Product HQ decision K-3. Neither FR-1 nor SR-1 is the
+#   Batch-1 record of encoding by default. Every element below is constructed
+#   from FR-1 + SR-1 + the reconciliation + the accepted adjudication + the
+#   authoritative normative basis. No element was selected because a reader
+#   supplied it, because it was more complete, or because it read better.
+#
+# Normative basis actually used (and only this):
+#   Product Brief v1.3 FINAL
+#   Methodological Constitution v1.2 FINAL
+#   Product Decisions P-01 ... P-11   (the register ends at P-11)
+#   MINIMUM_V1_MODEL_v1.0.md          STATUS: FROZEN — v1.1 (2026-08-27)
+#   V1_CODING_MANUAL_v1.0.md          STATUS: FROZEN — v1.1 (2026-08-27)
+#   V1_MIGRATION_QA_PROTOCOL v1.2
+#   v1_migration_gate.py              (unmodified)
+#   There is no Constitution v1.3, no Economic Reconstruction Addendum v1.2 and
+#   no P-12. None was used, assumed or reconstructed.
+#
+# Accepted adjudications applied: A-6 (conflicting figures stay unresolved) and
+#   A-3 (explicit Payer state on every payer-eligible relationship, applied by
+#   hand — the gate does not enforce Payer-block presence: CMG-2 / FU-02).
+#   A-1 checked and satisfied (no manager substituted for the structure's
+#   entity). A-2, A-4, A-5 do not engage on this record. MD-CM09 / R11
+#   disposition checked: no contractual_term carries qualification here, so it
+#   does not engage.
+#
+# EVIDENCE PROVENANCE — READ THIS. No new research was performed and none is
+#   authorised. Every source_ref, linkage, statement and confidence value below
+#   is carried from the reader outputs in the bundle; no source was reopened and
+#   no pointer was independently re-verified by this construction. Where FR-1
+#   and SR-1 assigned different values to the same pointer, the more
+#   conservative value is carried (QA §4). The batch-level linkage/confidence
+#   distribution question is routed to G3 by reconciliation §3.6 and is not
+#   settled here.
+#
+# BLIND READER: no BR output, encoding, value, judgement or comparison was
+#   sought, received, inferred or used. This encoding was constructed as if the
+#   blind re-encode had never occurred. See F03_CLEAN_CONSTRUCTION_LOG.md §J.
+#
+# G1: run with 05_validation/v1_migration_gate.py. A clean run means exactly
+#     "0 violations of implemented validation rules" (CM-93). It is not evidence
+#     that the Coding Manual was followed and it is not a quality claim.
+# =============================================================================
+
+construction:
+  record: F-03
+  produced_by: "isolated CLEAN F-03 adjudication worker (not FR, not SR, not BR, not the adjudicator)"
+  date: 2026-08-28
+  governing_decision: "K-3 — independent construction; neither reader canonical"
+  inputs_used:
+    - "01_reader_outputs/F03_FR1_ENCODING_EXTRACT.yaml"
+    - "01_reader_outputs/F03_FR1_LOG_EXTRACT.md"
+    - "01_reader_outputs/F03_SR1_ENCODING_EXTRACT.yaml"
+    - "02_reconciliation/F03_RECONCILIATION_EXTRACT.md"
+    - "02_reconciliation/F03_RECONCILIATION_REGISTER_EXTRACT.yaml"
+    - "02_reconciliation/F03_ADJUDICATION_PACKET_DECISION6_EXTRACT.md"
+    - "03_adjudication/F03_ADJUDICATION_OUTCOME_EXTRACT.md"
+    - "03_adjudication/F03_ADJUDICATION_REGISTER_EXTRACT.yaml"
+    - "04_normative/MINIMUM_V1_MODEL_v1.0.md"
+    - "04_normative/V1_CODING_MANUAL_v1.0.md"
+    - "04_normative/METHODOLOGICAL_CONSTITUTION_v1.2_FINAL.md"
+    - "04_normative/PRODUCT_BRIEF_v1.3_FINAL.md"
+    - "04_normative/PRODUCT_DECISIONS_EXTRACT.md"
+    - "04_normative/V1_MIGRATION_QA_PROTOCOL_v1.2.md"
+    - "05_validation/v1_migration_gate.py"
+  external_information_used: "none. No file outside the connected bundle, no web source, no project memory, no prior session, no Blind Reader material."
+  corpus_level_claims: "none. One record. No count, prevalence estimate or extrapolation is made or authorised (QA §7)."
+  leg_id_note: >-
+    Leg identifiers are assigned by this construction in function order and are
+    NOT to be read as either reader's identifiers. Reconciliation §1 records
+    that the same identifier denotes different relationships in the two reader
+    files; legs were matched by economic identity, never by leg_id.
+
+entities:
+  EN-EIB:
+    name: European Investment Bank
+  EN-REWILDING-EUROPE-CAPITAL:
+    name: Rewilding Europe Capital
+  EN-DUTCH-POSTCODE-LOTTERY:
+    name: Dutch Postcode Lottery
+
+objects:
+
+  - object_uid: F-03#rec
+    name: Rewilding Europe Capital
+    object_class: vehicle
+    geography: Europe
+    vehicle_entity: EN-REWILDING-EUROPE-CAPITAL
+    operating_entity: EN-REWILDING-EUROPE-CAPITAL
+    legacy_lineage: [F-03]
+    legacy_snapshot:
+      id: F-03
+      name: Rewilding Europe Capital
+      type: "impact debt (konzessionaere Darlehen)"
+      size: "Kumulatives Portfolio ~EUR 2,4M (>20 SMEs); EIB-Facility EUR 6M; Max EUR 100k/Empfaenger"
+      quadrant: revenue_case
+      anchor: contract
+      capital: blended
+      mismatch: "no — ehrliches Kleinst-Impact-Debt-Instrument; kein Kostuem"
+      confidence: high
+      status: verified
+      scope: core
+      market_role: fund
+      nature_thesis: bio_onground
+      enabler_ref: "none"
+      note: "lineage only; governs nothing (R7, CM-92). Carried verbatim as lineage from the FR-1 extract; the legacy `capital: blended` value is lineage only and creates no classification (CM-38)."
+
+    qualification:
+      b2_1_identifiable_object:
+        state: met
+        basis: >-
+          Rewilding Europe Capital is an identifiable Vehicle under B1: a named small-loans
+          facility with its own capital through which money passes. Its own facility page
+          describes it as a small loans facility of Rewilding Europe with a maximum loan of
+          EUR 100,000 and stated loan terms; the EIB project database records a signed
+          intermediated loan to it as promoter. B2.1 asks whether the structure is identifiable,
+          not whether it has been constituted (CM-07); constitution is recorded under lifecycle.
+          A-4 is satisfied without being needed: identifiability does not depend on the facility
+          being a separate legal entity, and no vehicle or SPV is invented. A-1 is satisfied:
+          the entity carried on this Object is the facility itself as named in the evidence, not
+          a manager substituted for it. Both readers reached `met`; the reconciliation records
+          the F-03 B2 vector as exact agreement, and the accepted adjudication leaves it unchanged.
+        qualification_support: []
+        evidence:
+          - source_ref: "rewildingeurope.com/rewilding-europe-capital/ (facility page; opened 2026-08-26 by FR-1 and SR-1)"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+          - source_ref: "EIB project database, project FP20150607 'REWILDING EUROPE (NCFF)' (opened 2026-08-26; FR-1 at eib.org/en/projects/all/20150607, SR-1 at eib.org/en/projects/pipelines/all/20150607)"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+
+      b2_2_relationship_evidenced:
+        state: met
+        basis: >-
+          Payments and contractual relationships are evidenced on both sides of the facility.
+          Capital in: the EIB signed an intermediated loan to Rewilding Europe Capital under the
+          Natural Capital Financing Facility (project FP20150607, status Signed, 7 April 2017).
+          Deployment: the facility's own page records 22 loans totalling EUR 2.3 million
+          disbursed to small businesses, at a 2-6% interest rate and a maximum repayment term of
+          8 years. B2.2 asks only whether a payment, allocation or contractual term is
+          established; the size of the EIB commitment is unresolved (A-6) and that does not
+          disturb it. Support is cited at the two relationships whose occurrence is evidenced
+          (a signed capital commitment and a realised deployment), per D5 — granularity follows
+          evidence. The revenue relationship F-03-L4 is also present and evidenced as a
+          relationship in both reads, and was cited by SR-1 in its own support subset; it is not
+          cited here because no realised receipt on it is evidenced (see F-03-L4). The
+          reconciliation records the differing support subsets as reconciled and non-material
+          precisely because both subsets are present and evidenced in both encodings.
+        qualification_support: [F-03-L1, F-03-L3]
+        evidence:
+          - source_ref: "EIB project database, project FP20150607 (opened 2026-08-26)"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+          - source_ref: "rewildingeurope.com/rewilding-europe-capital/ (opened 2026-08-26): 22 loans, EUR 2.3 million disbursed, 2-6% interest rate, maximum repayment term 8 years, maximum EUR 100,000 per loan"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+
+      b2_3_nature_object_as_such:
+        state: unresolved
+        basis: >-
+          No relationship is evidenced whose object is a Nature-related asset, activity, outcome
+          or obligation as such (A3, B2.3). The facility's capital is directed at probiodiversity
+          businesses including commercial conservation projects, and borrower eligibility is
+          keyed to rewilding landscapes, but the object of every evidenced relationship is
+          credit: the EIB lends to the facility, the facility lends to enterprises at 2-6%, and
+          the enterprises repay from their own commercial revenue. B4 governs that revenue — a
+          payment for a conventional commodity or service produced using Nature is not thereby a
+          payment for Nature — and B3 excludes a thematic direction of capital, a purpose label
+          and a sustainability tilt on their own. Neither reader recovered a Nature-linked
+          payment component, biodiversity covenant or contractual term tying capital-in or
+          deployment to a Nature outcome; SR-1 records that the EIB's own retrospective account
+          of the facility does not specify whether repayment or interest is tied to biodiversity
+          outcomes. What would settle this condition is evidence of a payment component,
+          allocation or contractual term whose object is the Nature outcome itself rather than
+          the enterprises' commercial activity. Recorded as an evidence gap, not a negative
+          finding (CM-83, CM-11); source silence is never converted into `none`. Note under the
+          CM-09 / R11 disposition (P-11 §2, Model v1.1, Manual v1.1): even had a contractual
+          term been recovered, a contractual_term by itself would not satisfy this condition —
+          `existence` support or a designated allocation are the only two forms that carry it.
+          No designated allocation arises on this record, so P-07 / CM-28a and R19/R20 do not
+          engage and no allocation boundary test falls to be run.
+        qualification_support: []
+        evidence:
+          - source_ref: "EIB project database FP20150607, project description (opened 2026-08-26)"
+            linkage: explicit
+            statement: analyst_interpretation
+            confidence: medium
+          - source_ref: "EIB story 'interest payments in wild horses' (eib.org/en/stories/interest-payments-in-wild-horses, retrieved 2026-08-26): loan conditions otherwise unspecified; no statement that repayment or interest is tied to biodiversity outcomes"
+            linkage: explicit
+            statement: analyst_interpretation
+            confidence: medium
+
+      b2_4_receiving_side:
+        state: unresolved
+        basis: >-
+          Not assessable. Rewilding Europe Capital sits on the receiving side of the EIB loan and
+          organises the on-lending, but B2.4 asks whether the Object sits on the receiving,
+          organising or intermediation side of the QUALIFYING relationship, and no qualifying
+          relationship is established (B2.3 unresolved). R12 is conditioned on qualification
+          support existing. Recording `met` here would import the conclusion that a qualifying
+          relationship exists, which is the circularity R13 and CM-33 exist to prevent. Both
+          readers reached `unresolved` for the same reason.
+        qualification_support: []
+        evidence: []
+
+      # Verdict derived, never authored (R1, QA §2). Four states
+      # met / met / unresolved / unresolved, no not_met -> unresolved.
+      # This is the vector recorded as exact FR/SR agreement in the
+      # reconciliation and confirmed unchanged by adjudication A-6 and by the
+      # post-adjudication disposition row for F-03.
+      qualification: unresolved
+
+    legs:
+
+      # ---------------------------------------------------------------------
+      - leg_id: F-03-L1
+        object_uid: F-03#rec
+        function: capital_in
+        from_entity: {entity_ref: EN-EIB, identity: identified}
+        to_entity: {entity_ref: EN-REWILDING-EUROPE-CAPITAL, identity: identified}
+        nature_relationship: unclear
+        realisation: contracted
+        conditionality: unresolved
+        capital_type: [debt]
+        return_expectation: unresolved
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: capital_committed
+          basis: >-
+            AMOUNT UNRESOLVED UNDER ADJUDICATION A-6 (register MD-6, packet DECISION 6,
+            OPTION A). Two figures published by the same publisher conflict and the conflict
+            cannot be resolved by the approved evidence rules, so the canonical amount remains
+            null and the conflicting evidence is preserved and stays visible as a conflict
+            (CM-81; P-11 distinction 7). Neither figure is selected.
+            FIGURE 1 — EUR 6,000,000: EIB press release 2017-102 'Bank On Nature: First loan
+            agreement backed by Natural Capital Financing Facility signed in Brussels' states a
+            EUR 6 million loan agreement with Rewilding Europe Capital (recovered by FR-1); the
+            EIB story page eib.org/en/stories/interest-payments-in-wild-horses states 'just lent
+            them EUR 6 million' (recovered by SR-1).
+            FIGURE 2 — EUR 2,000,000: the EIB project database entry for the same project,
+            FP20150607, records an amount of EUR 2,000,000, signed 7 April 2017 (recovered by
+            FR-1); SR-1 recovered the same EUR 2,000,000 figure on the EIB project page, within a
+            stated total project cost of approximately EUR 14,000,000.
+            SR-1 recorded 6,000,000 with the tension in a note. That reading was NOT adopted.
+            The economic type is retained as capital_committed because a signed loan agreement is
+            evidenced; only the magnitude is unresolved.
+          period: null
+        payer:
+          payer_state: unknown
+          basis: >-
+            PAYER STATE RECORDED UNDER ADJUDICATION A-3 (register MD-3, packet DECISION 3,
+            OPTION A) and applied by hand: this relationship carries nature_relationship
+            `unclear` and is therefore payer-eligible under CM-70 / R3 / Model Part 9, and every
+            payer-eligible relationship carries an explicit Payer state. The state is `unknown`,
+            not `none` and not absence: C6 means the Payer question is not engaged on the capital
+            side where capital is provided with a return expectation, but the return expectation
+            on this Leg is unresolved, so E5 (non-return capital directly funding a qualifying
+            Nature purpose) cannot be excluded either; and no qualifying Nature purpose is
+            established in any event (B2.3 unresolved). Silence is `unknown`; `none` would
+            require positive evidence (CM-71). Unknown is a valid research result and a Payer is
+            never invented (A-3, P-11 distinction 6). SR-1 carried no Payer block on this Leg;
+            that absence does not satisfy A-3 and is not adopted.
+        evidence:
+          - source_ref: "EIB project database, project FP20150607 (opened 2026-08-26): status Signed, 7 April 2017"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+          - source_ref: "EIB press release 2017-102, 'Bank On Nature: First loan agreement backed by Natural Capital Financing Facility signed in Brussels' (opened 2026-08-26)"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+          - source_ref: "EIB story, eib.org/en/stories/interest-payments-in-wild-horses (retrieved 2026-08-26)"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: low
+        uncertainty: >-
+          Loan term, interest rate and repayment schedule are not stated in any recovered source;
+          the EIB press release explicitly does not specify them, and the EIB story page states
+          that loan conditions are otherwise unspecified. Return expectation is therefore
+          unresolved and no concessionality is derived: the Natural Capital Financing Facility is
+          described as backed by an EU guarantee, but no guarantee terms are recovered, and
+          CM-39 forbids inferring concessionality from the investor being a development bank or
+          from the instrument's label. Conditionality is likewise unresolved — no recovered
+          source addresses whether disbursement or repayment is contingent on a performance
+          condition or risk event (C7).
+
+      # ---------------------------------------------------------------------
+      - leg_id: F-03-L2
+        object_uid: F-03#rec
+        function: capital_in
+        from_entity: {entity_ref: EN-DUTCH-POSTCODE-LOTTERY, identity: identified}
+        to_entity: {entity_ref: EN-REWILDING-EUROPE-CAPITAL, identity: identified}
+        nature_relationship: unclear
+        realisation: unresolved
+        conditionality: unresolved
+        capital_type: [other_evidenced]
+        return_expectation: unresolved
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: unresolved
+          basis: "No amount is stated in any recovered source (CM-81)."
+          period: null
+        payer:
+          payer_state: unknown
+          basis: >-
+            PAYER STATE RECORDED UNDER ADJUDICATION A-3 and applied by hand: nature_relationship
+            `unclear`, therefore payer-eligible (CM-70, R3). If this support were non-return
+            capital directly funding a qualifying Nature purpose, E5 would make the provider a
+            candidate Payer. Neither limb is established: the character of the support is not
+            established, and no qualifying Nature purpose is established (B2.3 unresolved).
+            The state is therefore `unknown`. No Payer is recorded and no support_type is
+            authored (A-3: unknown is a valid research result; a Payer is never invented).
+        evidence:
+          - source_ref: "rewildingeurope.com/rewilding-europe-capital/ (opened 2026-08-26): 'With the support of the European Investment Bank and Dutch Postcode Lottery, Rewilding Europe Capital provides concessional loans to small businesses.'"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+        uncertainty: >-
+          The quoted sentence establishes participation in supporting the facility and nothing
+          about instrument, amount, timing or return expectation. The Leg is created because the
+          relationship is explicitly evidenced in a recovered source and is a relevant source of
+          capital or support to the Object (C5, CM-23), and because a Leg with no amount is a
+          complete Leg (CM-24, D5). Its function is recorded as capital_in as the evidenced
+          genus — capital entering the structure — with the grant / repayable branch left
+          unresolved in capital_type and return_expectation; no narrower economic character is
+          asserted. SR-1 did not create a Leg here and recorded the Dutch Postcode Lottery
+          support as a named unresolved item instead; the reconciliation classifies the two
+          representations as reconciled and non-material. The representation chosen is the one
+          that carries an explicit Payer state, which A-3 and P-11 distinction 6 require of a
+          payer-eligible relationship and which a bare unresolved item cannot carry.
+
+      # ---------------------------------------------------------------------
+      - leg_id: F-03-L3
+        object_uid: F-03#rec
+        function: capital_deployment
+        from_entity: {entity_ref: EN-REWILDING-EUROPE-CAPITAL, identity: identified}
+        to_entity:
+          identity: class_identified
+          entity_class: "enterprises that have received a Rewilding Europe Capital loan"
+          class_basis: >-
+            The class is constituted by evidenced participation in this relationship, which is
+            what CM-20 / Model Part 8 require of `class_identified`: the facility's own page
+            records 22 loans totalling EUR 2.3 million already disbursed and 152 businesses
+            supported. The facility's published eligibility criteria — small businesses in or
+            around rewilding landscapes, able to amplify rewilding impact — are the facility's
+            stated screening criterion and are recorded as such; an eligibility or target
+            description does not by itself constitute a class (CM-20: a sponsor's target list
+            does not). No individual borrower is named in any recovered source, which is why the
+            endpoint is a class and not an identified Entity, and no class_confidence stopgap is
+            used (forbidden, R5).
+        nature_relationship: unclear
+        realisation: realised
+        conditionality: unresolved
+        deployment_class: ordinary_return_seeking_deployment
+        aggregation_boundary: at_delivery
+        amount:
+          value: 2300000
+          currency: EUR
+          economic_type: capital_deployed
+          basis: "rewildingeurope.com facility page (opened 2026-08-26): EUR 2.3 million disbursed across 22 loans, maximum EUR 100,000 per loan. Both readers recovered and recorded this figure identically; it is not in dispute and is not affected by A-6, which concerns the EIB facility size on F-03-L1."
+          period: "cumulative, as reported on the facility page opened 2026-08-26"
+        quantity:
+          value: 22
+          quantity_type: platform_coverage
+          basis: "rewildingeurope.com facility page (opened 2026-08-26): 22 loans provided/disbursed."
+        payer:
+          payer_state: not_applicable
+          basis: >-
+            PAYER STATE RECORDED UNDER ADJUDICATION A-3 and applied by hand: nature_relationship
+            `unclear`, therefore payer-eligible (CM-70, R3), so an explicit state is required
+            even though the gate does not enforce Payer-block presence (CMG-2 / FU-02). The
+            state follows economic substance under CM-40 / R15: this is an
+            `ordinary_return_seeking_deployment` — loans at 2-6% interest, repayable over a
+            maximum of 8 years, with borrowers required to demonstrate ability to repay
+            principal and pay interest — and that class takes `not_applicable`. It is not
+            `non_return_capital_funding_qualifying_activity` (the loans carry a return
+            expectation), not `procurement_payment_in_substance` (nothing is purchased), and not
+            `downstream_movement_of_identified_nature_payment` (no upstream Nature payment is
+            identified, so no upstream_payer_leg exists to record). `not_applicable` here is a
+            substantive finding about the economics, not an absence of investigation (CM-94,
+            P-11 distinction 6). SR-1 carried no Payer block on this Leg; that absence does not
+            satisfy A-3 and is not adopted.
+        evidence:
+          - source_ref: "rewildingeurope.com/rewilding-europe-capital/ (opened 2026-08-26): 22 loans, EUR 2.3 million disbursed, 152 businesses supported, 2-6% interest rate, maximum repayment term 8 years, maximum EUR 100,000 per loan"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+        uncertainty: >-
+          The legacy record states a cumulative portfolio of approximately EUR 2.4 million across
+          more than 20 SMEs; the operator's page as opened on 2026-08-26 states EUR 2.3 million
+          across 22 loans. The recovered figure is recorded and the divergence noted rather than
+          reconciled; the legacy value is lineage and governs nothing (R7, CM-92). The page is
+          self-published by a party to the transactions and changes over time, which is why
+          confidence is capped at medium; the archive fallback named in the source-access
+          manifest could not be exercised, because web.archive.org was not reachable from the
+          FR-1 environment, so the page as it stood at the legacy retrieval date could not be
+          checked. Conditionality is unresolved: FR-1 recorded `none` and SR-1 recorded
+          `unresolved`, the reconciliation did not register the difference, no adjudication
+          settles it, and no recovered source addresses whether disbursement was contingent on a
+          performance condition or risk event (C7). Under K-3 the unresolved state is preserved
+          rather than resolved by inference.
+
+      # ---------------------------------------------------------------------
+      - leg_id: F-03-L4
+        object_uid: F-03#rec
+        function: revenue_in
+        from_entity:
+          identity: class_identified
+          entity_class: "enterprises that have received a Rewilding Europe Capital loan"
+          class_basis: "The same class as F-03-L3, constituted by evidenced participation: 22 loans disbursed and EUR 2.3 million recorded on the facility's own page (CM-20)."
+        to_entity: {entity_ref: EN-REWILDING-EUROPE-CAPITAL, identity: identified}
+        nature_relationship: none
+        realisation: unresolved
+        conditionality: none
+        support_type: earned_revenue_or_payment
+        revenue_source: credit_service
+        aggregation_boundary: at_entry
+        amount:
+          value: null
+          currency: EUR
+          economic_type: unresolved
+          basis: "No interest or principal receipt is quantified in any recovered source (CM-81)."
+          period: null
+        # NO PAYER BLOCK — and this is a positive finding, not an omission.
+        # A-3 requires an explicit Payer state on every PAYER-ELIGIBLE relationship,
+        # as permitted by the frozen model and manual. This relationship carries
+        # nature_relationship `none`, and on `none` the model forbids a payer block
+        # altogether (Model Part 9, CM-70, R3): one must not be created for schema
+        # completeness. A-3 therefore does not reach this Leg, and adding a block
+        # here would be an R3 violation. See the construction log, section F.
+        evidence:
+          - source_ref: "rewildingeurope.com/rewilding-europe-capital/ (opened 2026-08-26): '2-6% interest rate', 'Maximum repayment term: 8 years', borrowers must demonstrate 'Ability to repay principle and pay interest'"
+            linkage: explicit
+            statement: explicit_fact
+            confidence: medium
+        uncertainty: >-
+          The evidenced facts are the TERMS of the credit relationship, not a receipt under it.
+          No realised interest or principal receipt is evidenced in either read, so realisation
+          is `unresolved`: under CM-64 / Model Part 7 a Leg is `realised` only where at least one
+          payment or transaction is evidenced ON THAT RELATIONSHIP. FR-1 recorded `unresolved`
+          and SR-1 recorded `realised` on a pointer SR-1 itself rated record_level_only /
+          analyst_interpretation; the reconciliation did not register the difference and no
+          adjudication settles it, so the frozen definition governs and the state that the
+          evidence supports is preserved (CM-90: observation and interpretation stay apart;
+          QA §0: the bias is toward refusing to record a claim). The economic analysis stops at
+          the Object boundary (CM-13, Model Part 4.1): the facility's revenue source is
+          `credit_service`, not the borrowers' ecotourism or nature-product sales, however much
+          those support debt service. Conventional revenue stays `none` inside a candidate Object
+          regardless of the borrowers' sector (B4, B5, CM-30, R6) — both readers agree on this
+          and it is the point at which this record could most easily have been overstated.
+          Aggregation boundary is `at_entry`: this is money entering the Object from outside it
+          (F11). SR-1 recorded `at_delivery`; that is the boundary at which money reaches the
+          Nature activity, project or operator, and the flow here runs in the opposite direction,
+          from the enterprises to the facility.
+
+    economic_support:
+      - support_type: earned_revenue_or_payment
+        revenue_source: credit_service
+        legs: [F-03-L4]
+        basis: >-
+          Interest and principal on the facility's own loan book (rewildingeurope.com: 2-6%
+          interest, maximum 8-year term). Derived from the supporting relationship, not authored
+          at Object level (CM-48, S6). Both readers reached this support type and revenue source
+          independently and the reconciliation records no disagreement on it.
+
+    investor_return:
+      - form: unresolved
+        legs: []
+        attribution:
+          state: unresolved
+          link_basis: not_established
+          basis: >-
+            No capital-return relationship is evidenced. No recovered source states whether or on
+            what terms the EIB loan is serviced or repaid, and no capital_return Leg exists.
+            Absence of a capital-side record is `unresolved`, never `no_financial_return`
+            (CM-51). `attributable_to_specific_engine` is not available: R9 / CM-52 require an
+            evidenced or instrument-mechanic link, and 'no other engine evidenced' is not 'no
+            other engine exists'. Both readers recorded unresolved / not_established.
+          confidence: low
+
+    derived:
+      # Derived, never typed by hand (QA §2, R1).
+      qualifying_payment_state: unresolved
+      qualifying_payment_state_basis: >-
+        No qualifying Nature payment relationship is established (B2.3 unresolved), so no
+        realisation state can be derived for one. `operating` at Object level requires at least
+        one realised QUALIFYING payment (E11 mapping, Model Part 7, CM-64); a realised deployment
+        does not make an Object `operating`. `unresolved`, not `not_applicable`: the question is
+        open, not inapplicable (CM-94).
+      mixed_economics: false
+      mixed_economics_basis: "Derived from the single economic_support entry (Model Part 5.1, R17). `mixed` is never authored (CM-45)."
+
+    lifecycle:
+      existence: established
+      existence_basis: "EIB intermediated loan signed 7 April 2017 (EIB project database FP20150607); facility operating with 22 loans and EUR 2.3 million disbursed on its own page. B2.1 identifiability and lifecycle existence are separate questions (CM-07)."
+      capital_formation: unresolved
+      capital_formation_basis: "The EIB facility size is unresolved under A-6 and the character, amount and terms of the Dutch Postcode Lottery support are not established. No capital-formation state can be derived from that."
+      operation: operating
+      operation_basis: "The facility's own page records loans disbursed and businesses supported as a current activity. This is the lifecycle dimension only; it is not the E11 `operating` state, which is derived.qualifying_payment_state and remains unresolved (Model Part 7, CM-64). SR-1 recorded no lifecycle block; this is FR-1's assessment against evidence SR-1 also recovered, not a contested value."
+      closure: unresolved
+      closure_basis: "Absence of closure evidence is `unresolved`, not `open` (CM-59, Model Part 7)."
+      investor_accessibility: unresolved
+      investor_accessibility_basis: "No recovered source establishes the level at which, or whether, investors transact in this facility (CM-63)."
+
+    unresolved:
+      - element: "qualification.b2_3_nature_object_as_such"
+        what_is_missing: >-
+          a payment component, allocation or contractual term whose object is a Nature-related
+          asset, activity, outcome or obligation as such, distinct from credit extended to
+          nature-based enterprises. An evidence gap, not a negative finding (CM-83).
+      - element: "qualification.b2_4_receiving_side"
+        what_is_missing: >-
+          a qualifying relationship against which to test the Object's own entity. Not assessable
+          while b2_3 is unresolved; recording it would be circular (R12, R13, CM-33).
+      - element: "F-03-L1.amount"
+        what_is_missing: >-
+          reconciliation of EUR 6,000,000 (EIB press release 2017-102; EIB story page) with
+          EUR 2,000,000 (EIB project database FP20150607, within a stated total project cost of
+          approximately EUR 14,000,000) for the same project. Preserved as an unresolved conflict
+          under adjudication A-6 and CM-81. One figure is never silently selected.
+      - element: "F-03-L1.return_expectation"
+        what_is_missing: >-
+          documented loan terms for the EIB facility. The press release explicitly omits term,
+          rate and repayment schedule, and the EIB story page states loan conditions are
+          otherwise unspecified. No concessionality is derived from the EU guarantee backing
+          (CM-39).
+      - element: "F-03-L1.conditionality"
+        what_is_missing: "evidence of whether the EIB commitment or its drawdown is contingent on a performance condition or a risk event (C7)."
+      - element: "F-03-L2"
+        what_is_missing: >-
+          the character, amount, timing and terms of the Dutch Postcode Lottery support. 'With the
+          support of' establishes participation and nothing else; whether the support is grant or
+          repayable capital is not established, so no support_type is authored and no Payer is
+          recorded.
+      - element: "F-03-L3.conditionality"
+        what_is_missing: "evidence of whether deployment is contingent on a specified performance condition or risk event (C7). FR-1 recorded `none`, SR-1 recorded `unresolved`; unregistered by the reconciliation and unsettled by adjudication, so the unresolved state is preserved under K-3."
+      - element: "F-03-L4.realisation"
+        what_is_missing: >-
+          evidence of at least one realised interest or principal receipt on the borrower-to-
+          facility relationship. The recovered evidence establishes the terms of the credit
+          relationship, not a receipt under it (CM-64).
+      - element: "lifecycle.capital_formation / lifecycle.closure / lifecycle.investor_accessibility"
+        what_is_missing: "evidence of the state. Absence of closure evidence is unresolved, not open (CM-59)."
+
+    escalations: []
+
+    uncertainty: >-
+      The facility is small and largely self-documented. The EIB artefacts are the only sources
+      not published by the operator, and they document the EIB facility rather than the
+      downstream lending — exactly as the source-access manifest anticipated — while themselves
+      publishing two irreconcilable figures for the same commitment. Every figure describing the
+      downstream loan book comes from the operator's own page, which is why no pointer on this
+      record carries `high` confidence: QA §4 requires explicit linkage AND a source that states
+      the fact unambiguously, and a publication by a party to the transactions it describes makes
+      a fact unambiguous without making it independent. FR-1 records that it reached web sources
+      through a fetch tool returning an extraction of the page rather than the raw document, so
+      `explicit` linkage rests on that extraction wherever a basis carries no verbatim quotation.
+      web.archive.org was not reachable from the FR-1 environment, so the standing archive
+      fallback could not be exercised; SR-1 could not render the facility factsheet. The
+      batch-level evidence linkage and confidence distribution is routed to G3 by reconciliation
+      §3.6 and is not settled on this record. No pointer on this record was independently
+      re-verified by this construction, which performed no research: every pointer is carried
+      from the reader outputs with its reader-assigned values.
