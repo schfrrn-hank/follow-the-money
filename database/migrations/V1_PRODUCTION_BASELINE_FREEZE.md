@@ -24,7 +24,7 @@ unresolved, `not_applicable` and rejected states are preserved.
 SHA-256 values identify file bytes at the freeze commit. The commit and path together reproduce the governed
 baseline.
 
-| Component | Authoritative path | Version / status | SHA-256 before freeze registration |
+| Component | Authoritative path | Version / status | SHA-256 at freeze commit |
 |---|---|---|---|
 | Product Brief | `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md` | v1.3 FINAL | `d0e69c72f47f479e85fd1ed206b8fe2f4a80498aaf3c9f63d6926c66a08c8f65` |
 | Product Decisions | `governance/PRODUCT_DECISIONS.md` | approved through P-18 at freeze commit | `63c5c85eb8fcc7a5e46673e7b02d8651fe9b5fca0d2bf6b80f77a852b9e80fc1` |
