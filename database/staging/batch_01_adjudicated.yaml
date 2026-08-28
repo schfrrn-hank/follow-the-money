@@ -29,6 +29,7 @@ batch:
     - "database/migrations/BATCH_01_RECONCILIATION.md and batch_01_reconciliation_register.yaml @ 6d56d33"
     - "database/migrations/BATCH_01_ADJUDICATION_OUTCOME.md and batch_01_adjudication_register.yaml @ 9fe36a7"
     - "governance/PRODUCT_DECISIONS.md P-01..P-13"
+    - "database/migrations/BATCH_01_F114_HUMAN_ADJUDICATION_OUTCOME.md — Product HQ decisions PH-F114-1 and PH-F114-2, 2026-08-28"
   blind_reader_input_used: false
   new_research_performed: false
   records_authorised: [F-03, F-10, F-37, F-73, F-108, F-114, F-118, F-121, F-128, F-134]
@@ -1430,6 +1431,68 @@ rejected_candidates:
     outright. The sampled record is F-03. The stale clause is corrected here rather than carried
     forward as a false statement; nothing about the encoding of this candidate changes.
 
+held_out_relationship_observations:
+# Adjudicated relationship observations for held-out records. These do not create an Object,
+# canonical Leg, qualification or promotion. They preserve decisions that apply independently
+# at relationship level while the Object boundary remains unresolved.
+
+- record: F-114
+  object_state:
+    b1: unresolved
+    b2: {b2_1: unresolved, b2_2: met, b2_3: met, b2_4: unresolved}
+    qualification: unresolved
+    disposition: held_out
+  relationships:
+    - relationship_id: F-114-L1
+      direction: "Petrobras -> Systemica"
+      function: revenue_in
+      status: prospective_relationship_observation
+      quantity: {value: 2000000, unit: tCO2e}
+      unit_price: {value: 55.33, currency: USD, unit: tCO2e}
+      nature_relationship: existence
+      payer: {state: identified, entity: Petrobras, time_basis: prospective}
+      payment_object: "restoration carbon credits / carbon outcome"
+      payment_driver: unknown
+      payer_benefit: unknown
+      binding_instrument: unknown
+      lifecycle: prospective
+      evidence_pointer: "database/staging/batch_01_fr1.yaml — F-114-L1; Carbon Herald source captured in database/migrations/BATCH_01_SOURCE_ACCESS_MANIFEST.md, F-114"
+    - relationship_id: F-114-L2
+      direction: "Petrobras -> brCarbon"
+      function: revenue_in
+      status: prospective_relationship_observation
+      quantity: {value: 2000000, unit: tCO2e}
+      unit_price: {value: 55.76, currency: USD, unit: tCO2e}
+      nature_relationship: existence
+      payer: {state: identified, entity: Petrobras, time_basis: prospective}
+      payment_object: "restoration carbon credits / carbon outcome"
+      payment_driver: unknown
+      payer_benefit: unknown
+      binding_instrument: unknown
+      lifecycle: prospective
+      evidence_pointer: "database/staging/batch_01_fr1.yaml — F-114-L2; Carbon Herald source captured in database/migrations/BATCH_01_SOURCE_ACCESS_MANIFEST.md, F-114"
+    - relationship_id: F-114-L3
+      direction: "Petrobras -> re.green"
+      function: revenue_in
+      status: prospective_relationship_observation
+      quantity: {value: 1000000, unit: tCO2e}
+      unit_price: {value: 73.82, currency: USD, unit: tCO2e}
+      nature_relationship: existence
+      payer: {state: identified, entity: Petrobras, time_basis: prospective}
+      payment_object: "restoration carbon credits / carbon outcome"
+      payment_driver: unknown
+      payer_benefit: unknown
+      binding_instrument: unknown
+      lifecycle: prospective
+      evidence_pointer: "database/staging/batch_01_fr1.yaml — F-114-L3; Carbon Herald source captured in database/migrations/BATCH_01_SOURCE_ACCESS_MANIFEST.md, F-114"
+  payer_precision: >-
+    Petrobras is identified only at the organisational level evidenced as the prospective purchaser.
+    The exact Petrobras legal entity that would be contractually liable remains unresolved.
+  expressly_not_established: >-
+    executed contract, enforceability, realised payment, exact Petrobras contracting entity,
+    Payment Driver, Payer Benefit, Binding Instrument, B2.4 or qualification
+  adjudication_basis: "PH-F114-1 and PH-F114-2; see database/migrations/BATCH_01_F114_HUMAN_ADJUDICATION_OUTCOME.md"
+
 held_out_records:
 # Not encoded here. Each is held out for a stated governance reason, not for want of evidence.
 # Absence from this file is never an encoding, a disposition or a verdict.
@@ -1469,14 +1532,16 @@ held_out_records:
   owner: "Product HQ — K-1"
 
 - record: F-114
-  reason_class: parked_pending_methodology
+  reason_class: empirical_qualification_blocker
   reason: >-
-    Parked on CM-02 / CM-69 (whether ProFloresta+ is a Mechanism, whether the winning suppliers are
-    the Objects, or whether there is no Object). Its material disagreement MD-7 (does an auction
-    award evidence a payment relationship under B2.2) is deferred, not decided, and the record has
-    not had a complete second read — SR-1 declared two of three revenue Legs not fully drafted.
-    Writing the disputed Legs from either read would decide MD-7.
-  owner: "Methodology — CM-02 / CM-69; then a completed second read (gate G3-5)"
+    P-15 closed the former normative CM-02 / CM-69 ambiguity and the completed second read supplied
+    all three relationship observations. Product HQ then closed the material human-adjudication
+    disagreement through PH-F114-1 and PH-F114-2: B2.2 and B2.3 are met, and all three purchase
+    relationships are prospective existence relationships with Petrobras identified at the evidenced
+    organisational level. B1/B2.1 and B2.4 remain empirically unresolved, so qualification remains
+    unresolved. No exact Petrobras contracting entity, executed contract, enforceability or realised
+    payment is established.
+  owner: "01 Database & Schema — empirical evidence recovery only; promotion not authorised"
 
 - record: F-134
   reason_class: parked_pending_methodology

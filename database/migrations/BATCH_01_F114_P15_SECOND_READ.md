@@ -26,10 +26,10 @@ This is no longer a normative ambiguity about whether an auction can in principl
 |---|---|---|
 | B1 identifiable Vehicle or Mechanism | `unresolved` | Neither Vehicle limb nor all P-15 Mechanism elements are established. |
 | B2.1 identifiable Vehicle or Mechanism | `unresolved` | Same B1 finding. |
-| B2.2 evidenced payment / allocation / contractual term | `unresolved` | Auction results, winners, quantities and clearing prices are evidenced, but the recovered article says contracts “will run” and that winners “may access” finance. No executed agreement, payment or realised transfer is evidenced. |
-| B2.3 Nature is the object as such | `unresolved` | The described prospective purchase concerns restoration carbon credits and would be an `existence` relationship, but no B2.2 relationship capable of supporting Object qualification is established. This does not control the independent Leg-level P-13 result below. |
+| B2.2 evidenced payment / allocation / contractual term | `met` | Product HQ decision PH-F114-1 applies the prospective-relationship threshold to the named purchaser, named suppliers, quantities, clearing prices and explicitly described planned purchases. This does not establish an executed agreement, enforceability, payment or realised transfer. |
+| B2.3 Nature is the object as such | `met` | Product HQ decision PH-F114-1 confirms that the three prospective purchases concern restoration carbon credits / carbon outcomes as such. |
 | B2.4 receiving / organising / intermediation side | `unresolved` | No Object is established. At supplier level, named receipt of an auction award does not establish an independently qualifying Vehicle; at programme level, the full organising rule system is not evidenced. P-16 does not convert an Entity or participant into a Vehicle. |
-| Overall qualification | `unresolved` | B2.1–B2.4 are not all met. |
+| Overall qualification | `unresolved` | B2.1 and B2.4 remain unresolved; all four conditions are not met. |
 
 ## 3. P-15 Mechanism analysis
 
@@ -127,20 +127,29 @@ Comparison was performed only after the independent assessment above.
 
 - First reader: same overall `unresolved` verdict and same B2 vector; same prospective treatment and approximately 2% BNDES terms. Disagreement: FR classified the three purchase observations `unclear`; this read classifies them `existence` under P-13 because their described object is explicit even though B2.2 and Object qualification remain unresolved. FR's Payer `unknown` is replaced by identified prospective payer with driver/benefit/binding uncertainty kept separate.
 - Prior SR-1 draft: same overall `unresolved` verdict and B2.1/B2.4; same `existence` classification for purchase relationships and approximately 2% terms. Material disagreement: SR-1 set B2.2 and B2.3 `met` and lifecycle `contracted`; this read keeps both Object-level conditions `unresolved` and lifecycle `prospective` because the only recovered source uses future/availability language and the claimed primary corroboration was not recovered. This read completes all three supplier observations.
-- Existing adjudication state: the earlier CM-02/CM-69 normative parking reason is superseded by P-15. F-114 remains held out for empirical insufficiency and for the material B2.2/lifecycle disagreement; it is not promoted.
+- State at completion of this read: the earlier CM-02/CM-69 normative parking reason was superseded by P-15. F-114 remained held out for empirical insufficiency and for the then-open material B2.2/lifecycle disagreement; it was not promoted.
+
+**Subsequent authoritative disposition (Product HQ, 2026-08-28):** PH-F114-1 adopts
+`B2.2: met`, `B2.3: met`, and `lifecycle: prospective`. PH-F114-2 adopts `existence` for each of
+F-114-L1 through F-114-L3, identifies Petrobras only at the evidenced organisational level as the
+prospective purchaser, and keeps Payment Driver, Payer Benefit and Binding Instrument `unknown`.
+The exact Petrobras contracting/legal entity remains unresolved. See
+`database/migrations/BATCH_01_F114_HUMAN_ADJUDICATION_OUTCOME.md`.
 
 ## 11. Human-adjudication and blocker state
 
-Material disagreements requiring human adjudication:
+Material disagreements submitted for human adjudication:
 
 1. B2.2/B2.3 and lifecycle: `unresolved / unresolved / prospective` here and in FR versus `met / met / contracted` in SR-1.
 2. Leg-level P-13/Payer treatment: `existence` plus identified prospective Petrobras payer here versus FR's `unclear / unknown`.
 
-The first disagreement changes whether a qualifying relationship could support an Object if B1 evidence is later recovered. The second changes public payment/Payer claims. Neither may be silently reconciled.
+The first disagreement changes whether a qualifying relationship could support an Object if B1 evidence is later recovered. The second changes public payment/Payer claims. Product HQ resolved both as recorded below; neither was silently reconciled.
 
-**Final blocker state: HUMAN ADJUDICATION REQUIRED**
+**Final blocker state: HUMAN ADJUDICATION CLOSED**
 
-Human adjudication cannot promote F-114 on the present record because B1 remains empirically unresolved. Its immediate purpose is to preserve the authoritative B2/lifecycle and P-13/Payer state while F-114 remains held out.
+Product HQ closed both material disagreements through PH-F114-1 and PH-F114-2. F-114 remains held
+out because B1/B2.1 and B2.4 are empirically unresolved. The adjudication does not authorise
+promotion and does not establish contracted status.
 
 ## 12. Validator implication
 

@@ -25,6 +25,48 @@ register:
 
 adjudications:
 
+  - id: PH-F114-1
+    register_ref: MD-7
+    packet_ref: "F-114 completed P-15 second read — Issue 1"
+    title: "F-114 prospective purchase threshold and lifecycle"
+    decision: APPROVED
+    adjudication_date: 2026-08-28
+    decision_text: >-
+      For F-114-L1, F-114-L2 and F-114-L3, B2.2 is met, B2.3 is met and lifecycle is prospective.
+      The named purchaser, named suppliers, specified quantities, clearing prices and explicitly
+      described planned purchases establish identifiable prospective payment relationships. This
+      does not establish contracted status, an executed enforceable agreement or realised payment.
+    applied:
+      F-114:
+        legs: [F-114-L1, F-114-L2, F-114-L3]
+        b2: [unresolved, met, met, unresolved]
+        qualification: unresolved
+        disposition: held_out
+
+  - id: PH-F114-2
+    register_ref: MD-7
+    packet_ref: "F-114 completed P-15 second read — Issue 2"
+    title: "F-114 P-13 relationship and Payer representation"
+    decision: APPROVED
+    adjudication_date: 2026-08-28
+    decision_text: >-
+      Each prospective Petrobras purchase relationship is nature_relationship existence. Petrobras
+      is the identified prospective Payer at the evidenced organisational level; Payment Object is
+      restoration carbon credits / carbon outcome; Payment Driver, Payer Benefit and Binding
+      Instrument are unknown; lifecycle is prospective. The exact contracting/legal Petrobras entity
+      remains unresolved unless separately established by existing Batch-1 evidence, which it is not.
+    applied:
+      F-114:
+        legs: [F-114-L1, F-114-L2, F-114-L3]
+        nature_relationship: existence
+        payer: "Petrobras — identified at evidenced organisational level, prospective"
+        payment_object: "restoration carbon credits / carbon outcome"
+        payment_driver: unknown
+        payer_benefit: unknown
+        binding_instrument: unknown
+        lifecycle: prospective
+        exact_legal_entity: unresolved
+
   - id: A-1
     register_ref: MD-1
     packet_ref: "DECISION 1"
@@ -196,16 +238,6 @@ adjudications:
           state where the schema supports it, and nowhere else.
 
 deferred_unchanged:
-  - id: MD-7
-    records: [F-114]
-    status: parked_adjudication_deferred
-    routed_to: Methodology
-    question: "CM-02 / CM-69 — is ProFloresta+ a Mechanism, are the winning suppliers the Objects, or is there no Object?"
-    unchanged_by: "all six adjudications, the CM-09/R11 disposition and the BR replacement"
-    additional_finding: >-
-      SR-1 declared two of three revenue Legs "not fully drafted in this SR-1 pass". F-114 has not had a
-      complete second read. If Methodology unparks it, the record needs a completed G2, not only an
-      adjudication of MD-7.
   - id: MD-8
     records: [F-134]
     status: parked_adjudication_deferred
@@ -279,7 +311,7 @@ post_adjudication_disposition:
   - {record: F-37,  b2: [met, met, met, unresolved],        verdict: unresolved, g2: leaves_G2, blocked_by: "batch BR condition; aggregation_boundary carried to G3"}
   - {record: F-73,  b2: [met, met, met, open],              verdict: withheld,   g2: stays_in_G2, blocked_by: "K-1 B2.4 under the A-1 x A-4 interaction"}
   - {record: F-108, b2: [met, unresolved, unresolved, unresolved], verdict: unresolved, g2: leaves_G2, blocked_by: "batch BR condition; evidence-confidence item and parked-flag inconsistency carried to G3"}
-  - {record: F-114, b2: [unresolved, null, null, unresolved], verdict: unresolved, g2: parked, blocked_by: "Methodology CM-02/CM-69; incomplete second read"}
+  - {record: F-114, b2: [unresolved, met, met, unresolved], verdict: unresolved, g2: held_out, blocked_by: "empirical B1/B2.1 and B2.4 insufficiency; human adjudication closed; promotion not authorised"}
   - {record: F-118, b2: null, verdict: rejected, disposition: rejected_no_entity_retained, legs: 0, g2: leaves_G2, blocked_by: "batch BR condition. No longer the BR record"}
   - {record: F-121, b2: [met, met, met, met],               verdict: qualifies,  g2: leaves_G2, blocked_by: "batch BR condition"}
   - {record: F-128, b2: [met, met, met, met],               verdict: qualifies,  g2: leaves_G2, blocked_by: "batch BR condition"}
