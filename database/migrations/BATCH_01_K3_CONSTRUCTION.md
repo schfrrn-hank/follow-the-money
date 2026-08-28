@@ -106,6 +106,13 @@ later comparison uninterpretable: agreement could not be distinguished from cont
 measurement the blind re-encode exists to produce would be destroyed to save one record's work. Nothing else
 about `F-03` is open — it was reconciled and its single adjudication item was disposed of by A-6.
 
+**Post-review governance (P-14.2, 2026-08-28).** Product HQ subsequently designated the independently
+constructed clean PRE-BR artefact as the governed K-3 `F-03` encoding and required it to remain separate from
+the BR encoding, the comparison findings and any later canonical encoding. This does not alter this file's
+historical statement about why this particular integration session held `F-03` out. See
+`BATCH_01_POST_F03_GOVERNANCE.md` §2 for the four-state provenance register and the outstanding payload-location
+handoff; no `F-03` data is reconstructed here.
+
 **`F-10` and `F-73` — and a structural finding.** Both are held out because the open decision cannot be
 represented. The frozen schema has **no value meaning "adjudication pending"**: B2 condition states are
 `met` / `not_met` / `unresolved`, and `ATTRIBUTION_STATES` offers no such value either. Writing the record at

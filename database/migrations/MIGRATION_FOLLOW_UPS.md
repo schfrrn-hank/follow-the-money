@@ -13,6 +13,7 @@ STATUS: LIVING
 | FU-01 | Run the migration gate in CI | Database & Schema | no — explicitly not a Batch-1 blocker (Product HQ, 2026-08-26) | 2026-08-26 |
 | FU-02 | Enforce Payer-block **presence** on payer-eligible relationships | Database & Schema | no — recorded for later follow-up by Product HQ, 2026-08-27 (P-11 §1) | 2026-08-27 |
 | FU-03 | No controlled value means *"adjudication pending"* — an open item cannot be represented on a record | Database & Schema | no — but it forces records with open items out of an encoding entirely | 2026-08-27 |
+| FU-04 | Add an explicit Cross-Reader Consistency Review responsibility before final promotion / G3 for future calibration batches | Database & Schema | Batch 2 gate-design follow-up; no QA-protocol redesign in Batch 1 | 2026-08-28 |
 
 ---
 
@@ -92,3 +93,20 @@ touches what a qualification state means.
 
 **Related:** FU-02 (a coding requirement with no machine backstop) and the R12 gap noted under it. All three
 are the same family: the gate's silence is not agreement.
+
+---
+
+## FU-04 — Cross-Reader Consistency Review for future calibration batches
+
+**Authority:** P-14.6.
+
+**Requirement:** before final promotion / G3, future calibration batches require an explicit responsibility
+for reviewing reader-specific conventions and cross-record coding drift that per-record reconciliation may not
+reveal. Batch 2 is the first implementation follow-up.
+
+**Scope boundary:** this registration does not redesign the QA protocol, change Batch-1 encodings, or authorise
+G3. The later implementation must name the responsible role, inputs, recorded output and blocking effect before
+Batch 2 begins.
+
+**Done when:** the Batch-2 QA setup assigns the responsibility explicitly and records a reproducible review of
+systematic cross-reader conventions and cross-record drift before final promotion / G3.

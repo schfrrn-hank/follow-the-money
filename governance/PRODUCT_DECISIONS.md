@@ -446,3 +446,83 @@ canonical and is not described as canonical. The accurate term while it is in pr
 adjudicated encoding"*; once accepted through the gates it is *"the final Batch-1 adjudicated encoding
 accepted through the applicable gates"*. Producing it promotes nothing: promotion into `database/source/`
 remains a separate step behind G3.
+
+---
+
+## P-14 — Post-`F-03` Batch-1 governance and provenance
+
+**Status:** APPROVED
+
+**Date:** 2026-08-28
+
+**Decided by:** Product HQ (René Schäfer)
+
+**Applies to:** Batch 1; P-14.6 prospectively to future calibration batches, beginning with Batch 2
+
+**Implemented in:** `database/migrations/BATCH_01_POST_F03_GOVERNANCE.md`; source-manifest v1.2; `MIGRATION_FOLLOW_UPS.md`
+
+This decision registers governance and provenance only. It changes no substantive Batch-1 encoding,
+methodology, frozen model, Coding Manual or validator, and it authorises neither G3 nor promotion.
+
+### P-14.1 — QA §5 full re-review
+
+The material divergence on the `F-03` blind re-encode triggered the mandatory full Batch-1 re-review under
+QA §5. That full re-review is complete.
+
+### P-14.2 — `F-03` artefact separation and K-3 designation
+
+Four provenance states are distinct and must never be collapsed:
+
+1. **A — governed PRE-BR clean encoding**;
+2. **B — independent Blind Reader encoding**;
+3. **C — Blind Reader comparison / reproducibility findings**;
+4. **D — later post-review canonical encoding**.
+
+A, B and C are immutable historical artefacts. D does not yet exist. Product HQ designates the clean PRE-BR
+construction as the governed K-3 `F-03` encoding, without incorporating any Blind Reader finding. This
+designation does not make A canonical and does not create D. Exact repository provenance and the two
+payload-location gaps are recorded in `BATCH_01_POST_F03_GOVERNANCE.md` §2.
+
+### P-14.3 — No reduced-set G3
+
+There will be **no reduced-set G3** on the five currently unparked or easier records. G3 waits until the
+relevant blockers are resolved and the intended Batch-1 set is reviewable.
+
+### P-14.4 — Source-access manifest is a floor, not a ceiling
+
+The manifest is the minimum evidence set each reader must attempt. A reader may follow additional relevant
+evidence discovered through a documented evidence trail or legitimate bounded research. Every additional
+source records provenance and `found_via`, and is made reproducibly available to subsequent readers where
+technically possible.
+
+### P-14.5 — Archive fallback unavailable
+
+An inaccessible archive route is not an operational fallback. The current web-archive fallback is marked
+**unavailable** until a technically reachable route exists.
+
+### P-14.6 — Cross-Reader Consistency Review
+
+Future calibration batches require an explicit **Cross-Reader Consistency Review** before final promotion / G3.
+It identifies systematic reader-specific conventions and cross-record coding drift that per-record
+reconciliation may not reveal. This is a governance requirement and Batch-2 follow-up, not a redesign of the
+QA protocol in this decision.
+
+### P-14.7 — D1 ownership
+
+D1 (`nature_relationship: none` versus `unclear` under unresolved Nature qualification) is routed to
+Methodology. FR-1's observed convention is not encoded as a rule.
+
+### P-14.8 — K-1 and R12 remain jointly open
+
+K-1 remains open and is decided together with the R12 interpretation after Methodology clarification.
+`F-73`'s current G1 pass is not evidence for K-1: the full re-review established that R12 was skipped when
+`vehicle_entity` was null.
+
+### P-14.9 — K-2 remains open
+
+K-2 remains open for Product HQ.
+
+### P-14.10 — V1 architecture remains frozen
+
+The V1 architecture remains frozen. The completed Batch-1 full re-review found no empirical case requiring
+architectural redesign.

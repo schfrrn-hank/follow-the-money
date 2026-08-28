@@ -1,11 +1,11 @@
 # Batch 1 — Source-Access Manifest
 
 ```
-STATUS: APPROVED INPUT — v1.1
+STATUS: APPROVED INPUT — v1.2
 ```
 
-**Version:** v1.1, 2026-08-27 (v1.0, 2026-08-26)
-**Authority:** Product Decision **P-10**; Product HQ pre-start decision, 2026-08-26 (Database & Schema owns creation)
+**Version:** v1.2, 2026-08-28 (v1.1, 2026-08-27; v1.0, 2026-08-26)
+**Authority:** Product Decisions **P-10** and **P-14.4–P-14.5**; Product HQ pre-start decision, 2026-08-26 (Database & Schema owns creation)
 **Scope:** the ten approved Batch-1 records — `F-03`, `F-10`, `F-37`, `F-73`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`, `F-134`
 **Issued to:** FR-1, SR-1 and BR — **the same manifest, unchanged**
 **Governed by:** `V1_MIGRATION_QA_PROTOCOL.md` v1.2 → this manifest
@@ -31,6 +31,7 @@ A manifest that starts telling a reader what they will find is no longer an acce
 5. **The legacy register is not a source.** It is the immutable input whose claims are being tested. Neither is this manifest.
 6. **Prior pilot encodings are out of bounds.** `database/staging/v1_pilot_reencoded.yaml` and `database/staging/v1_pilot_selection.md` contain earlier encodings of seven Batch-1 records (`F-10`, `F-37`, `F-108`, `F-114`, `F-118`, `F-121`, `F-128`). FR, SR and BR do not open them for any Batch-1 record. They are prior readings, not evidence, and reading one ends the independence of the read that follows it.
 7. **This manifest is versioned.** If a Batch-1 source route is corrected during the batch, the correction is committed here so that FR, SR and BR remain on the same access basis, and the change is recorded in §4.
+8. **This manifest is a floor, not a ceiling.** It is the minimum evidence set a reader must attempt. Additional relevant evidence may be followed when discovered through a documented evidence trail or legitimate bounded research. The reader records provenance and `found_via` for every additional source and makes it reproducibly available to subsequent readers where technically possible.
 
 ---
 
@@ -51,7 +52,10 @@ Used only to describe how far a citation gets a reader toward an artefact.
 
 Every entry is additionally **`verified: no`** — see rule 1.2. Verification is FR-1's first act on the record, not a precondition of this file.
 
-**Standing fallback route**, available for any public web page and not repeated per row: a web-archive snapshot (`web.archive.org`) at or near the retrieval date recorded in the legacy entry. Where a citation records a retrieval date, that date is the snapshot target.
+**Archive route status: `unavailable`.** The previously stated standing `web.archive.org` fallback was not
+technically reachable in the observed reader environment and must not be represented as operational. It remains
+unavailable unless and until a technically reachable route is demonstrated and versioned here. A retrieval date may
+still identify a desired snapshot target; it does not make the route available.
 
 ---
 
@@ -194,6 +198,7 @@ Every entry is additionally **`verified: no`** — see rule 1.2. Verification is
 |---|---|---|
 | 2026-08-26 | v1.0 issued for Batch 1 | `6cd8592` |
 | 2026-08-27 | v1.1 — rule 6 no longer asserts that the mandatory blind re-encode record is among the pilot-encoded seven. The Batch-1 blind re-encode sample was changed to `F-03` under P-11, and the sentence would otherwise have told a blind re-encoder something false about its own record. **No source line, route, status, access limitation or claim-level limitation changed**; the ten records and their 29 source lines are untouched, so the evidentiary universe FR-1 and SR-1 worked from is identical to the one issued to BR. FR-1 and SR-1 read v1.0; the delta is access-neutral. | this commit |
+| 2026-08-28 | v1.2 — P-14.4 registers the manifest as a floor, not a ceiling, with provenance / `found_via` and reproducible handover for additional evidence; P-14.5 marks the current archive fallback unavailable. No source interpretation or encoding changed. | this commit |
 
 ---
 
