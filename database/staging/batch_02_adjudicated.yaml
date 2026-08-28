@@ -48,6 +48,45 @@ objects:
     qualification: unresolved
   legs:
   - {leg_id: F-01-L1, object_uid: F-01#fund, function: capital_in, from_entity: {identity: class_identified, entity_class: fund investors, class_basis: launched collective investment sub-fund}, to_entity: {entity_ref: EN-GS-BIODIVERSITY-FUND, identity: identified}, nature_relationship: unclear, realisation: realised, conditionality: none, capital_type: [equity], return_expectation: market, payer: {payer_state: unknown, basis: The Nature relationship of the financing leg cannot be resolved.}, evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - leg_id: F-01-L2
+    object_uid: F-01#fund
+    function: capital_deployment
+    from_entity: {entity_ref: EN-GS-BIODIVERSITY-FUND, identity: identified}
+    to_entity: {identity: class_identified, entity_class: eligible corporate bond issuers, class_basis: The prospectus establishes a portfolio of corporate bonds selected through labelled and unlabelled eligibility routes.}
+    nature_relationship: unclear
+    realisation: realised
+    conditionality: none
+    deployment_class: ordinary_return_seeking_deployment
+    evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus, linkage: explicit, statement: explicit_fact, confidence: high}]
+    uncertainty: The mixed portfolio does not support one Nature Relationship classification for every bond purchase; no continuity to issuer use of proceeds is inferred.
+  - leg_id: F-01-L3
+    object_uid: F-01#fund
+    function: revenue_in
+    from_entity: {identity: class_identified, entity_class: portfolio corporate bond issuers, class_basis: The fund holds corporate debt instruments whose issuers owe ordinary instrument payments.}
+    to_entity: {entity_ref: EN-GS-BIODIVERSITY-FUND, identity: identified}
+    nature_relationship: none
+    realisation: realised
+    conditionality: none
+    support_type: earned_revenue_or_payment
+    revenue_source: credit_service
+    instrument_form: corporate_bond_interest_and_principal
+    evidence: [{source_ref: Goldman Sachs Biodiversity Bond prospectus, linkage: explicit, statement: analyst_interpretation, confidence: medium}]
+    uncertainty: The live bond portfolio establishes ordinary credit-service economics, but transaction-level coupon and principal receipts are not evidenced.
+  - leg_id: F-01-L4
+    object_uid: F-01#fund
+    function: capital_return
+    from_entity: {entity_ref: EN-GS-BIODIVERSITY-FUND, identity: identified}
+    to_entity: {identity: class_identified, entity_class: fund investors, class_basis: The product documents identify holders of sub-fund shares and redemption or distribution mechanics.}
+    nature_relationship: none
+    realisation: realised
+    conditionality: none
+    investor_return_form: fund_distribution
+    evidence: [{source_ref: Goldman Sachs Biodiversity Bond KID and factsheet, linkage: explicit, statement: explicit_fact, confidence: high}]
+    uncertainty: Investor value return through redemption, NAV or distribution is established; principal and positive return are not separately quantified.
+  economic_support: [{support_id: F-01-ES1, legs: [F-01-L3], support_type: earned_revenue_or_payment, revenue_source: credit_service}]
+  investor_return:
+  - {form: fund_distribution, legs: [F-01-L4], attribution: {state: supported_by_general_vehicle_economics, link_basis: instrument_mechanics, engines: [credit_service], engine_support_legs: [F-01-L3], basis: Investor return is supported by pooled bond-portfolio economics; no specific Nature engine or payment-to-return link is established., confidence: medium}}
+  lifecycle: {launch: realised, capital: realised, deployment: realised, payments: unresolved, investor_return: realised}
   derived: {qualifying_payment_state: unresolved, mixed_economics: false}
 
 - object_uid: F-02#fund
@@ -66,6 +105,7 @@ objects:
     qualification: unresolved
   legs:
   - {leg_id: F-02-L1, object_uid: F-02#fund, function: capital_in, from_entity: {identity: class_identified, entity_class: institutional investors and family offices, class_basis: Eurazeo identifies the investor classes at first close}, to_entity: {entity_ref: EN-EPBF, identity: identified}, nature_relationship: none, realisation: realised, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 300000000, currency: EUR, economic_type: capital_raised, basis: first close, period: '2025-03-03'}, evidence: [{source_ref: Eurazeo newsroom release 2025-03-03, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - {leg_id: F-02-L2, object_uid: F-02#fund, function: capital_deployment, from_entity: {entity_ref: EN-EPBF, identity: identified}, to_entity: {identity: class_identified, entity_class: environmental-solution portfolio companies, class_basis: Eurazeo describes the fund as investing in and scaling companies addressing planetary boundaries}, nature_relationship: none, realisation: continuing, conditionality: none, deployment_class: ordinary_return_seeking_deployment, evidence: [{source_ref: Eurazeo newsroom release 2025-03-03, linkage: explicit, statement: explicit_fact, confidence: high}]}
   derived: {qualifying_payment_state: unresolved, mixed_economics: false}
 
 - object_uid: F-04#mslf2
@@ -97,6 +137,7 @@ objects:
     evidence: [{source_ref: GCF FP263 project page and Mirova 2025 coalition release, linkage: explicit, statement: explicit_fact, confidence: high}]
   legs:
   - {leg_id: F-04-L1, object_uid: F-04#mslf2, function: capital_in, from_entity: {entity_ref: EN-GCF, identity: identified}, to_entity: {entity_ref: EN-MSLF2, identity: identified}, nature_relationship: unclear, realisation: realised, conditionality: none, capital_type: [equity, grant], return_expectation: unresolved, amount: {value: 86625086.63, currency: USD, economic_type: capital_committed, basis: GCF equity plus grant, period: approved 2025; effective 2026}, payer: {payer_state: unknown, basis: Nature relationship of the financing leg is unresolved.}, evidence: [{source_ref: GCF FP263 project page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - {leg_id: F-04-L2, object_uid: F-04#mslf2, function: capital_deployment, from_entity: {entity_ref: EN-MSLF2, identity: identified}, to_entity: {identity: class_identified, entity_class: eligible sustainable-land investments, class_basis: Governed GCF and Mirova evidence restricts MSLF2 financing to regenerative agriculture, agroforestry and sustainable forestry}, nature_relationship: existence, independent_evidence_basis: The governed evidence expressly establishes the bounded MSLF2 sustainable-land financing allocation., realisation: continuing, conditionality: none, deployment_class: ordinary_return_seeking_deployment, evidence: [{source_ref: GCF FP263 project page and Mirova 2025 coalition release, linkage: explicit, statement: explicit_fact, confidence: high}]}
   derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: the designated allocation is evidenced at the MSLF2 vehicle boundary, mixed_economics: false}
 
 - object_uid: F-05#gaia
@@ -115,6 +156,7 @@ objects:
     qualification: unresolved
   legs:
   - {leg_id: F-05-L1, object_uid: F-05#gaia, function: capital_in, from_entity: {entity_ref: EN-NWF, identity: identified}, to_entity: {entity_ref: EN-GAIA, identity: identified}, nature_relationship: none, realisation: contracted, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 50000000, currency: GBP, economic_type: capital_committed, basis: match-funding commitment, period: '2024-03-20'}, evidence: [{source_ref: National Wealth Fund release 2024-03-20, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - {leg_id: F-05-L2, object_uid: F-05#gaia, function: capital_deployment, from_entity: {entity_ref: EN-GAIA, identity: identified}, to_entity: {identity: class_identified, entity_class: bioscience and environmental-science portfolio companies, class_basis: The NWF release describes venture investment in businesses commercialising bioscience and environmental science}, nature_relationship: none, realisation: contracted, conditionality: none, deployment_class: ordinary_return_seeking_deployment, evidence: [{source_ref: National Wealth Fund release 2024-03-20, linkage: explicit, statement: explicit_fact, confidence: high}], uncertainty: The commitment and intended deployment class are established; specific completed portfolio investments are not established by the governed pointer.}
   derived: {qualifying_payment_state: unresolved, mixed_economics: false}
 
 - object_uid: F-07#solutions
@@ -145,6 +187,18 @@ objects:
     revenue_source: biodiversity_payment
     payer: {payer_state: class_identified, payer_class: companies with RSPO compensation obligations or corporate conservation commitments, class_basis: Lestari and RSPO materials, payment_object: biodiversity_outcome, payment_driver: obligation, payer_benefit: obligation_discharge, payer_benefit_basis: the evidence supports remediation or compensation-obligation discharge; no broader commercial benefit is inferred, binding_instrument: scheme_rule, payer_stopping_rule: companies are the first actors whose resources are diminished, time_basis: [{phase: operating period, effective_from: null, relationship_state: continuing, payer_state: class_identified}]}
     evidence: [{source_ref: Lestari Capital About page and conservation-finance case study, linkage: explicit, statement: explicit_fact, confidence: high}]
+  - leg_id: F-07-L2
+    object_uid: F-07#solutions
+    function: capital_deployment
+    from_entity: {entity_ref: EN-LESTARI-SOLUTIONS, identity: identified}
+    to_entity: {identity: class_identified, entity_class: contracted conservation projects, class_basis: Lestari describes performance-based long-term conservation contracts funded through the vehicle}
+    nature_relationship: existence
+    independent_evidence_basis: Published process evidence states that collected corporate payments fund verified conservation projects under long-term performance-based contracts.
+    realisation: continuing
+    conditionality: performance
+    deployment_class: downstream_movement_of_identified_nature_payment
+    payer: {payer_state: not_applicable, upstream_payer_leg: F-07-L1, basis: Downstream movement of the Nature payment identified at F-07-L1; the corporate Payer is counted once at entry.}
+    evidence: [{source_ref: Lestari Capital About page and conservation-finance case study, linkage: explicit, statement: explicit_fact, confidence: high}]
   economic_support: [{support_id: F-07-ES1, legs: [F-07-L1], support_type: earned_revenue_or_payment, revenue_source: biodiversity_payment}]
   derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: continuing corporate conservation payments are described, mixed_economics: false}
 
@@ -165,6 +219,7 @@ objects:
     qualification: unresolved
   legs:
   - {leg_id: F-08-L1, object_uid: F-08#strategy, function: capital_in, from_entity: {identity: class_identified, entity_class: fund investors, class_basis: collective investment product documentation}, to_entity: {entity_ref: EN-LO-NATCAP, identity: identified}, nature_relationship: none, realisation: realised, conditionality: none, capital_type: [equity], return_expectation: market, evidence: [{source_ref: Lombard Odier Circular Economy product page, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - {leg_id: F-08-L2, object_uid: F-08#strategy, function: capital_deployment, from_entity: {entity_ref: EN-LO-NATCAP, identity: identified}, to_entity: {identity: class_identified, entity_class: listed circular-economy and bioeconomy companies, class_basis: The product page establishes a listed-equity investment strategy in companies benefiting from circularity and the bioeconomy}, nature_relationship: none, realisation: realised, conditionality: none, deployment_class: ordinary_return_seeking_deployment, evidence: [{source_ref: Lombard Odier Circular Economy product page, linkage: explicit, statement: explicit_fact, confidence: high}], uncertainty: The exact legal vehicle remains unresolved; no look-through to portfolio-company revenues is inferred.}
   derived: {qualifying_payment_state: unresolved, mixed_economics: false}
 
 - object_uid: F-09#restore-2021
@@ -185,6 +240,7 @@ objects:
   designated_allocation: {allocation_id: F-09-2021-ALLOC-1, object_uid: F-09#restore-2021, basis: The 2021 phase is dedicated to forestry, restoration and carbon-removal investments., what_is_allocated: up to USD 200 million committed to the 2021 phase, nature_object: forestry, ecosystem restoration and carbon removal, allocation_boundary: {narrower_financing_boundary: not_identifiable, boundary_test_basis: The 2021 phase is the narrowest financing boundary evidenced; its projects are assets and activities rather than separate financing structures., qualifying_level: parent_vehicle, vehicle_level_attribution_prohibited: true, bounded_scope_note: This allocation applies only to the 2021 phase and is not evidence for the 2023 phase or a combined USD 400 million Object.}, evidence: [{source_ref: Apple Newsroom 2021-04 and 2024 update, linkage: explicit, statement: explicit_fact, confidence: high}]}
   legs:
   - {leg_id: F-09-2021-L1, object_uid: F-09#restore-2021, function: capital_in, from_entity: {entity_ref: EN-APPLE, identity: identified}, to_entity: {entity_ref: EN-APPLE-RESTORE-2021, identity: identified}, nature_relationship: existence, independent_evidence_basis: Apple expressly describes a phase-specific commitment for restoration and carbon-removal investments., realisation: contracted, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 200000000, currency: USD, economic_type: capital_committed, basis: up-to commitment to the 2021 phase, period: '2021'}, evidence: [{source_ref: Apple Newsroom 2021-04, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - {leg_id: F-09-2021-L2, object_uid: F-09#restore-2021, function: capital_deployment, from_entity: {entity_ref: EN-APPLE-RESTORE-2021, identity: identified}, to_entity: {identity: class_identified, entity_class: phase-specific forestry and restoration projects, class_basis: Apple identifies investments and projects within the separately bounded 2021 phase}, nature_relationship: existence, independent_evidence_basis: Apple primary materials identify actual phase-specific forestry and restoration investments independently of qualification., realisation: realised, conditionality: none, deployment_class: ordinary_return_seeking_deployment, evidence: [{source_ref: Apple Newsroom 2021-04 and 2024 update, linkage: explicit, statement: explicit_fact, confidence: high}]}
   derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: phase-specific restoration investments are evidenced, mixed_economics: false}
 
 - object_uid: F-09#restore-2023
@@ -205,6 +261,7 @@ objects:
   designated_allocation: {allocation_id: F-09-2023-ALLOC-1, object_uid: F-09#restore-2023, basis: The 2023 phase is dedicated to forestry, restoration and carbon-removal investments., what_is_allocated: up to USD 200 million committed to the 2023 phase, nature_object: forestry, ecosystem restoration and carbon removal, allocation_boundary: {narrower_financing_boundary: not_identifiable, boundary_test_basis: The 2023 phase is the narrowest financing boundary evidenced; its projects are assets and activities rather than separate financing structures., qualifying_level: parent_vehicle, vehicle_level_attribution_prohibited: true, bounded_scope_note: This allocation applies only to the 2023 phase and is not evidence for the 2021 phase or a combined USD 400 million Object.}, evidence: [{source_ref: Apple Newsroom 2023-04-11 and 2024 update, linkage: explicit, statement: explicit_fact, confidence: high}]}
   legs:
   - {leg_id: F-09-2023-L1, object_uid: F-09#restore-2023, function: capital_in, from_entity: {entity_ref: EN-APPLE, identity: identified}, to_entity: {entity_ref: EN-APPLE-RESTORE-2023, identity: identified}, nature_relationship: existence, independent_evidence_basis: Apple expressly describes a phase-specific commitment for restoration and carbon-removal investments., realisation: contracted, conditionality: none, capital_type: [equity], return_expectation: market, amount: {value: 200000000, currency: USD, economic_type: capital_committed, basis: up-to commitment to the 2023 phase, period: '2023'}, evidence: [{source_ref: Apple Newsroom 2023-04-11, linkage: explicit, statement: explicit_fact, confidence: high}]}
+  - {leg_id: F-09-2023-L2, object_uid: F-09#restore-2023, function: capital_deployment, from_entity: {entity_ref: EN-APPLE-RESTORE-2023, identity: identified}, to_entity: {identity: class_identified, entity_class: phase-specific forestry and restoration projects, class_basis: Apple identifies portfolio investments within the separately bounded 2023 phase}, nature_relationship: existence, independent_evidence_basis: Apple primary materials identify phase-specific restoration and carbon-removal investments independently of qualification., realisation: continuing, conditionality: none, deployment_class: ordinary_return_seeking_deployment, evidence: [{source_ref: Apple Newsroom 2023-04-11 and 2024 update, linkage: explicit, statement: explicit_fact, confidence: high}], uncertainty: No payment-to-return attribution or continuous chain to carbon-credit delivery is inferred.}
   derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: phase-specific restoration investments are evidenced, mixed_economics: false}
 
 - object_uid: F-11#wcb
@@ -329,6 +386,18 @@ objects:
     conditionality: none
     support_type: philanthropic_grant
     payer: {payer_state: class_identified, payer_class: participating corporate donors, class_basis: Klarna and other companies are described as contributors, payment_object: biodiversity_outcome, payment_driver: mandate_to_spend, payer_benefit: none_identified, binding_instrument: internal_policy, payer_stopping_rule: contributing companies are the first actors whose resources are diminished, time_basis: [{phase: programme operation, effective_from: '2021', relationship_state: continuing, payer_state: class_identified}]}
+    evidence: [{source_ref: Milkywire Nature Transformation Fund pages, linkage: explicit, statement: explicit_fact, confidence: high}]
+  - leg_id: F-14-L2
+    object_uid: F-14#ntf
+    function: capital_deployment
+    from_entity: {entity_ref: EN-MILKYWIRE-NTF, identity: identified}
+    to_entity: {identity: class_identified, entity_class: curated biodiversity and ecosystem-restoration projects, class_basis: Milkywire describes the fund as curating and channelling corporate donations to a portfolio of nature projects}
+    nature_relationship: existence
+    independent_evidence_basis: Milkywire expressly states that fund contributions are channelled to projects protecting biodiversity and restoring ecosystems.
+    realisation: continuing
+    conditionality: none
+    deployment_class: downstream_movement_of_identified_nature_payment
+    payer: {payer_state: not_applicable, upstream_payer_leg: F-14-L1, basis: Downstream movement of the Nature payment identified at F-14-L1; the corporate donor Payer is counted once at entry.}
     evidence: [{source_ref: Milkywire Nature Transformation Fund pages, linkage: explicit, statement: explicit_fact, confidence: high}]
   economic_support: [{support_id: F-14-ES1, legs: [F-14-L1], support_type: philanthropic_grant}]
   derived: {qualifying_payment_state: operating, qualifying_payment_state_basis: donations across multiple years are reported, mixed_economics: false}
