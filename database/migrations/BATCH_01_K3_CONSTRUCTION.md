@@ -110,8 +110,10 @@ about `F-03` is open — it was reconciled and its single adjudication item was 
 constructed clean PRE-BR artefact as the governed K-3 `F-03` encoding and required it to remain separate from
 the BR encoding, the comparison findings and any later canonical encoding. This does not alter this file's
 historical statement about why this particular integration session held `F-03` out. See
-`BATCH_01_POST_F03_GOVERNANCE.md` §2 for the four-state provenance register and the outstanding payload-location
-handoff; no `F-03` data is reconstructed here.
+`BATCH_01_POST_F03_GOVERNANCE.md` §2 for the four-state provenance register and payload-location status. A's
+unchanged external artefacts were later archived by an explicitly labelled archival-registration
+commit; C's original durable payload remains unavailable and was not reconstructed. No `F-03` data is reconstructed
+here.
 
 **`F-10` and `F-73` — and a structural finding.** Both are held out because the open decision cannot be
 represented. The frozen schema has **no value meaning "adjudication pending"**: B2 condition states are

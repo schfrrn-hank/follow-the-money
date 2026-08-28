@@ -481,7 +481,11 @@ Four provenance states are distinct and must never be collapsed:
 A, B and C are immutable historical artefacts. D does not yet exist. Product HQ designates the clean PRE-BR
 construction as the governed K-3 `F-03` encoding, without incorporating any Blind Reader finding. This
 designation does not make A canonical and does not create D. Exact repository provenance and the two
-payload-location gaps are recorded in `BATCH_01_POST_F03_GOVERNANCE.md` §2.
+historical payload-location findings are recorded in `BATCH_01_POST_F03_GOVERNANCE.md` §2.
+
+Subsequent provenance registration verified A's external YAML against its reported checksum prefix and archived
+byte-identical copies of the YAML and construction log in archival-registration commit `7b6ae9f`. That commit is
+not their historical creation commit. No original durable payload for C was located; C was not reconstructed.
 
 ### P-14.3 — No reduced-set G3
 
