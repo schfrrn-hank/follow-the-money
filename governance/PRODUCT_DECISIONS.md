@@ -414,6 +414,19 @@ For a Vehicle, `b2_4: met` with `vehicle_entity: null` is not a coherent final V
 
 P-13 is unchanged. The qualifying relationship must independently satisfy the Leg-level Nature Relationship semantics.
 
+### P-16 Batch-1 operational registration
+
+**Status:** APPLIED by Database & Schema on 2026-08-28.
+
+**Operational record:** `database/migrations/BATCH_01_P16_OPERATIONAL_ADJUDICATION.md`.
+
+PH-K1 is the authoritative operational R12/B2.4 rule for Batch 1 without reinterpretation or broadening.
+Its cumulative entity-match and separately evidenced directional-participation requirements were applied to
+all ten records using existing Batch-1 evidence only. `F-73` changed from `b2_4: met` / `qualifies` to
+`b2_4: unresolved` / `qualification: unresolved`; F-03 post-review provenance state D was created without
+modifying A or B or reconstructing C. Validator alignment is specified but not implemented. K-2 and G3 remain
+open and untouched.
+
 ## P-12 — Batch-1 `F-03` blind re-encode stands; prospective Blind Reader isolation requirements
 
 **Status:** APPROVED

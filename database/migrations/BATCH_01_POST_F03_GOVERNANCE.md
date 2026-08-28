@@ -1,7 +1,7 @@
 # Batch 1 — post-`F-03` governance and provenance register
 
 ```
-STATUS: GOVERNED; G3 BLOCKED
+STATUS: GOVERNED; P-16 APPLIED; G3 BLOCKED
 ```
 
 **Authority:** Product Decision P-14 (2026-08-28)
@@ -34,7 +34,7 @@ STATUS: GOVERNED; G3 BLOCKED
 | **A** | governed PRE-BR clean encoding; the K-3 `F-03` encoding; contains no BR findings | Historically created outside Git at `/Users/rs/CLEAN_F03_PRE_BR_BUNDLE/F03_ADJUDICATED_ENCODING_CLEAN.yaml`, MD5 `bffc0a157413b82eda722886ad569fb9`; unchanged archival copy at `database/migrations/archive/f03/pre_br/F03_ADJUDICATED_ENCODING_CLEAN.yaml`, archival-registration commit `7b6ae9fef70401434107e6964e6e5740cf9d32ab` | **immutable; governed; byte-verified and archived without modification** |
 | **B** | independent Blind Reader encoding | branch `migration/batch-01-br-f03`, commit `42052c166cee0be110060dc9febfd679beb862c0`; `database/staging/batch_01_br_f03.yaml`; execution log `database/migrations/BATCH_01_BR_LOG.md` | **immutable historical artefact; present** |
 | **C** | BR comparison / reproducibility findings | Performed by a non-BR integration party on 2026-08-28. Repository refs, external/project files and the Product-HQ project attachments were searched. The contemporaneous return survives in Product-HQ conversation history and the later full re-review references it, but no original durable comparison payload was located. The similarly named attached gate return predates and explicitly stops before comparison, so it is not C | **historical payload unavailable as a durable artefact; not reconstructed** |
-| **D** | later post-review canonical encoding | no file, blob or commit | **does not exist** |
+| **D** | post-review canonical adjudication state under P-16; staging, not promoted | `database/staging/batch_01_f03_post_review_canonical_d.yaml` | **created 2026-08-28; qualification unresolved** |
 
 The integration artefact at `7560383:database/staging/batch_01_adjudicated.yaml` is not A, C or D: it holds
 `F-03` out because that integration session had seen B. P-14.2 supersedes the earlier open designation question
@@ -68,18 +68,22 @@ commit only; it is not and must never be cited as either artefact's historical c
 ## 3. G3 blocker state
 
 G3 is **not authorised** and was not run. P-14.3 forbids the previously contemplated reduced-set route.
-The blocking state after this registration is:
+P-16 / PH-K1 has since been applied operationally through
+`database/migrations/BATCH_01_P16_OPERATIONAL_ADJUDICATION.md`. K-1 is therefore closed: `F-73` is
+`b2_4: unresolved` with derived qualification `unresolved`. K-2 remains open. State D now exists in staging,
+but its existence is not promotion and does not remove the remaining G3 blockers.
+The remaining blocking state after P-16 operational application is:
 
-- C's original durable historical payload remains unavailable; Product HQ must decide separately whether to
-  authorise a new, explicitly retrospective comparison record;
-- K-1 remains open jointly with R12, after Methodology clarification;
 - K-2 remains open for Product HQ;
-- D1 is with Methodology and is not resolved by adopting FR-1's convention;
-- the intended Batch-1 set is not yet reviewable, including the pre-existing parked/incomplete-record blockers
-  recorded at `7560383`;
-- no post-review canonical encoding (state D) exists.
+- `F-114` still requires a completed second read after P-15 application;
+- the intended full Batch-1 adjudicated encoding must be constructed from the now-authoritative decisions;
+- the P-16 validator specification must be implemented and its regression suite passed;
+- the remaining cross-record/G3 items recorded in the K-3 construction log must be closed;
+- state D exists in staging but has not been promoted or passed G3.
 
-The completed QA §5 full re-review closes the re-review action; it does not close these gates and is not G3.
+The missing durable C payload is a closed historical provenance fact, not an instruction to reconstruct C and
+not a validator-implementation blocker. The completed QA §5 full re-review closes the re-review action; it does
+not close the remaining gates and is not G3.
 
 ## 4. Remaining provenance gap
 
