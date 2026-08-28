@@ -37,4 +37,19 @@ Derived Explorer Dataset
 
 ## Migration boundary
 
-No legacy Obsidian database has been imported, transformed, or modified by this setup. When an exact legacy source becomes available, place its unchanged snapshot in `database/legacy/`. Treat that snapshot as immutable migration input and history, not as canonical data. A future migration should be designed, reviewed, and executed separately, with source snapshots and audit evidence preserved; approved migrated YAML belongs in `database/source/`.
+Two legacy sources are imported as immutable snapshots in `database/legacy/` and neither has been transformed or modified in place: `nature_funds_register.yaml.md` (134 records) and `enabler_markets_register.yaml.md` (23 records, imported under P-08). They are migration input and history, never canonical data. See `database/legacy/README.md` for their terms.
+
+`database/source/` is still empty. **No record has been migrated.** Approved migrated YAML belongs there and arrives only through the process below.
+
+## Current state of the V1 migration
+
+| Artefact | Where | Status |
+|---|---|---|
+| Minimum V1 Model | `schema/MINIMUM_V1_MODEL_v1.0.md` | **FROZEN v1.0** (P-06) |
+| V1 Coding Manual | `schema/V1_CODING_MANUAL_v1.0.md` | **FROZEN v1.0** (P-06) |
+| Migration gate | `schema/v1_migration_gate.py` | **MANDATORY** — no record enters canonical data without a clean run |
+| QA protocol | `migrations/V1_MIGRATION_QA_PROTOCOL.md` | mandatory |
+| Migration plan | `migrations/V1_MIGRATION_PLAN.md` | v1.0 |
+| Pilot data | `staging/v1_pilot_reencoded.yaml` | **NON-CANONICAL, DO NOT PUBLISH** — a deliberately adversarial 16-record selection; no corpus count may be inferred from it |
+
+Everything in `audits/` prefixed `v1_pilot_` is a dated record of a pilot iteration, not a current specification.

@@ -1,0 +1,338 @@
+# Batch 1 — adjudication outcome register
+# STATUS: ADJUDICATION ARTEFACT — non-canonical. NOT a staging encoding: it holds no Objects and must not be
+#         passed to v1_migration_gate.py, which would report a meaningless clean pass on a file with zero records.
+#         CONTAINS RECORD-LEVEL DISPOSITIONS — a prohibited input for the blind re-encoder (QA v1.2 §9).
+# Every entry records the decision, the reading adopted, the reading NOT adopted, and what changed on which record.
+# QA §1: a decision that leaves no trace of the alternative is not adjudication.
+
+register:
+  batch_id: batch-01
+  role: "Database & Schema — adjudication application"
+  date: 2026-08-27
+  base_commit: 6d56d33
+  br_basis_branch: migration/batch-01-br-basis
+  inputs:
+    pre_start: {branch: data/v1-minimum-model, commit: 6cd8592}
+    fr1: {branch: migration/batch-01-fr1, commit: 212c80d}
+    sr1: {branch: migration/batch-01-sr1, commit: 9d8ea51}
+    reconciliation: {branch: migration/batch-01-reconciliation, commit: 6d56d33}
+  adjudicator: "Rene Schaefer (Product HQ)"
+  adjudication_date: 2026-08-27
+  denominator: "the ten Batch-1 records. No corpus-level or prevalence claim is made."
+  agreement_is_not_verification: true
+  adjudication_is_not_verification: true
+  records_promoted: 0
+
+adjudications:
+
+  - id: A-1
+    register_ref: MD-1
+    packet_ref: "DECISION 1"
+    title: "Manager is not the entity of the financial structure"
+    decision: OPTION_B
+    p10_categories: [1, 2, 4]
+    g2_areas: [1, 6, 14]
+    reading_adopted: FR-1
+    reading_not_adopted: >-
+      SR-1: "BTG Pactual TIG" in the offtake announcements identifies the fund itself, making it the Object's own
+      entity (vehicle_entity EN-BTG-TIG) and the direct counterparty on both offtake Legs; b2_4 met.
+    decision_text: >-
+      A manager entity must not be substituted for the entity of a financial structure unless the evidence
+      establishes that relationship. Where the financial structure is identifiable but the relevant vehicle/entity
+      cannot be established, preserve the entity relationship as unresolved. Do not infer that a manager is the
+      contractual/payment recipient of the fund or strategy merely because it manages it.
+    applied:
+      F-37:
+        decisive: true
+        effect: "vehicle_entity unestablished; b2_4 unresolved; B2 vector met/met/met/unresolved; derived verdict unresolved (R1)"
+        expressly_not_disturbed: "the Microsoft and Meta Payer identifications — A-1 governs the receiving-side entity, not the payer side"
+      F-134:
+        effect: "SR-1's vehicle_entity EN-SIENNA-IM and its routing of both Legs to that entity are not adopted; endpoints stay unknown"
+        note: "record remains parked on CM-28a; no verdict derived"
+      F-73:
+        effect: "interacts with A-4; see open_points K-1"
+
+  - id: A-2
+    register_ref: MD-2
+    packet_ref: "DECISION 2"
+    title: "Linked instruments — Nature payment is not the investor return"
+    decision: {F-121: OPTION_A, F-10: OPTION_C}
+    p10_categories: [1, 3, 5, 6]
+    g2_areas: [2, 3, 4, 5, 10]
+    reading_adopted: FR-1
+    reading_not_adopted: >-
+      SR-1: the CRU-linked variable coupon to investors carries B2.3; the disbursement to the developer is a
+      downstream movement of an identified Nature payment with payer not_applicable and no revenue_in Leg
+      (F-10); the mecenat contribution is capital_in / unclear, leaving the ORE contractual term as the only
+      Nature link (F-121).
+    general_principle: >-
+      Nature-related revenue/payment is not the investor return. Multiple materially relevant Money Legs may
+      coexist where separately evidenced.
+    applied:
+      F-121:
+        decisive: true
+        effect: >-
+          The mecenat contribution is the Nature payment (revenue_in / existence), not capital_in / unclear.
+          b2_3 met, b2_4 met; B2 vector met/met/met/met; derived verdict qualifies. R11 never engages, so the
+          CM-09/R11 disposition is moot on this record.
+      F-10:
+        effect: >-
+          Both relationships are modelled as separate relationships and neither is collapsed into the other: the
+          outbound payment for the Nature outcome and the investor-facing linked coupon. The CRU receipt is a
+          revenue relationship of the Object. B2 vector met/met/met/met; derived verdict qualifies.
+        not_settled_by_this_decision:
+          item: "investor-return attribution state on the variable coupon"
+          fr1: "attributable_to_specific_engine / instrument_mechanics"
+          sr1: "unresolved / not_established"
+          reason: >-
+            OPTION C decides how many relationships are modelled, not the attribution state of one of them.
+            P-10 material category 7; QA area 10; CM-52 records this field as the pilot's worst failure mode.
+          escalated_as: K-2
+
+  - id: A-3
+    register_ref: MD-3
+    packet_ref: "DECISION 3"
+    title: "Payer state is mandatory on payer-eligible relationships"
+    decision: OPTION_A
+    p10_categories: [4]
+    g2_areas: [6]
+    reading_adopted: FR-1
+    reading_not_adopted: >-
+      SR-1: a Payer block appears only where the model forces one — 4 of 16 eligible Legs, no identified or
+      class_identified Nature Payer anywhere in the batch.
+    decision_text: >-
+      Every payer-eligible relationship carries an explicit Payer state. This does NOT require an identified
+      Payer: identified, class identified, unknown/unresolved and not applicable are all valid epistemic
+      outcomes as permitted by the frozen model/manual. Absence of a Payer block must not ambiguously mean
+      either "not investigated" or "unknown". Unknown is a valid research result. Do not invent a Payer.
+    applied_to: [F-10, F-37, F-73, F-121, F-128]
+    scope_note: >-
+      A decision about recording, not about whether any particular identification is correct. The F-10 and
+      F-121 identifications were additionally conditioned on A-2 and F-73's on A-4; all three resolved toward
+      FR-1's reading.
+    consequence:
+      sr1_nonconformance: >-
+        SR-1's encoding does not satisfy A-3 — twelve payer-eligible Legs carry no block. A reader's output is
+        not edited retroactively, so this is not repaired; it means SR-1's file cannot serve as the batch's
+        encoding of record without rework. See K-3.
+      enforcement_gap: "recorded as MIGRATION_FOLLOW_UPS.md FU-02; not patched in flight; not a blocker"
+
+  - id: A-4
+    register_ref: MD-4
+    packet_ref: "DECISION 4"
+    title: "Financial object is not required to be a legal entity"
+    decision: OPTION_A
+    p10_categories: [1, 2]
+    g2_areas: [1, 14]
+    reading_adopted: FR-1
+    reading_not_adopted: >-
+      SR-1: without an identified issuing structure separate from the sovereign, b2_1 stays unresolved and the
+      record does not enter the Object population; object_class unresolved.
+    decision_text: >-
+      An identifiable financial structure may qualify as an Object even when it is not itself a separate legal
+      entity. The financial structure may be treated as the Object if sufficiently evidenced and identifiable;
+      Gabon may remain the issuer; an unidentified or unevidenced separate vehicle/SPV remains unresolved. Do
+      not require Financial Object and Legal Entity to be the same thing, and do not invent a vehicle.
+    applied:
+      F-73:
+        effect: "b2_1 met; object_class vehicle; the unnamed issuing vehicle recorded as an unresolved item under CM-07, not filled in"
+        recorded_alongside: >-
+          SR-1 did not recover the Bank of America release where the structuring detail lives; the disagreement
+          was partly a source-access difference (reconciliation Decision D), not only a difference of reading.
+
+  - id: A-5
+    register_ref: MD-5
+    packet_ref: "DECISION 5"
+    title: "Operating-company capital is not fund capital"
+    decision: OPTION_A
+    p10_categories: [2, 4, 8]
+    g2_areas: [2, 9, 14]
+    reading_adopted: FR-1
+    reading_not_adopted: >-
+      SR-1: a GBP 25m capital_in Leg from EN-WY-PENSION to EN-REBALANCE-EARTH treated as capital committed to
+      the fund.
+    decision_text: >-
+      Do not attribute the GBP 25m to RE(Darwin) unless evidence establishes that it is capital committed to
+      that financial structure. Evidence of an investment or shareholding in the operating company or manager
+      does not establish a capital commitment to the structure it manages.
+    applied:
+      F-108:
+        effect: >-
+          The GBP 25m is not recorded as capital into the Object. B2 vector unchanged on both reads —
+          met/unresolved/unresolved/unresolved; derived verdict unresolved. The adjudication changes nothing in
+          the verdict and everything in what the record shows.
+        not_disposed_of_here:
+          item: "SR-1's beneficiary revenue_in Leg, record_level_only / analyst_interpretation / low, while SR-1 states no contract evidences it"
+          routed_to: G3
+          reason: "evidence linkage and confidence, routed to G3 by the reconciliation rather than to the adjudicator"
+
+  - id: A-6
+    register_ref: MD-6
+    packet_ref: "DECISION 6"
+    title: "Conflicting figures stay unresolved; targets stay targets"
+    decision: OPTION_A
+    p10_categories: [8, 11]
+    g2_areas: [9]
+    reading_adopted: FR-1
+    reading_not_adopted: >-
+      SR-1: EUR 6,000,000 recorded for F-03 with the tension noted; EUR 40,000,000 — the ten-year fundraising
+      target — recorded for F-121 as contracted capital.
+    decision_text: >-
+      Where authoritative sources report conflicting figures and the conflict cannot be resolved by the approved
+      evidence rules, the canonical amount remains null/unresolved and the conflicting evidence is preserved. Do
+      not silently select one figure. A prospective, target, ambition or future fundraising amount must not be
+      promoted into contracted, raised or deployed capital; where supported by the schema it may remain
+      represented in its actual semantic state.
+    applied:
+      F-03:
+        effect: >-
+          Facility size stays null/unresolved; both EIB-published figures preserved in the basis as conflicting
+          evidence; the reconciliation stays a named unresolved item (CM-81). B2 vector unchanged and identical
+          on both reads — met/met/unresolved/unresolved; derived verdict unresolved.
+      F-121:
+        effect: >-
+          The ten-year fundraising target is not contracted capital (CM-79). The amount reported as actually
+          collected in 2023 stands as the realised figure; the target may be represented in its own semantic
+          state where the schema supports it, and nowhere else.
+
+deferred_unchanged:
+  - id: MD-7
+    records: [F-114]
+    status: parked_adjudication_deferred
+    routed_to: Methodology
+    question: "CM-02 / CM-69 — is ProFloresta+ a Mechanism, are the winning suppliers the Objects, or is there no Object?"
+    unchanged_by: "all six adjudications, the CM-09/R11 disposition and the BR replacement"
+    additional_finding: >-
+      SR-1 declared two of three revenue Legs "not fully drafted in this SR-1 pass". F-114 has not had a
+      complete second read. If Methodology unparks it, the record needs a completed G2, not only an
+      adjudication of MD-7.
+  - id: MD-8
+    records: [F-134]
+    status: parked_adjudication_deferred
+    routed_to: Methodology
+    question: "CM-28a — does a dedicated Nature mandate constitute a B7 allocation where the evidence does not establish what is financed?"
+    unchanged_by: "all six adjudications, the CM-09/R11 disposition and the BR replacement"
+    note: "A-1 applied to Leg endpoints and to SR-1's vehicle_entity; A-5's principle bears on it; neither unparks it."
+
+governance_resolutions:
+
+  - id: MD-CM09
+    status: resolved
+    decision: OPTION_B
+    decision_text: >-
+      The operative R11 threshold remains controlling for Batch 1. A contractual_term by itself does NOT satisfy
+      an existence / realised-allocation qualification requirement. A contractual_term remains first-class
+      evidence of design, obligation, terms or binding where the canonical model permits it, and is not
+      discarded merely because it cannot satisfy this qualification path.
+    distinction_preserved: "contractual obligation/design != evidenced existence/payment/allocation"
+    effect_on_records: >-
+      SR-1's contractual_term-only route to b2_3 fails on F-73 and F-121, as SR-1 itself recorded when it
+      deferred to the enforced gate (correct under QA §6 rule 1). On both records the adopted reading is FR-1's
+      existence route, so R11 does not engage on either adopted encoding. Resolving R11 promoted nothing by
+      itself.
+    versioned_action:
+      MINIMUM_V1_MODEL_v1.0.md: "v1.0 -> v1.1 — R11 rider struck in place and marked SUPERSEDED, dated and attributed; v1.1 Change control entry added"
+      V1_CODING_MANUAL_v1.0.md: "v1.0 -> v1.1 — contractual-term limb struck in place and marked SUPERSEDED in CM-09 and CM-28 only"
+      governance/PRODUCT_DECISIONS.md: "P-11 §2 registers the disposition"
+      v1_migration_gate.py: "UNMODIFIED — it already implemented the operative clause"
+    audit_trail_preserved: >-
+      Gate behaviour is unchanged, so no encoding changes state and no reader output is affected. Batch 1 was
+      coded against v1.0 at 6cd8592; the v1.1 text lives on a branch cut from that same commit and the FR-1,
+      SR-1 and reconciliation commits are untouched. File names retain _v1.0 so existing references resolve.
+    not_decided: >-
+      Whether a contractual-term qualification path should be OPENED. That would alter qualification, needs an
+      evidentiary standard for a terms Leg (R13's circularity guard attaches to existence relationships only),
+      and is a clause-2 methodological change for Methodology.
+
+  - id: MD-BR118
+    status: resolved
+    decision: "F-118 withdrawn as the Batch-1 blind reproduction test; REPLACEMENT BR RECORD = F-03"
+    reason: >-
+      F-118's expected outcome — the rejected_no_entity_retained disposition and the zero Leg count — is
+      disclosed verbatim by MINIMUM_V1_MODEL_v1.0.md Part 13, a mandatory BR input.
+    requirement_status: "the Batch-1 blind re-encode requirement remains IN FORCE and unweakened; it is a batch-level condition of promotion"
+    recorded_in:
+      - "governance/PRODUCT_DECISIONS.md P-11 §3; P-10 clause 6 sample marked superseded, not rewritten"
+      - "database/migrations/V1_MIGRATION_QA_PROTOCOL.md v1.2 §5 and §9"
+      - "database/migrations/BATCH_01_BR_HANDOFF.md (on branch migration/batch-01-br-basis)"
+    standing_eligibility_test: >-
+      Before any future sample is confirmed, the candidate record is checked against every document the blind
+      re-encoder is required to read. A record whose disposition, Leg count, verdict, key figures or judgement
+      values are disclosed by a mandatory input is not eligible.
+    br_executed_in_this_session: false
+    this_session_eligible_as_br: false
+    this_session_ineligibility_reason: >-
+      It holds FR-1, SR-1, the reconciliation, the adjudication packet and Product HQ's F-03 adjudication.
+
+  - id: MD-CM39
+    status: escalated_not_resolved
+    records: [F-114]
+    note: "Not addressed by any decision in this round. Frozen Coding Manual CM-39 (~1% p.a.) contradicted by both independent 2026 reads (~2%). See K-6."
+  - id: MD-WORKEDCASES
+    status: escalated_not_resolved
+    note: "Are the frozen model's worked-case tables normative or descriptive? Not addressed in this round. See K-7."
+
+post_adjudication_disposition:
+  # verdict derived, never authored (R1): qualifies requires all four B2 states met; otherwise unresolved absent a not_met.
+  - {record: F-03,  b2: [met, met, unresolved, unresolved], verdict: unresolved, g2: leaves_G2, blocked_by: "batch BR condition; is itself the replacement BR record"}
+  - {record: F-10,  b2: [met, met, met, met],               verdict: qualifies,  g2: stays_in_G2, blocked_by: "K-2 investor-return attribution state"}
+  - {record: F-37,  b2: [met, met, met, unresolved],        verdict: unresolved, g2: leaves_G2, blocked_by: "batch BR condition; aggregation_boundary carried to G3"}
+  - {record: F-73,  b2: [met, met, met, open],              verdict: withheld,   g2: stays_in_G2, blocked_by: "K-1 B2.4 under the A-1 x A-4 interaction"}
+  - {record: F-108, b2: [met, unresolved, unresolved, unresolved], verdict: unresolved, g2: leaves_G2, blocked_by: "batch BR condition; evidence-confidence item and parked-flag inconsistency carried to G3"}
+  - {record: F-114, b2: [unresolved, null, null, unresolved], verdict: unresolved, g2: parked, blocked_by: "Methodology CM-02/CM-69; incomplete second read"}
+  - {record: F-118, b2: null, verdict: rejected, disposition: rejected_no_entity_retained, legs: 0, g2: leaves_G2, blocked_by: "batch BR condition. No longer the BR record"}
+  - {record: F-121, b2: [met, met, met, met],               verdict: qualifies,  g2: leaves_G2, blocked_by: "batch BR condition"}
+  - {record: F-128, b2: [met, met, met, met],               verdict: qualifies,  g2: leaves_G2, blocked_by: "batch BR condition"}
+  - {record: F-134, b2: [met, met, unresolved, unresolved], verdict: unresolved, g2: parked, blocked_by: "Methodology CM-28a"}
+
+carried_to_g3:
+  - "F-121 carries a sponsor entity as the Object's own entity while A-1 now bars the analogous manager substitution on F-37. Not an adjudication item — the readers agreed — but a cross-record consistency question."
+  - "evidence linkage and confidence distribution across the batch (reconciliation §3.6)"
+  - "F-37 aggregation_boundary at_entry vs at_delivery — must be settled before any figure from this batch is aggregated under F11"
+  - "F-108 parked-flag inconsistency"
+  - "vocabulary first use across the batch"
+  - "the §7 statement of what the batch supports, including that part of the FR/SR agreement is explained by shared disclosure in mandatory documents"
+
+open_points:
+  - {id: K-1, owner: "Product HQ", item: "F-73 B2.4 under the A-1 x A-4 interaction", blocks: "F-73 leaving G2"}
+  - {id: K-2, owner: "Product HQ", item: "F-10 investor-return attribution state on the variable coupon", blocks: "F-10 leaving G2"}
+  - {id: K-3, owner: "Product HQ", item: "which encoding becomes the batch's record of encoding, and how adjudication outcomes are applied to it", blocks: "G3 and promotion"}
+  - {id: K-4, owner: "Product HQ", item: "human-adjudication TIME for the Economics Calibration (QA §11)", blocks: "completeness of the calibration and any Batch-2 authorisation resting on it"}
+  - {id: K-5, owner: "Product HQ", item: "P-11 §1 included in or withheld from BR's inputs", blocks: "nothing; decide before BR starts"}
+  - {id: K-6, owner: "Product HQ", item: "CM-39 concessionality example — correct under change control or record as an open contradiction", blocks: "nothing now"}
+  - {id: K-7, owner: "Product HQ / Methodology", item: "are the frozen model's worked-case tables normative or descriptive", blocks: "G3 drift and consistency findings"}
+  - {id: MD-7, owner: "Methodology", item: "CM-02 / CM-69 (F-114)", blocks: "F-114"}
+  - {id: MD-8, owner: "Methodology", item: "CM-28a (F-134)", blocks: "F-134"}
+
+research_economics:
+  human_adjudication_events: 6
+  records_reached_by_those_events: 8
+  material_disagreements_resolved: 6
+  material_disagreements_deferred: 2
+  material_disagreements_created_by_adjudication: 1   # F-73 B2.4 (K-1)
+  human_adjudication_minutes: null                    # not reported to this session; required by QA §11; see K-4
+  batch_level_product_hq_decisions_not_adjudication: 2 # CM-09/R11 disposition; BR replacement
+  database_schema_session_minutes: 16
+  source_recovery_minutes: 0
+  g1_correction_minutes: 0
+  br_minutes: 0
+  g3_minutes: 0
+  denominator: "ten Batch-1 records"
+  no_hourly_rate: true
+  no_batch_2_recommendation: true
+  reading_constraints:
+    - "model-session elapsed time is not a human reviewer run rate and is not commensurable with the 75-105 hour estimate"
+    - "adjudication cost scaled with the number of grouped decisions, not with the number of records"
+    - "the human-adjudication half of the measurement is incomplete while K-4 is open"
+
+constraints_observed:
+  canonical_records_modified: 0
+  legacy_inputs_modified: 0
+  reader_outputs_modified: 0
+  gate_modified: false
+  gate_bypassed: false
+  staging_files_modified: 0
+  br_executed: false
+  batch_2_started: false
+  corpus_level_claims: 0
+  methodology_questions_resolved: 0

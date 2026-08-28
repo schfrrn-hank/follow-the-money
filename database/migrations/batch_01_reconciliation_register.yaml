@@ -1,0 +1,350 @@
+# Batch 1 — material disagreement register (QA protocol v1.1 §1, Product HQ Task 2)
+# STATUS: RECONCILIATION ARTEFACT — non-canonical. NOT a staging encoding: it holds no Objects and
+#         must not be passed to v1_migration_gate.py, which would report a meaningless clean pass on
+#         a file with zero records. Lives in database/migrations/ for that reason. No record promoted.
+# Every entry states both readings, the evidence each rests on, why the difference is material,
+# whether it falls in one of the twelve §1 human-adjudication categories, and the exact question
+# for the Human Adjudicator. No entry is decided here.
+
+register:
+  batch_id: batch-01
+  role: "Database & Schema — reconciliation"
+  date: 2026-08-27
+  base_commit: 6cd8592
+  fr1: {branch: migration/batch-01-fr1, commit: 212c80d}
+  sr1: {branch: migration/batch-01-sr1, commit: 9d8ea51}
+  adjudicator: "Rene Schaefer (Product HQ)"
+  denominator: "the ten Batch-1 records. No corpus-level or prevalence claim is made."
+  agreement_is_not_verification: true
+
+material_disagreements:
+
+  - id: MD-1
+    decision_ref: DECISION 1
+    records: [F-37, F-134, F-73]
+    decisive_for: F-37
+    g2_areas: [1, 6, 14]
+    p10_categories: [1, 2, 4]
+    question_short: "Is an Object's manager or operating entity the Object's own entity for B2.4 and for Leg endpoints?"
+    fr1_position: >-
+      No. Where no source names a legal entity for the financing structure itself, vehicle_entity stays
+      null, the Leg endpoint stays unknown, and B2.4 cannot be met by the manager's proximity to the
+      relationship. F-37: b2_4 unresolved, because both recovered sources attribute the Microsoft and
+      Meta offtakes to "BTG Pactual TIG" the manager, and neither states that the Latin American
+      Reforestation Strategy is a party (CM-21, CM-75).
+    sr1_position: >-
+      Yes. vehicle_entity: EN-BTG-TIG; "BTG Pactual TIG (the fund itself)" is read as the Object's own
+      entity and the direct counterparty on both offtake legs. F-37: b2_4 met on the same two sentences.
+    evidence_fr: "BTG Pactual TIG release and Business Wire release, 2026-04-28 — offtakes attributed to the manager; no contracting seller entity named; VM0047 issuance recorded against 'the strategy's first carbon project'."
+    evidence_sr: "The same manager announcement, read as identifying the fund with the manager."
+    why_material: >-
+      Moves F-37 between unresolved and qualifies. Recurs as a Leg-endpoint choice on F-134
+      (SR-1 routes both legs to EN-SIENNA-IM; FR-1 leaves the endpoint unknown) and on F-73, where
+      FR-1 records that R12 does not exercise because vehicle_entity is null and assesses B2.4 on the
+      organising limb instead. Governs how many Objects in the corpus can ever reach b2_4 met.
+    status: adjudicate
+
+  - id: MD-2
+    decision_ref: DECISION 2
+    records: [F-10, F-121]
+    g2_areas: [2, 3, 4, 5, 10]
+    p10_categories: [1, 3, 5, 6]
+    question_short: "In a linked instrument, which relationship carries the Nature Relationship — the money going out to the Nature activity, or the money coming back to investors?"
+    fr1_position: >-
+      The payment side. F-10: the USD 36m disbursement to Mombak is procurement_payment_in_substance
+      with a class_identified Payer and payment_object carbon_outcome; the CRU receipt from HSBC is a
+      revenue_in Leg with nature_relationship existence and revenue_source carbon_payment; the
+      variable coupon is attributable_to_specific_engine on instrument_mechanics. F-121: the corporate
+      mecenat contribution is revenue_in / existence / philanthropic_grant with a class_identified Payer.
+    sr1_position: >-
+      The investor side, or nowhere. F-10: the CRU-linked variable coupon carries B2.3; the deployment
+      to Mombak is downstream_movement_of_identified_nature_payment with payer not_applicable; no
+      revenue_in Leg for the CRU receipt exists; revenue_source unclear; coupon attribution unresolved.
+      F-121: the mecenat is capital_in / unclear, leaving the ORE contractual term as the only
+      Nature-linked Leg — which R11 does not accept, so b2_3 falls to unresolved.
+    evidence_fr: "World Bank transaction case study: USD 36m 'expected to be disbursed to Mombak in 11 scheduled installments, contingent on Mombak meeting agreed milestones'; 'IBRD executed a forward flow agreement with HSBC'; CRU revenues flow to 'IBRD (through HSBC) which will be used to fund the bonds variable coupon'. F-121: Option Finance, EUR 2m collected 2023, corporate philanthropy; WWF France site, PSE mechanism, 70% minimum to project holders."
+    evidence_sr: "The same World Bank case study, read as making the coupon the Nature-linked mechanism ('subject to independent third-party verification'). F-121: wwf.fr/nature-impact, read as a fund raise rather than a payment."
+    why_material: >-
+      Decides F-121's verdict outright. On F-10 it decides who the corpus says pays for Nature, whether
+      the Object has a carbon revenue source, and whether an investor return is attributed to a specific
+      engine — the field CM-52 records as the pilot's worst failure, where all three v2 attributions
+      were downgraded in the v3 re-audit.
+    r11_dependency: >-
+      Only on F-121, and only if the decision goes SR-1's way: a capital_in/unclear reading leaves the
+      ORE contractual term as the sole Nature link, which R11 as implemented does not accept. See MD-CM09.
+    status: adjudicate
+
+  - id: MD-3
+    decision_ref: DECISION 3
+    records: [F-10, F-37, F-73, F-121, F-128]
+    g2_areas: [6]
+    p10_categories: [4]
+    question_short: "Does Batch 1 record identified Nature Payers at all?"
+    fr1_position: >-
+      A Payer block on 23 of 23 payer-eligible Legs (100%), with an honest state on each: 6 identified
+      or class_identified, 7 unknown, 10 not_applicable. Named Nature Payers: the Gabonese Republic
+      (F-73), Microsoft and Meta (F-37), BNG-liable developers (F-128), French corporate mecenes
+      (F-121), a class of CRU purchasers (F-10). CM-71 is cited: silence is `unknown`, not omission.
+    sr1_position: >-
+      A Payer block on 4 of 16 payer-eligible Legs (25%), of which 3 not_applicable and 1 unknown.
+      No identified or class_identified Nature Payer anywhere in the batch.
+    evidence_fr: "Per-Leg, from the recovered sources; each block carries a basis, and F-128 and F-73 carry a payer_benefit basis and an E2 stopping-rule note respectively."
+    evidence_sr: "Not recorded — the blocks are absent rather than reasoned to a different value. On F-37 and F-128 the readers hold the same Leg from the same sources."
+    why_material: >-
+      "Who pays" is a headline product claim (QA §3 area 6). The two encodings support opposite public
+      statements about the same Legs. This is one methodological divergence, not five record-level ones.
+    gate_note: >-
+      R3 enforces only that a Payer block is absent on `none` and not_applicable on `terms`. Nothing
+      enforces presence where permitted, so SR-1's file passes G1 with twelve eligible Legs carrying no
+      block. Recorded as a gate-coverage gap for Database & Schema; not patched.
+    status: adjudicate
+
+  - id: MD-4
+    decision_ref: DECISION 4
+    records: [F-73]
+    g2_areas: [1, 14]
+    p10_categories: [1, 2]
+    question_short: "Is Gabon's August 2023 debt conversion a distinct financing structure, or a sovereign refinancing with no Object?"
+    fr1_position: >-
+      b2_1 met. An identifiable Vehicle: a specific USD 500m issuance of August 2023 with Bank of
+      America as sole initial purchaser, structuring agent and bookrunner, proceeds used to repurchase
+      Gabonese Eurobonds and fund a DFC-insured Blue Loan. The issuing SPV is not named in any recovered
+      source; that is recorded as a gap under CM-07 and not treated as defeating identifiability.
+      Object_class vehicle; verdict qualifies.
+    sr1_position: >-
+      b2_1 unresolved, object_class unresolved. The DFC release states plainly that "the Government of
+      Gabon is the borrower/bond issuer", with no SPV mentioned; the legacy record's SPV claim is not
+      confirmed by anything SR-1 recovered. Whether a government's own debt refinancing is a distinct
+      financing structure separate from the state is exactly the D2/P-05 question SR-1 cannot resolve.
+      Verdict unresolved.
+    evidence_fr: "Bank of America newsroom release; TNC newsroom (USD 5m/year for 15 years, endowment to ~USD 88m by 2038); DFC press release (marine spatial plan, 30% ocean designation, fisheries sustainability; PRI 'lowers the cost of debt for Gabon')."
+    evidence_sr: "TNC newsroom and DFC press release — the DFC's 'the Government of Gabon is the borrower/bond issuer' sentence carries the whole of SR-1's reading. SR-1 did not recover the Bank of America release."
+    why_material: >-
+      Decides the verdict and decides whether the record enters the Object population at all. P-05
+      already removes structures that are not distinct financing structures; this is that test applied
+      to a sovereign.
+    source_access_note: "FR-1 recovered three artefacts on this record, SR-1 two. Partly a source-access difference (Decision D)."
+    status: adjudicate
+
+  - id: MD-5
+    decision_ref: DECISION 5
+    records: [F-108]
+    g2_areas: [2, 14, 9]
+    p10_categories: [2, 4, 8]
+    question_short: "Is the GBP 25m West Yorkshire Pension Fund money capital into the RE(Darwin) fund, or equity in Rebalance Earth Ltd?"
+    fr1_position: >-
+      Equity in the operating company, therefore not a Leg of this Object. Zero Legs are recorded.
+      WYPF's own release of 2024-09-09 describes WYPF as "a significant minority shareholder" in
+      Rebalance Earth; CM-01 and P-05 keep an operating company's own corporate capital out of the
+      Object population. The manager's site says the fund is "Backed by West Yorkshire Pension Fund with
+      a cornerstone portfolio seeded with GBP 25m" without establishing that this is a fund commitment.
+    sr1_position: >-
+      Fund capital. A GBP 25m capital_in Leg from EN-WY-PENSION to EN-REBALANCE-EARTH, plus a
+      capital_deployment Leg (Great Yellow) and a beneficiary revenue_in Leg with support_type
+      earned_revenue_or_payment and revenue_source unclear, rated record_level_only /
+      analyst_interpretation / low.
+    evidence_fr: "West Yorkshire Pension Fund release 2024-09-09 (not in the manifest; recovered by FR-1 only); rebalance.earth; Impact Investor article 2024-09-19; Water Magazine 2026-03-05."
+    evidence_sr: "rebalance.earth current page only. SR-1 recorded the Impact Investor citation as unrecoverable and did not recover the WYPF release."
+    why_material: >-
+      Decides whether the corpus displays a GBP 25m commitment to this fund, and whether the fund has
+      any evidenced relationships at all. Both readers reach the same verdict (unresolved) so the
+      difference is invisible in the verdict and fully visible in what the record shows.
+    hq_rule_bearing: >-
+      Product HQ Decision E names F-108 explicitly: where recovered evidence does not establish the
+      claim, preserve the gap and do not complete it by inference. Surfaced, not applied — Product HQ
+      confirms whether Decision E disposes of this.
+    source_access_note: "Plausibly explained by the source-access difference: the 'minority shareholder' wording is the whole of FR-1's reason and SR-1 never opened that release (Decision D)."
+    status: adjudicate
+
+  - id: MD-6
+    decision_ref: DECISION 6
+    records: [F-03, F-121]
+    g2_areas: [9]
+    p10_categories: [8, 11]
+    question_short: "When published figures conflict, or the only figure is a target, does the record show a number or show nothing?"
+    fr1_position: >-
+      Show nothing where sources conflict; show only what is realised. F-03: value null, both EIB
+      figures recorded in the basis, reconciliation listed as a named unresolved item (CM-81).
+      F-121: EUR 2,000,000 collected in 2023, realised.
+    sr1_position: >-
+      Show the figure with the conflict noted; a stated target may be recorded as contracted. F-03:
+      6,000,000 with a note that EUR 6m (EIB story) and EUR 2m within a ~EUR 14m project cost (EIB
+      pipeline) are unreconciled. F-121: EUR 40,000,000, the ten-year target, realisation contracted.
+    evidence_fr: "EIB press release 2017-102 vs EIB project database FP20150607. F-121: Option Finance."
+    evidence_sr: "EIB story page vs EIB project pipeline page. F-121: wwf.fr stated objective 'Lever 40M sur 10 ans'."
+    why_material: >-
+      Both readers reach identical B2 assessments on both records; only the published number differs.
+      It is a Product interpretation question — what the product may show — rather than an evidence
+      dispute, and it will recur at every record where a sponsor publishes a target.
+    status: adjudicate
+
+deferred_material_disagreements:
+
+  - id: MD-7
+    records: [F-114]
+    g2_areas: [1, 2, 3, 4]
+    p10_categories: [1, 3, 5]
+    question_short: "Does an auction award, with contracts described in the future tense, evidence a payment relationship under B2.2?"
+    fr1_position: "b2_2 unresolved. The source states 'Contracts will run for 25 years' and describes BNDES terms as something winning projects 'may access'. Recording met would convert an award into a contract. Nature relationships coded unclear; no support_type; no Payer claim."
+    sr1_position: "b2_2 met, b2_3 met. The Petrobras offtake is an existence relationship with revenue_source carbon_payment at named clearing prices."
+    evidence_both: "The same single source, carbonherald.com, recovered by both readers."
+    internal_inconsistency_noted: >-
+      SR-1's b2_2 basis states the outcome was 'independently confirmed via the program's own primary
+      source and corroborated by an independent trade-press report', while SR-1's own source_access_log
+      for this record shows only carbonherald.com recovered and the Petrobras primary source returning
+      HTTP 404. Recorded as evidence bearing on the question, not weighed.
+    incompleteness_noted: "SR-1 declares two of three revenue Legs 'not fully drafted in this SR-1 pass'. F-114 has not had a complete second read."
+    why_deferred: >-
+      Both readers hold b2_1 unresolved and the record is parked pending the CM-02/CM-69 Methodology
+      decision on whether ProFloresta+ is a Mechanism, whether the winning suppliers are the Objects, or
+      whether there is no Object. That decision may moot this disagreement. QA §1's standing instruction
+      is that scarce human decisions are not spent on records that cannot proceed either way.
+    status: parked_adjudication_deferred
+    routed_to: Methodology
+
+  - id: MD-8
+    records: [F-134]
+    g2_areas: [4]
+    p10_categories: [5]
+    question_short: "Does the fund have an evidenced credit-service revenue relationship, when no borrower, loan or deployment is evidenced?"
+    fr1_position: "No economic_support recorded at all. No borrower, loan, amount or deployment is evidenced, so there is no relationship whose object can be classified."
+    sr1_position: "earned_revenue_or_payment / credit_service on an inferred borrower Leg, rated by SR-1 itself as record_level_only / analyst_interpretation / low. Follows the frozen model's Part 4.1 worked statement that a credit fund's revenue source is credit_service."
+    agreement_note: >-
+      On the hard question the readers agree exactly: neither could confirm the sustainability-linked /
+      MSA.km2 interest-rate mechanism that is the legacy record's central structural claim, both leave
+      b2_3 unresolved, and both refuse to complete it. SR-1 additionally fetched the manager's own
+      announcement page and records that it does not contain the mechanism.
+    why_deferred: "Record parked by FR-1 pending the CM-28a Methodology question. Decision E appears to bear on it directly."
+    status: parked_adjudication_deferred
+    routed_to: Methodology
+
+governance_escalations:
+
+  - id: MD-CM09
+    records: [F-73, F-121]
+    routed_to: "Product HQ"
+    question_short: "Can a contractual term carry B2.3, as CM-09, CM-28 and R11's own rider say, or only existence and allocation, as R11's operative clause and the gate say?"
+    how_it_affects_fr: "Not at all. FR-1 represents the Nature payments as revenue_in Legs with nature_relationship existence on both records, so R11 is satisfied and never bites."
+    how_it_affects_sr: "Decisively. SR-1 represents the Nature link only as a contractual_term Leg with nature_relationship terms on both records, hits R11, defers to the enforced gate and leaves b2_3 unresolved on both."
+    isolated_judgements: ["F-73.qualification.b2_3_nature_object_as_such", "F-121.qualification.b2_3_nature_object_as_such"]
+    recommendation: >-
+      Option 2, with one precision. R11 as implemented in v1_migration_gate.py is a faithful
+      implementation of R11's operative clause as written in the frozen Minimum V1 Model
+      ("existence, or a designated allocation"). It is not a code defect. The inconsistency is inside
+      the frozen documentation: R11's own rider, CM-09 and CM-28 each assert a contractual-term
+      qualification path that R11's operative clause does not provide, that no other frozen rule
+      defines, and for which no support form exists in the schema — a contractual_term Leg carries
+      nature_relationship terms by construction (C4, R3) and can never satisfy existence.
+    not_recommended_here: >-
+      How to patch. Opening the path requires deciding what evidentiary standard a terms Leg must meet
+      to carry qualification, given that R13's circularity guard attaches to existence relationships
+      only and would not cover it. Closing the promise requires deleting the rider from R11, CM-09 and
+      CM-28 and no code change. Both are versioned changes to frozen v1.0 under change control.
+    resolution_dependency: >-
+      Resolving R11 does not by itself resolve either record. F-121 turns on MD-2 first and R11 matters
+      only if that goes SR-1's way; F-73 turns on MD-4 first and R11 is moot while b2_1 is unresolved.
+    status: escalated_not_resolved
+
+  - id: MD-BR118
+    records: [F-118]
+    routed_to: "Product HQ"
+    question_short: "The mandatory blind re-encode of F-118 cannot be run blind."
+    finding: >-
+      MINIMUM_V1_MODEL_v1.0.md Part 13 — a mandatory BR input under QA §9 — states "F-118 has zero
+      Legs, deliberately" and names F-118 as the rejected_no_entity_retained disposition. That is the
+      complete material outcome of encoding the record. A blind re-encoder is handed the answer by a
+      document it must read before opening a source.
+    action_taken: "STOPPED before BR, per Product HQ Decision C. BR not started."
+    consequence: >-
+      QA §5's 1-in-10 blind re-encode requirement for Batch 1 is unmet and cannot be met on this record.
+      A replacement sample would have to be a record the frozen documents do not disclose: F-03, F-73 or
+      F-134 are the three Batch-1 records never encoded in the pilot. Selecting one is a Product HQ
+      decision and is not made here.
+    fr_sr_agreement_note: >-
+      Both readers reached rejected_no_entity_retained with zero Legs, on B1, with matching negative
+      findings and verification protocols. Given the disclosure, that agreement carries no evidential
+      weight as to reproducibility.
+    status: escalated_not_resolved
+
+  - id: MD-CM39
+    records: [F-114]
+    routed_to: "Product HQ"
+    finding: >-
+      The frozen V1_CODING_MANUAL_v1.0.md at CM-39 carries F-114's pilot encoding as its single worked
+      example of evidenced concessionality — "~1% p.a., 25 years, 5-year grace". Both independent 2026
+      reads of the live source recovered "around 2% annual interest, with terms of up to 25 years and
+      grace periods of approximately five years". FR-1 and SR-1 agree with each other and both differ
+      from the frozen manual.
+    action_taken: "Flagged. The frozen Coding Manual is not modified."
+    status: escalated_not_resolved
+
+  - id: MD-WORKEDCASES
+    routed_to: "Product HQ / Methodology"
+    question_short: "Are the frozen model's worked-case tables normative for new encodings, or descriptive of the pilot?"
+    finding: >-
+      MINIMUM_V1_MODEL_v1.0.md reports pilot encodings in worked tables — F-10-L4 under
+      ordinary_return_seeking_deployment; F-10's variable coupon attribution unresolved; F-37's
+      investor return with link_basis instrument_mechanics. FR-1 departed from two of these on F-10
+      after reading the sources; SR-1's F-37 attribution basis closely reproduces the disclosed
+      reasoning. Whether such a departure is an error or an independent read is undecided in the frozen
+      documents, and it changes how F-10 and F-37 are read.
+    status: escalated_not_resolved
+
+coding_manual_gaps:
+  - id: CMG-1
+    routed_to: "Database & Schema"
+    recorded_under: CM-97
+    records: [F-37]
+    statement: >-
+      CM-21 and D5 point different ways where a single aggregate close names many participants without
+      individual amounts. Both readers coded the aggregate representation; only FR-1 flagged the gap.
+      Affects Leg count only and touches no §3 judgement area. Recorded, not patched in flight.
+  - id: CMG-2
+    routed_to: "Database & Schema"
+    recorded_under: CM-97
+    records: [F-10, F-37, F-73, F-121, F-128]
+    statement: >-
+      The gate does not enforce Payer-block presence where CM-71 implies it. R3 enforces absence on
+      `none` and not_applicable on `terms`; nothing enforces that an eligible Leg carries a block at
+      all. Twelve payer-eligible Legs in a G1-clean file carry none. This is the enforcement gap through
+      which MD-3 passed unflagged. Related to FU-01. Recorded, not patched in flight.
+
+protocol_execution_findings:
+  - id: PEF-1
+    statement: >-
+      BATCH_01_FR1_LOG.md §9 directs that §4 alone — access positions only — be extracted and issued to
+      SR-1 so that all readers stand on the same access basis (the manifest's rule 1). SR-1's
+      information_barrier_confirmation states it opened no section of that log, including §4. The
+      handover did not occur.
+    classification: >-
+      Not a QA §8.6 breach. The deviation runs in the conservative direction — SR-1 was more isolated
+      than the protocol intended, not less — but the two readers were not on the same access basis, and
+      that is recorded as a source-access difference under Decision D rather than corrected
+      retroactively.
+  - id: PEF-2
+    statement: >-
+      SR-1 did not attempt 12 of the 29 manifest source lines, recorded honestly as time-budget gaps.
+      FR-1 pursued all 29. FR-1 produced 97 evidence pointers; SR-1 produced 27.
+    classification: >-
+      Material to comparability. Per-record time or confidence comparisons between the two reads compare
+      different amounts of work. On F-108, F-134 and F-73 FR-1 read artefacts SR-1 never opened.
+
+reconciled_non_material:
+  - "leg_id collisions between the two files; legs were matched by economic identity, not by id"
+  - "object_uid conventions (NF-F003-REC vs F-03#rec) and entity keys (EN-EIB vs EN-EIB-NCFF)"
+  - "F-03 b2_2 support subsets: both readers cite [F-03-L1, F-03-L3], which denote different legs under each reader's numbering; both subsets are present and evidenced in both encodings"
+  - "F-03 Dutch Postcode Lottery support: a Leg with payer_state unknown (FR-1) vs a named unresolved item (SR-1)"
+  - "F-128 conservation covenant: a contractual_term Leg (FR-1) vs inside the allocation basis (SR-1)"
+  - "FR-1's cross_level_observations on F-10 and F-108, which SR-1 does not record and does not contradict; neither reader created a D4 cross-level Leg"
+  - "F-37 aggregation_boundary on the offtake legs: at_entry (FR-1, matching the frozen F11 worked chain) vs at_delivery (SR-1). Carried to G3 — must be settled before any figure from this batch is aggregated under F11"
+  - "F-108 parked flag: SR-1 records parked true in its economics block and no parked flag on the record. Carried to G3"
+
+exact_agreement:
+  - "object count and legacy lineage on all ten records: 9 Objects, 1 rejected candidate"
+  - "F-128 P-07 allocation boundary: not_identifiable, parent_vehicle, vehicle-level attribution prohibited — including the reasoning"
+  - "F-118 rejection: B1, rejected_no_entity_retained, negative finding with a verification protocol"
+  - "F-114 object_class unresolved, and concessionality of the BNDES financing on stated terms"
+  - "F-134 b2_3 unresolved, and the reason: neither reader could confirm the sustainability-linked / MSA.km2 mechanism, and neither completed the claim"
+  - "F-108 b2_2 failure for want of a named beneficiary-payment contract"
+  - "F-03 B2 vector: met / met / unresolved / unresolved"
+  - "G2 area 7 (allocation boundary), area 11 (negative findings) and area 12 (rejected-candidate disposition): no difference on any record"
