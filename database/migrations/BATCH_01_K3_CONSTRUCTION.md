@@ -168,3 +168,49 @@ partially run.
 - Not the counterpart of the `F-03` Blind Reader comparison. That counterpart is `F-03`'s adjudicated
   encoding, which does not exist and cannot be produced by this session.
 - Not a basis for any count, proportion, prevalence figure or extrapolation, at any denominator.
+
+## 9. Full Batch-1 construction update — 2026-08-28
+
+**Status:** complete staging construction; validator clean; not promoted; G3 not run.
+
+The later authorised construction at
+`database/staging/batch_01_adjudicated.yaml` supersedes this log's historical partial-file description for
+the current staging state. It consumes the governed F-03 state D, P-16, P-17 and PH-F114-1/2 without
+rewriting the historical reader files or the earlier adjudication records. All ten authorised records are
+now represented: nine Objects and the rejected F-118 candidate.
+
+### 9.1 Construction dispositions
+
+| Item | Classification | Construction disposition |
+|---|---|---|
+| F-03 provenance and strict Vehicle result | resolved during construction | Governed state D copied as the sole F-03 payload; A/B declared immutable and not modified; B identified only as provenance; C not reconstructed. B2.3, B2.4 and qualification remain unresolved. |
+| F-10 K-2 / P-17 | resolved during construction | Variable `outcome_linked_payment` is separately represented as `attributable_to_specific_engine` / `instrument_mechanics` / `carbon_payment`, with the basis bounded to economic support. Fixed `coupon` remains separately `supported_by_general_vehicle_economics` / `instrument_mechanics`; CRU receipt and investor return Legs remain distinct. |
+| F-73 K-1 / P-16 | resolved during construction | `vehicle_entity: null`; F-73-L3 B2.3 path retained; B2.4 and qualification corrected to unresolved; historical B2.4 `met` not carried. |
+| F-114 PH-F114-1/2 | resolved during construction | Three separate Petrobras-to-supplier prospective existence relationships represented; B2.2/B2.3 met, B1/B2.1 and B2.4 unresolved, qualification unresolved. Payer scope and unknown fields are bounded exactly as adjudicated. |
+| F-37 Vehicle entity and Investor Return | empirical unresolved but representation-valid | Manager is not substituted for Vehicle entity; return form and attribution remain unresolved because no capital-return relationship is established. |
+| F-108 relationship and Vehicle path | empirical unresolved but representation-valid | B2.2/B2.3/B2.4 remain unresolved; the operating-company GBP 25m is not attributed to the fund. |
+| F-118 Object candidacy | empirical unresolved but representation-valid | Candidate remains rejected under B1/B3 with no manufactured Object or Legs. |
+| F-121 payer/return separation | resolved during construction | Qualifying WWF France structure retained; mécénat receipt remains separate from affirmative `no_financial_return` / `not_applicable`. |
+| F-128 P-14/P-07 path | resolved during construction | Valid designated-allocation path, TPUT entity, directional evidence and P-16 pass retained; no unit-holder return or return attribution manufactured. |
+| F-134 entity/allocation/return | empirical unresolved but representation-valid | Vehicle entity, B2.3 allocation route, B2.4 and Investor Return remain unresolved; no thematic mandate is converted into a designated allocation. |
+| Evidence-linkage/confidence distribution and reader-pointer differences | G3-only consistency check | Retained for G3; no corpus-quality conclusion is made during construction. |
+| Cross-record entity identity and endpoint normalisation | G3-only consistency check | Full-file references resolve and the validator is clean; substantive consistency review remains G3 work. |
+| Cross-record amount/quantity and lifecycle consistency | G3-only consistency check | Construction preserves adjudicated figures, prospective states and unresolved conflicts; comparative QA remains G3 work. |
+| Any future change to P-15/P-16/P-17 semantics or the schema | Methodology decision | None is required by this construction and none was made. |
+| Promotion readiness decision after G3 | Product HQ decision | Construction does not authorise promotion. |
+
+### 9.2 Validator result
+
+```text
+python3 database/schema/v1_migration_gate.py database/staging/batch_01_adjudicated.yaml
+objects: 9   rejected/entity-only: 1   entities: 26   legs: 31   evidence pointers: 99
+0 violations of implemented validation rules.
+```
+
+Per CM-93, this is a floor and not evidence that the Coding Manual was followed or a quality claim.
+
+### 9.3 Contradictions and representation problems
+
+None found. Every authoritative adjudication is representable in the frozen model and the approved
+P-16/P-17 validator. Remaining unknowns are empirical unresolved states or expressly deferred G3 checks;
+they are not silently converted into negative findings or positive qualification claims.
