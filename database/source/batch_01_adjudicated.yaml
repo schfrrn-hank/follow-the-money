@@ -79,6 +79,18 @@ entities:
   EN-HSBC:
     name: HSBC
     entity_type: bank
+  EN-HSBC-BANK-PLC:
+    name: HSBC Bank plc
+    entity_type: bank
+  EN-HSBC-BANK-USA-NA:
+    name: HSBC Bank USA, N.A.
+    entity_type: bank
+  EN-HSBC-SECURITIES-USA-INC:
+    name: HSBC Securities (USA) Inc.
+    entity_type: financial_intermediary
+  EN-CITIBANK-LONDON:
+    name: Citibank N.A., London Branch
+    entity_type: bank
   EN-MOMBAK:
     name: Mombak
     entity_type: operating_company
@@ -111,6 +123,9 @@ entities:
     entity_type: operating_company
   EN-REGREEN:
     name: re.green
+    entity_type: operating_company
+  EN-NATURERETURN:
+    name: NatureReturn
     entity_type: operating_company
   EN-SIENNA-IM:
     name: Sienna Investment Managers
@@ -689,6 +704,10 @@ objects:
     to_entity:
       entity_ref: EN-IBRD
       identity: identified
+    intermediary:
+      entity_ref: EN-HSBC-BANK-PLC
+      identity: identified
+      role_on_this_leg: Lead Manager for the note issuance
     nature_relationship: terms
     realisation: realised
     conditionality: none
@@ -700,14 +719,32 @@ objects:
       value: 225000000
       currency: USD
       economic_type: vehicle_size
-      basis: 'World Bank case study and press release: ''The 9-year USD 225 million bond was priced on
-        August 13, 2024, and is due July 31, 2033.'''
-      period: at issuance, 2024-08-13
+      basis: 'World Bank Final Terms and transaction announcement: USD 225 million aggregate nominal
+        amount; trade/pricing date 13 August 2024; issue/settlement date 20 August 2024.'
+      period: at issue/settlement, 2024-08-20
+    contracted_term:
+      trade_or_pricing_date: '2024-08-13'
+      issue_or_settlement_date: '2024-08-20'
+      maturity_date: '2033-07-31'
+      final_issue_price: 100.004% of aggregate nominal amount
+      redemption: at par at maturity
+      obligation_status: unsecured and unsubordinated IBRD obligation
+      issuer_call: none
+      holder_put: none
+    attributes:
+      isin: XS2884011011
+      common_code: '288401101'
+      listing: Luxembourg Stock Exchange
     payer:
       payer_state: not_applicable
       basis: 'C4 and R3: a Nature-linked coupon term does not create a Nature Payer on the financing relationship.'
     evidence:
     - source_ref: World Bank press release, 20 August 2024 (opened 2026-08-26)
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    - source_ref: 'research/OSTROM_GOLDEN_RECORD_PROFILE_GAP_CLOSURE_v1.md §3/§9, citing World Bank
+        Prospectus Supplement and Final Terms dated 15 August 2024 (ISIN XS2884011011; accessed 2026-08-31)'
       linkage: explicit
       statement: explicit_fact
       confidence: high
@@ -741,6 +778,17 @@ objects:
       basis: Fixed coupon of 1.745% per annum on USD 225 million; no realised coupon payment is evidenced
         in the recovered sources.
       period: annual to 2033-07-31
+    attributes:
+      bond_agents:
+      - entity_ref: EN-HSBC-BANK-USA-NA
+        roles:
+        - Calculation Agent
+        - Administrative Agent
+      - entity_ref: EN-CITIBANK-LONDON
+        roles:
+        - Global Agent
+        - Paying Agent
+        - Transfer Agent
     evidence:
     - source_ref: 'World Bank case study (opened 2026-08-26): ''Fixed coupon: 1.745%'''
       linkage: explicit
@@ -765,9 +813,29 @@ objects:
       value: null
       currency: USD
       economic_type: unresolved
-      basis: The variable coupon is a function of CRU production and is not quantified; first payments
-        are expected July 2028.
-      period: null
+      basis: The Target CRU Linked Interest Amount was not fully fixed at prospectus date because it depends
+        on project Confirmations signed before the disbursement cut-off; first CRU-linked payment is expected
+        in July 2028.
+      period: periods after the CRU Linked Interest Start Date; first payment expected 2028-07
+    contracted_term:
+      profile_formula: CRU Linked Interest Amount = Target CRU Linked Interest Amount × Realised CRU Percentage
+      target_amount_state: not fully fixed at prospectus date; determined from eligible project Confirmations
+      collection_account_condition: payment is subject to the applicable collection-account condition
+      receipt_condition: IBRD must receive the corresponding amount from the Administrative Agent on behalf
+        of the Forward Flow Counterparty
+      shortfall_treatment: documented shortfalls may be carried forward and caught up subject to the note terms
+      termination_treatment: payment remains subject to the documented termination provisions
+    attributes:
+      bond_agents:
+      - entity_ref: EN-HSBC-BANK-USA-NA
+        roles:
+        - Calculation Agent
+        - Administrative Agent
+      - entity_ref: EN-CITIBANK-LONDON
+        roles:
+        - Global Agent
+        - Paying Agent
+        - Transfer Agent
     payer:
       payer_state: not_applicable
       basis: 'C4 and R3: the variable coupon is a payment to investors whose terms depend on a Nature
@@ -776,6 +844,11 @@ objects:
     - source_ref: 'World Bank case study (opened 2026-08-26): ''If Mombak underperforms in CRU production,
         investors will earn a lower than expected (or no) CRU-linked coupon''; first payments expected
         July 2028.'
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    - source_ref: 'research/OSTROM_GOLDEN_RECORD_PROFILE_GAP_CLOSURE_v1.md §3/§9, citing World Bank
+        Prospectus Supplement and Final Terms dated 15 August 2024, Term 23 (accessed 2026-08-31)'
       linkage: explicit
       statement: explicit_fact
       confidence: high
@@ -832,8 +905,9 @@ objects:
         effective_from: '2024-08-13'
         relationship_state: contracted
         payer_state: class_identified
-        note: The coupon differential is fixed at pricing; the investors' resources are diminished from
-          issuance regardless of CRU outcome.
+        note: The coupon differential was fixed at pricing on 13 August 2024 before issue/settlement on
+          20 August 2024; the investors' resources are diminished under the issued note regardless of CRU
+          outcome.
       - phase: on CRU verification and delivery (expected from 2028-07)
         effective_from: null
         relationship_state: prospective
@@ -862,11 +936,15 @@ objects:
     object_uid: NF-F010-AMAZON-OUTCOME-BOND
     function: revenue_in
     from_entity:
-      entity_ref: EN-HSBC
+      entity_ref: EN-HSBC-SECURITIES-USA-INC
       identity: identified
     to_entity:
       entity_ref: EN-IBRD
       identity: identified
+    intermediary:
+      entity_ref: EN-HSBC-BANK-USA-NA
+      identity: identified
+      role_on_this_leg: Administrative Agent for the forward-flow mechanics
     nature_relationship: existence
     independent_evidence_basis: The issuer's case study states that Mombak's CRU revenues flow to "IBRD
       (through HSBC) which will be used to fund the bonds variable coupon", under a forward flow agreement
@@ -887,7 +965,10 @@ objects:
       period: null
     payer:
       payer_state: unknown
-      basis: E2 is applied and does not resolve on the recovered evidence. The case study establishes
+      basis: E2 is applied and does not resolve on the recovered evidence. The Final Terms identify HSBC
+        Securities (USA) Inc. as Forward Flow Counterparty and HSBC Bank USA, N.A. as Administrative Agent,
+        but those documented roles do not establish whether the actor whose own resources are diminished
+        by the payment is HSBC, IBRD or the project-level CRU purchaser. The case study establishes
         that CRU revenue reaches IBRD through HSBC and that Mombak "secured a CRU forward purchase agreement
         with Microsoft, which has committed to buying up to 1.5 million CRUs from Mombak at pre-agreed
         prices through 2032", but it does not establish whether HSBC acts as principal or as conduit in
@@ -907,6 +988,11 @@ objects:
       linkage: explicit
       statement: explicit_fact
       confidence: medium
+    - source_ref: 'research/OSTROM_GOLDEN_RECORD_PROFILE_GAP_CLOSURE_v1.md §3/§9, citing World Bank
+        Prospectus Supplement and Final Terms dated 15 August 2024 (accessed 2026-08-31)'
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
   cross_level_observations:
   - observation: Mombak secured a CRU forward purchase agreement with Microsoft, which has committed to
       buying up to 1.5 million CRUs at pre-agreed prices through 2032 (World Bank case study).
@@ -914,7 +1000,9 @@ objects:
       of a cross-level relationship only where contractual terms at one level explicitly reference Nature
       activity or performance at another, limited to exactly the evidenced cross-level fact (CM-14). The
       evidenced cross-level fact is the bond's own linkage to CRUs produced by Mombak, which is represented
-      on F-10-L5. Importing the Microsoft offtake as a Leg of the bond would be generic look-through.
+      on F-10-L5. Importing the Microsoft offtake as a Leg of the bond would be generic look-through. The
+      project-level purchase does not establish Microsoft as issuer, direct note payer or direct counterparty
+      to any bond-level relationship.
   economic_support:
   - support_type: earned_revenue_or_payment
     revenue_source: carbon_payment
@@ -959,15 +1047,16 @@ objects:
     mixed_economics: false
   lifecycle:
     existence: established
-    existence_basis: Bond priced 13 August 2024 and outstanding.
+    existence_basis: Bond priced 13 August 2024, issued/settled 20 August 2024 and outstanding.
     capital_formation: closed
-    capital_formation_basis: USD 225 million issued at pricing on 13 August 2024.
+    capital_formation_basis: USD 225 million priced on 13 August 2024 and issued/settled on 20 August 2024.
     operation: operating
     operation_basis: Bond outstanding; fixed coupon obligations running.
     closure: open
     closure_basis: Documented maturity 31 July 2033 is in the future (World Bank case study).
     investor_accessibility: unresolved
-    investor_accessibility_basis: Secondary market availability is not addressed in the recovered sources.
+    investor_accessibility_basis: The note is listed on the Luxembourg Stock Exchange, but listing does
+      not establish current secondary-market liquidity or investor access.
   unresolved:
   - element: F-10-L5.payer
     what_is_missing: whether HSBC acts as principal or conduit under the forward flow agreement, which
@@ -975,9 +1064,15 @@ objects:
   - element: F-10-L1.return_expectation
     what_is_missing: the expected value of the CRU-linked variable component, without which concessionality
       of the overall expectation cannot be established
-  - element: transaction documentation
-    what_is_missing: offering circular, pricing supplement or term sheet; the source-access manifest records
-      that no bond documentation is among the cited sources and none was recoverable
+  - element: F-10-L4.realisation
+    what_is_missing: any realised Mombak milestone instalment under the eleven-instalment schedule
+  - element: F-10-L3.realisation
+    what_is_missing: any realised CRU-linked interest payment or settlement history
+  - element: F-10-L3.amount
+    what_is_missing: the final Target CRU Linked Interest Amount, which depends on eligible project Confirmations
+  - element: lifecycle.investor_accessibility
+    what_is_missing: current secondary-market liquidity or demonstrated trading access; listing alone does
+      not establish either
   escalations: []
   uncertainty: This record is unusually well evidenced by Batch-1 standards because the issuer published
     a transaction case study. The residual gaps are documentary rather than interpretive.
@@ -2341,11 +2436,11 @@ objects:
         page and EUR 2 million collected in 2023 per Option Finance.'
       payment_object: biodiversity_outcome
       payment_driver: discretionary
-      payer_benefit: unknown
-      payer_benefit_basis: An evidence gap, not a vocabulary gap. The recovered sources establish that
-        contributors receive no financial return and describe no other benefit. French mecenat commonly
-        carries a fiscal benefit, but no recovered source evidences one on this fund, so recording other_evidenced
-        would itself be the inference CM-75 forbids.
+      payer_benefit: other_evidenced
+      payer_benefit_basis: WWF's Nature Impact contributor terms state that eligible contributions may
+        qualify for tax deductions and that contributors may receive ex-ante impact attestations. This
+        is evidenced fiscal/impact treatment, not financial investor return or a tradeable credit; the
+        evidence does not establish that every contributor claimed or received the benefit.
       binding_instrument: unknown
       binding_instrument_basis: Neither recovered source describes what binds a contributor to contribute;
         the ORE binds the land, not the payer.
@@ -2358,8 +2453,9 @@ objects:
         relationship_state: realised
         payer_state: class_identified
         note: Membership of the contributor class changes over the raise; the EUR 2 million is a 2023
-          figure and the named list is the position as at 2026-08-26. The claim is not recorded as timeless
-          (E12, CM-76).
+          figure, 33 companies supported the programme during the May 2023–June 2025 reporting period,
+          and the named list is the position as at 2026-08-26. The claim is not recorded as timeless (E12,
+          CM-76).
     evidence:
     - source_ref: Option Finance, 12 May 2023 (opened 2026-08-26)
       linkage: explicit
@@ -2369,6 +2465,11 @@ objects:
       linkage: explicit
       statement: explicit_fact
       confidence: medium
+    - source_ref: 'research/OSTROM_GOLDEN_RECORD_PROFILE_GAP_CLOSURE_v1.md §4/§9, citing WWF France,
+        Nature Impact Activity Report, May 2023–June 2025 (published 2025; accessed 2026-08-31)'
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
     uncertainty: payment_object is single-valued (CM-74). The fund states both a biodiversity objective
       and a climate objective of 400,000 tonnes of additional CO2 storage over thirty years, but no separate
       carbon payment, credit or carbon counterparty is evidenced; carbon is a stated co-outcome of one
@@ -2405,6 +2506,11 @@ objects:
       economic_type: unresolved
       basis: No disbursed amount is stated in the recovered sources; only the minimum 70% allocation rule.
       period: null
+    attributes:
+      programme_activity:
+        first_call: five projects with EUR 2.965 million allocated/committed through 2025-06
+        second_call: seven winners selected in 2025
+        semantic_boundary: committed or selected; neither state establishes cash disbursement
     payer:
       payer_state: not_applicable
       upstream_payer_leg: F-121-L1
@@ -2420,6 +2526,11 @@ objects:
       linkage: explicit
       statement: explicit_fact
       confidence: medium
+    - source_ref: 'research/OSTROM_GOLDEN_RECORD_PROFILE_GAP_CLOSURE_v1.md §4/§9, citing WWF France,
+        Nature Impact Activity Report, May 2023–June 2025 and second-call announcement (accessed 2026-08-31)'
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
     uncertainty: 'conditionality is unresolved: whether project-holder payments are contingent on verified
       maintenance or are fixed under the ORE is not stated in either recovered source, and C7 requires
       that distinction to be preserved rather than guessed.'
@@ -2465,7 +2576,9 @@ objects:
       basis: 'Derived from the capital side on positive evidence, not from the absence of a capital record
         (CM-50, CM-51). Option Finance quotes WWF France directly: "il n''y a pas de retour sur investissement
         pour les entreprises qui nous financent". Contributors are payers, not capital providers seeking
-        return, and no capital_return relationship exists to attribute.'
+        return, and no capital_return relationship exists to attribute. Newer WWF programme materials
+        describe potential tax deductions and ex-ante impact attestations; neither is a financial return,
+        a tradeable credit or evidence of a capital-return relationship.'
       confidence: medium
   derived:
     qualifying_payment_state: operating
@@ -2480,11 +2593,21 @@ objects:
     mixed_economics: false
   lifecycle:
     existence: established
-    existence_basis: Fund launched and collecting; EUR 2 million raised in 2023.
+    existence_basis: Programme launched 10 May 2023 and remains operational; five first-call projects
+      and seven second-call winners selected in 2025 are evidenced.
     capital_formation: raising
     capital_formation_basis: EUR 40 million objective over ten years; EUR 2 million collected in 2023.
+      WWF separately reports EUR 6 million secured from launch through June 2025 and EUR 7.7 million of
+      total secured resources through end-2026 including future commitments. Those source-defined secured
+      totals are not encoded as monetary Amounts because Frozen V1 has no `capital_secured` economic type
+      and the evidence does not split the EUR 6 million between cash received and commitments. The
+      May 2023–June 2025 secured-resource mix is reported as 89% companies, 10% individuals/legacies and
+      1% public subsidy; 33 companies supported the programme during that reporting period. The mix is
+      not used to infer absolute amounts, receipt states or additional payment Legs.
     operation: operating
-    operation_basis: Initial project calls completed; habitat trees under protection.
+    operation_basis: Five first-call projects received EUR 2.965 million of allocation/commitment; EUR
+      4.4 million was committed across programme uses through June 2025; seven second-call winners were
+      selected in 2025. Commitment and selection do not establish disbursement.
     closure: unresolved
     investor_accessibility: not_applicable
     investor_accessibility_basis: 'There are no investors: contributors receive no financial return, so
@@ -2496,6 +2619,20 @@ objects:
     economic_type: capital_target
     basis: 'WWF France: ''Lever 40M sur 10 ans''; Option Finance: ''plus de 40 millions'' over ten years.'
     period: ten years from 2023
+  - value: 4400000
+    currency: EUR
+    economic_type: capital_committed
+    basis: 'WWF Nature Impact Activity Report, May 2023–June 2025: EUR 4.4 million committed through June
+      2025 across first-call field projects and programme operation. This is committed, not necessarily
+      disbursed, and is not aggregated with the EUR 2 million collected in 2023.'
+    period: from launch through 2025-06
+  - value: 2965000
+    currency: EUR
+    economic_type: capital_committed
+    basis: 'WWF Nature Impact Activity Report, May 2023–June 2025: EUR 2.965 million allocated/committed
+      to the five first-call field projects. This is a subset of the EUR 4.4 million total committed and
+      is not a separate additive total or proof of cash disbursement.'
+    period: first call, from launch through 2025-06
   quantities:
   - quantity_type: target_area
     value: 15000
@@ -2507,15 +2644,21 @@ objects:
     basis: 'WWF France and Option Finance: 400,000 tonnes of additional CO2 storage over thirty years.'
   unresolved:
   - element: F-121-L2.amount
-    what_is_missing: amounts actually disbursed to project holders; only the minimum 70% allocation rule
-      is published
-  - element: F-121-L1.payer.payer_benefit
-    what_is_missing: any evidenced benefit to contributors, fiscal or otherwise
+    what_is_missing: amounts actually disbursed to project holders; EUR 2.965 million is reported as
+      allocated/committed and EUR 4.4 million as total committed, not as cash paid
+  - element: F-121-L1.payer.payer_benefit_realisation
+    what_is_missing: whether any particular contributor claimed or received a tax deduction or impact
+      attestation; eligibility and programme treatment are not actual receipt
   - element: F-121-L2.conditionality
     what_is_missing: whether project-holder payments are performance-contingent or fixed
   - element: ORE contract instruments
     what_is_missing: the ORE instruments themselves; the source-access manifest records that they are
       not among the cited sources
+  - element: source-reported secured resource totals
+    what_is_missing: the EUR 6 million secured through June 2025 is not split between cash received and
+      commitments, and the EUR 7.7 million through end-2026 mixes existing secured resources with future
+      commitments; Frozen V1 has no monetary `capital_secured` type, so neither total is forced into
+      `capital_raised` or `capital_committed`
   escalations: []
   uncertainty: Both sources are French-language and were read in French; the pointer bases quote the French
     verbatim where the wording carries the judgement. Two hectare figures appear on WWF France's page
@@ -2570,7 +2713,8 @@ objects:
     b2_2_relationship_evidenced:
       state: met
       basis: 'An allocation and a contractual term are evidenced, which is what B2.2 requires; a realised
-        payment is not, and is not required. Allocation: 365 of the 490 acres of Carlshead Farm are designated
+        payment is not, and is not required. Allocation: 365 acres of the approximately 491-acre Carlshead
+        Farm estate are designated
         to operate as a biodiversity net gain habitat bank. Contractual term: "The farm will enter a conservation
         covenant, securing biodiversity delivery for 30-plus years" (Columbia Threadneedle). Prospective
         payment: "The scheme is expected to generate approximately 984 biodiversity units across 365 acres",
@@ -2626,11 +2770,12 @@ objects:
   designated_allocation:
     allocation_id: F-128-ALLOC-1
     object_uid: NF-F128-TPUT
-    basis: 365 of the 490 acres of Carlshead Farm, acquired by the Threadneedle Property Unit Trust, are
-      designated to operate as a biodiversity net gain habitat bank under a conservation covenant. This
-      is an attribute of the financing structure, not a Leg and not a Nature Relationship (B7, CM-26).
-    what_is_allocated: 365 of 490 acres of Carlshead Farm, held within the Threadneedle Property Unit
-      Trust
+    basis: 365 acres of the approximately 491-acre Carlshead Farm estate acquired by the Threadneedle
+      Property Unit Trust are designated to operate as a biodiversity net gain habitat bank under a
+      conservation covenant. This is an attribute of the financing structure, not a Leg and not a Nature
+      Relationship (B7, CM-26).
+    what_is_allocated: 365 acres within the approximately 491-acre Carlshead Farm estate held by the
+      Threadneedle Property Unit Trust
     nature_object: Habitat creation and maintenance generating approximately 984 off-site biodiversity
       units under the mandatory biodiversity net gain regime of the Environment Act 2021, secured by a
       conservation covenant for 30-plus years.
@@ -2638,9 +2783,9 @@ objects:
       value: null
       currency: GBP
       economic_type: designated_allocation
-      basis: Not disclosed. BE News records that the farm was bought at "an undisclosed price", and no
-        recovered source publishes a figure for the allocated 365 acres. Recorded as null rather than
-        as a stand-in figure (CM-28c, CM-81).
+      basis: No amount is disclosed for the allocated 365 acres. The later circa GBP 6 million figure
+        is the whole-farm acquisition price and cannot be substituted for the allocation amount. Recorded
+        as null rather than as a stand-in figure (CM-28c, CM-81).
       period: null
     allocation_boundary:
       narrower_financing_boundary: not_identifiable
@@ -2658,9 +2803,10 @@ objects:
       bounded_scope_note: This allocation may never be read as evidence of the size, capital, revenue
         or return of the Threadneedle Property Unit Trust, and never as evidence about Columbia Threadneedle
         Real Estate's wider assets under management. The manager-level AUM figure carried in the legacy
-        record appears nowhere in this encoding as an amount. The trust's total size is not recorded as
-        an Object amount, and the approximately GBP 17 million of anticipated revenue is a projection
-        attaching to the allocated 365 acres only, not to the trust.
+        record appears nowhere in this encoding as an amount. The circa GBP 6 million acquisition price
+        and modelled low-double-digit unlevered IRR attach to the whole-farm asset investment case, not
+        to the 365-acre allocation. The approximately GBP 17 million of anticipated revenue is a projection
+        attaching to the 365-acre allocation only, not realised revenue or an evidenced trust distribution.
     evidence:
     - source_ref: BE News (opened 2026-08-26)
       linkage: explicit
@@ -2686,6 +2832,10 @@ objects:
     to_entity:
       entity_ref: EN-TPUT
       identity: identified
+    intermediary:
+      entity_ref: EN-NATURERETURN
+      identity: identified
+      role_on_this_leg: specialist operating partner overseeing habitat design, regulatory compliance and market engagement
     nature_relationship: existence
     independent_evidence_basis: 'The manager''s own published statement establishes the object of the
       payment independently of any qualification conclusion: "The scheme is expected to generate approximately
@@ -2753,18 +2903,30 @@ objects:
     deployment_class: ordinary_return_seeking_deployment
     aggregation_boundary: at_delivery
     amount:
-      value: null
+      value: 6000000
       currency: GBP
       economic_type: capital_deployed
-      basis: 'BE News: the farm was acquired at ''an undisclosed price''.'
+      basis: 'Columbia Threadneedle, July 2026: circa GBP 6 million acquisition price for the whole
+        Carlshead Farm asset. This is not the amount of the 365-acre BNG allocation.'
       period: '2026'
     quantity:
       quantity_type: physical_asset_stock
-      value: 490
-      unit: acres (approximately 198 hectares)
-      basis: 'BE News: ''490-acre Carlshead Farm in North Yorkshire''; Agri Investor: ''198ha''.'
+      value: 491
+      unit: acres (approximately)
+      basis: 'Columbia Threadneedle, July 2026: 491-acre estate. Earlier governed secondary sources used
+        490 acres; the difference is treated as rounding and not as surveyed precision.'
+    attributes:
+      modelled_investment_case: Base-case low-double-digit unlevered IRR for the whole-farm asset acquisition;
+        modelled, not realised, not attributable to the 365-acre BNG allocation and not an evidenced
+        distribution to TPUT unit holders
     evidence:
     - source_ref: BE News (opened 2026-08-26)
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    - source_ref: 'research/OSTROM_GOLDEN_RECORD_PROFILE_GAP_CLOSURE_v1.md §5/§9, citing Columbia
+        Threadneedle, ''From policy to portfolio: investing in UK natural capital'', July 2026 (accessed
+        2026-08-31)'
       linkage: explicit
       statement: explicit_fact
       confidence: high
@@ -2827,9 +2989,11 @@ objects:
     attribution:
       state: unresolved
       link_basis: not_established
-      basis: Nothing about unit-holder returns is evidenced in the recovered sources, and under P-07 and
-        R20 no trust-level capital, revenue or return may be attributed to Nature without separate evidence
-        in any case. Coding fund_distribution would derive the form from the vehicle type (CM-49).
+      basis: The manager's base-case low-double-digit unlevered IRR is a modelled whole-asset investment
+        case, not a realised return and not a unit-holder distribution. Nothing establishes a legal or
+        economic path from BNG receipts to TPUT unit-holder returns, and under P-07 and R20 no trust-level
+        capital, revenue or return may be attributed to the 365-acre allocation without separate evidence.
+        Coding fund_distribution would derive the form from the vehicle type (CM-49).
       confidence: low
   derived:
     qualifying_payment_state: unresolved
@@ -2847,7 +3011,9 @@ objects:
     capital_formation_basis: The trust is open-ended and pre-existing; this record concerns an allocation
       within it, and no capital formation event is evidenced for the allocation.
     operation: operating
-    operation_basis: Farm acquired and entering the covenant; habitat bank not yet selling units.
+    operation_basis: Farm acquired and natural-capital operating partnership established. Registration,
+      released/issued units, executed sales and realised BNG receipts are not established by the reviewed
+      evidence.
     closure: unresolved
     investor_accessibility: unresolved
     investor_accessibility_basis: The trust is described as open-ended, which bears on accessibility at
@@ -2866,13 +3032,27 @@ objects:
   - element: F-128-L1.payer.payer_benefit
     what_is_missing: a statement of what the purchasing developer receives; the recovered sources establish
       the duty but not the benefit
-  - element: purchase price and fund share
-    what_is_missing: the acquisition price and the allocation's share of the trust; the legacy record
-      records both as unpublished, and the two subscription sources that might carry them were not accessible
+  - element: designated_allocation.monetary_amount
+    what_is_missing: the acquisition price is now established at circa GBP 6 million for the whole farm,
+      but the amount attributable to the 365-acre BNG allocation and the allocation's share of the trust
+      remain undisclosed
   - element: covenant counterparty and duration
     what_is_missing: the responsible body to which the conservation covenant runs, and its exact term
   - element: agricultural and lease revenue
     what_is_missing: any evidenced tenant, lease or agricultural payment on the remaining acreage
+  - element: designated_allocation.registration_status
+    what_is_missing: a Carlshead national-register reference or established registration status
+  - element: F-128-L1.quantity.unit_status
+    what_is_missing: issued or released units, allocated units, sold units and remaining unit balances;
+      the approximately 984 units remain projected
+  - element: F-128-L1.from_entity
+    what_is_missing: any named Carlshead buyer or allocating development
+  - element: F-128-L1.executed_sale
+    what_is_missing: any executed biodiversity-unit sale, purchase agreement, price or completed allocation
+  - element: F-128-L1.amount.realised_revenue
+    what_is_missing: any realised BNG receipt; the approximately GBP 17 million remains projected over ten years
+  - element: investor_return.distribution_linkage
+    what_is_missing: any legal or economic connection from BNG receipts to a distribution to TPUT unit holders
   escalations: []
   uncertainty: 'Source-access outcome. Two of the three cited sources for this record are subscription
     trade press: Carbon Pulse article number 534126 and BE News. BE News proved openly readable and carried
