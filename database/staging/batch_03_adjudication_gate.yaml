@@ -1,0 +1,1424 @@
+---
+batch:
+  batch_id: batch-03-adjudication-gate
+  authority: Product HQ authorisation relayed to 01 Database & Schema on 2026-08-31
+  encoded_at: '2026-08-31'
+  information_state: post_research_advisory + independent_frozen_v1_adjudication + pre_promotion
+  research_basis: research/OSTROM_BATCH_3_RESEARCH_DOSSIERS_AND_P0_CLOSURE_v1.md
+  frozen_baseline: database/migrations/V1_PRODUCTION_BASELINE_FREEZE.md
+  records_encoded:
+  - B3-YUBA
+  - B3-FONAFIFO
+  - B3-ANDGREEN
+  - B3-LCF3
+  - B3-CWA404
+  - B3-BLUEFIELD
+  - B3-NZETS-PERMANENT
+  - B3-PPEF
+  reserves_activated: []
+  reserves_explicitly_inactive:
+  - NYC Catskill/Delaware Watershed Protection
+  - Belize Blue Bond / debt conversion
+  - Even Flow
+  promotion_status: NOT PERFORMED
+  corpus_level_claims: none
+entities:
+  EN-YUBA-FRB-I:
+    name: FRB Yuba Project I LLC
+    entity_type: special_purpose_vehicle
+  EN-NFF:
+    name: National Forest Foundation
+    entity_type: nonprofit
+  EN-CAL-FIRE:
+    name: California Department of Forestry and Fire Protection (CAL FIRE)
+    entity_type: public_authority
+  EN-YUBA-WATER:
+    name: Yuba Water Agency
+    entity_type: public_authority
+  EN-FONAFIFO:
+    name: Fondo Nacional de Financiamiento Forestal (FONAFIFO)
+    entity_type: public_programme_administrator
+  EN-COSTA-RICA-TREASURY:
+    name: Government of Costa Rica public-revenue pool
+    entity_type: public_authority
+  EN-ANDGREEN:
+    name: Stichting andgreen.fund
+    entity_type: investment_fund
+  EN-LCF3-SICAV:
+    name: Livelihoods Carbon Fund 3 sub-fund of Livelihoods Funds SICAV-RAIF
+    entity_type: investment_fund
+  EN-GEF:
+    name: Global Environment Facility
+    entity_type: multilateral_fund
+  EN-USACE:
+    name: United States Army Corps of Engineers
+    entity_type: public_authority
+  EN-BLUEFIELD:
+    name: Bluefield Ranch Environmental Mitigation Bank LLC
+    entity_type: mitigation_bank
+  EN-DORAL:
+    name: City of Doral
+    entity_type: public_authority
+  EN-PORT-ST-LUCIE:
+    name: City of Port St. Lucie
+    entity_type: public_authority
+  EN-NZ-CROWN:
+    name: New Zealand Crown
+    entity_type: public_authority
+  EN-PALAU-GOV:
+    name: Government of the Republic of Palau
+    entity_type: public_authority
+  EN-PALAU-FISHERIES-TRUST:
+    name: Fisheries Protection Trust Fund
+    entity_type: public_fund
+  EN-PICRC:
+    name: Palau International Coral Reef Center
+    entity_type: public_research_institution
+  EN-PAN-FUND:
+    name: Protected Areas Network Fund
+    entity_type: public_fund
+objects:
+- object_uid: B3-YUBA#frb-i
+  name: Yuba I Forest Resilience Bond
+  object_class: vehicle
+  geography: California, United States
+  vehicle_entity: EN-YUBA-FRB-I
+  operating_entity: EN-YUBA-FRB-I
+  object_boundary: FRB Yuba Project I LLC is the financing Vehicle. Restoration implementation by NFF and the wider forest project are not substituted for the Vehicle; avoided costs remain payer rationale rather than a Leg or Economic Source.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: FRB Yuba Project I LLC is a named Blue Forest-owned financing vehicle with its own approximately USD 4 million lender capital and external implementation and reimbursement counterparties.
+      qualification_support: []
+      evidence:
+      - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: CAL FIRE reimbursement and Yuba Water service-payment relationships are evidenced, rather than inferred from avoided-cost benefits.
+      qualification_support:
+      - B3-YUBA-L3
+      - B3-YUBA-L4
+      evidence:
+      - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: Eligible forest-restoration work and ecologically mediated watershed and wildfire-risk services are the objects of the two receipts.
+      qualification_support:
+      - B3-YUBA-L3
+      - B3-YUBA-L4
+      evidence:
+      - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+        linkage: explicit
+        statement: analyst_interpretation
+        confidence: medium
+    b2_4_receiving_side:
+      state: met
+      basis: The Vehicle's own entity is the receiving and organising counterparty for the reimbursement and service-payment structure; NFF remains the implementation counterparty.
+      qualification_support:
+      - B3-YUBA-L3
+      - B3-YUBA-L4
+      evidence:
+      - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  legs:
+  - leg_id: B3-YUBA-L1
+    object_uid: B3-YUBA#frb-i
+    function: capital_in
+    from_entity:
+      identity: class_identified
+      entity_class: Yuba I lenders
+      class_basis: Blue Forest identifies Rockefeller Foundation, Gordon and Betty Moore Foundation, CSAA Insurance Group and Calvert Impact Capital as actual capital providers.
+    to_entity:
+      entity_ref: EN-YUBA-FRB-I
+      identity: identified
+    nature_relationship: terms
+    realisation: realised
+    conditionality: none
+    capital_type:
+    - debt
+    - concessional
+    return_expectation: unresolved
+    amount:
+      value: 4000000
+      currency: USD
+      economic_type: capital_raised
+      basis: approximate capital raised for Yuba I
+      period: project financing
+    payer:
+      payer_state: not_applicable
+      basis: Capital provision and a Nature use condition do not make the lenders Nature Payers.
+    evidence:
+    - source_ref: Blue Forest Yuba I project page
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-YUBA-L2
+    object_uid: B3-YUBA#frb-i
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-YUBA-FRB-I
+      identity: identified
+    to_entity:
+      entity_ref: EN-NFF
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: The project materials state that Yuba I capital financed NFF-led forest-restoration implementation; this fact is independent of the qualification verdict.
+    realisation: realised
+    conditionality: performance
+    deployment_class: ordinary_return_seeking_deployment
+    payer:
+      payer_state: not_applicable
+      basis: This is return-seeking deployment by the Vehicle, not a second Nature Payer relationship.
+    evidence:
+    - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-YUBA-L3
+    object_uid: B3-YUBA#frb-i
+    function: revenue_in
+    from_entity:
+      entity_ref: EN-CAL-FIRE
+      identity: identified
+    to_entity:
+      entity_ref: EN-YUBA-FRB-I
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: The case material identifies CAL FIRE reimbursement of eligible completed forest-restoration work, not an avoided-cost estimate.
+    realisation: realised
+    conditionality: performance
+    support_type: non_return_public_funding
+    payer:
+      payer_state: identified
+      payer_entity: EN-CAL-FIRE
+      basis: CAL FIRE's own grant resources funded eligible work reimbursement.
+      time_basis:
+      - phase: Yuba I implementation and close-out
+        effective_from: null
+        relationship_state: realised
+        payer_state: identified
+        note: The final payment schedule and allocation are not disclosed.
+    evidence:
+    - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-YUBA-L4
+    object_uid: B3-YUBA#frb-i
+    function: revenue_in
+    from_entity:
+      entity_ref: EN-YUBA-WATER
+      identity: identified
+    to_entity:
+      entity_ref: EN-YUBA-FRB-I
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: The case material states that Yuba Water paid for services created by ecologically mediated forest-restoration benefits; avoided costs explain willingness to pay but are not themselves encoded as payment.
+    realisation: realised
+    conditionality: performance
+    support_type: earned_revenue_or_payment
+    revenue_source: ecosystem_service_payment
+    payer:
+      payer_state: identified
+      payer_entity: EN-YUBA-WATER
+      basis: Yuba Water Agency is the service-payment counterparty whose own resources are diminished.
+      time_basis:
+      - phase: Yuba I service-payment period
+        effective_from: null
+        relationship_state: realised
+        payer_state: identified
+        note: Exact invoice and final allocation detail remain unresolved.
+    evidence:
+    - source_ref: Blue Forest Yuba I project page and US EPA Yuba case material
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-YUBA-L5
+    object_uid: B3-YUBA#frb-i
+    function: capital_return
+    from_entity:
+      entity_ref: EN-YUBA-FRB-I
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: Yuba I lenders
+      class_basis: Same evidenced lender class as B3-YUBA-L1.
+    nature_relationship: none
+    realisation: realised
+    conditionality: none
+    investor_return_form: unresolved
+    evidence:
+    - source_ref: Blue Forest Yuba I project page
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    uncertainty: All investor capital was reported returned in 2023 and lender rates were reported at 4% commercial and 1% concessionary. Frozen V1 has no typed form for ordinary loan/private-credit interest or principal repayment; `coupon` and `fund_distribution` are not substituted.
+  economic_support:
+  - support_id: B3-YUBA-ES1
+    legs:
+    - B3-YUBA-L3
+    support_type: non_return_public_funding
+  - support_id: B3-YUBA-ES2
+    legs:
+    - B3-YUBA-L4
+    support_type: earned_revenue_or_payment
+    revenue_source: ecosystem_service_payment
+  investor_return:
+  - form: unresolved
+    legs:
+    - B3-YUBA-L5
+    attribution:
+      state: unresolved
+      link_basis: not_established
+      basis: The evidence reports returned capital and lender rates but does not disclose the final allocation among principal, interest, fees and the two Vehicle sources; the return form also lacks a faithful current V1 value.
+      confidence: medium
+  lifecycle:
+    existence: established
+    capital_formation: closed
+    operation: closed
+    closure: closed
+    investor_accessibility: closed
+  derived:
+    qualifying_payment_state: operating
+    qualifying_payment_state_basis: At least one realised qualifying reimbursement/service-payment relationship is evidenced.
+    mixed_economics: true
+    mixed_economics_basis: Separate public reimbursement and earned ecosystem-service-payment support relationships are authored and must not be collapsed.
+  unresolved_items:
+  - element: final settlement
+    what_is_missing: lender-specific schedules and the final allocation among interest, principal, Blue Forest fees and the two Vehicle sources
+  representation_issue:
+    issue_class: empirical_v1_representation_failure
+    exact_relationship: B3-YUBA-L5 — ordinary loan/private-credit interest and principal returned by FRB Yuba Project I LLC to its lenders
+    evidence: Reported 4% commercial and 1% concessionary lender rates; all investor capital reported returned in 2023.
+    attempted_representation: capital_return with investor_return_form under the frozen five-value vocabulary
+    exact_failure: Frozen V1 has no ordinary loan/private-credit interest form and no principal-repayment form. `coupon` and `fund_distribution` would be false approximations; `unresolved` preserves the line but cannot express the known return form.
+    minimum_possible_change_if_authorised: Add distinct governed return-form values for ordinary loan/private-credit interest and principal repayment, without changing the Leg architecture.
+- object_uid: B3-FONAFIFO#psa
+  name: Costa Rica FONAFIFO Payment for Environmental Services programme
+  object_class: mechanism
+  geography: Costa Rica
+  vehicle_entity: null
+  operating_entity: EN-FONAFIFO
+  object_boundary: The statutory PSA programme is the Mechanism. FONAFIFO is programme administrator and contractual payer; fuel purchasers, taxpayers and water users are upstream funding/incidence classes, not substituted as payers on landholder contracts.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: Forestry Law 7575, regulations, manuals, contracts, monitoring rules and FONAFIFO governance establish a bounded repeatable transfer rule system.
+      qualification_support: []
+      evidence:
+      - source_ref: FONAFIFO Board Act 05-2025 and PSA programme legal and operational materials
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: The programme executes monitored contracts and payments to eligible landholders; the 2025 PSA 2.0 round reports 622 contracts and CRC 2.5 billion.
+      qualification_support:
+      - B3-FONAFIFO-L2
+      evidence:
+      - source_ref: FONAFIFO Board Act 05-2025
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: Recognised forest environmental services and associated stewardship restrictions are the object of the programme payments.
+      qualification_support:
+      - B3-FONAFIFO-L2
+      evidence:
+      - source_ref: FONAFIFO Board Act 05-2025 and PSA programme rules
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_4_receiving_side:
+      state: met
+      basis: The programme organises the common rules and FONAFIFO intermediates public revenue and makes the qualifying landholder payments.
+      qualification_support:
+      - B3-FONAFIFO-L2
+      evidence:
+      - source_ref: FONAFIFO Board Act 05-2025 and PSA programme rules
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  legs:
+  - leg_id: B3-FONAFIFO-L1
+    object_uid: B3-FONAFIFO#psa
+    function: revenue_in
+    from_entity:
+      entity_ref: EN-COSTA-RICA-TREASURY
+      identity: identified
+    to_entity:
+      entity_ref: EN-FONAFIFO
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: Forestry Law and programme finance rules earmark public-revenue sources, principally 3.5% of the fuel tax plus a water-use-fee share, to finance PSA environmental-service contracts.
+    realisation: continuing
+    conditionality: none
+    support_type: non_return_public_funding
+    payer:
+      payer_state: identified
+      payer_entity: EN-COSTA-RICA-TREASURY
+      basis: The public-revenue pool transfers programme funding; taxpayer and user incidence is not traced indefinitely.
+      time_basis:
+      - phase: current statutory programme
+        effective_from: null
+        relationship_state: continuing
+        payer_state: identified
+        note: The current-year source split remains unresolved.
+    evidence:
+    - source_ref: Costa Rica Forestry Law 7575 and FONAFIFO programme finance materials cited in the Batch 3 research dossier
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-FONAFIFO-L2
+    object_uid: B3-FONAFIFO#psa
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-FONAFIFO
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: eligible contracted landholders
+      class_basis: The 2025 PSA 2.0 round reports 622 actual contracts under the programme rules.
+    nature_relationship: existence
+    independent_evidence_basis: Programme contracts and monitoring requirements make recognised forest environmental services the payment object independently of the qualification conclusion.
+    realisation: continuing
+    conditionality: performance
+    deployment_class: procurement_payment_in_substance
+    amount:
+      value: 2500000000
+      currency: CRC
+      economic_type: realised_payment
+      basis: reported value of the 2025 PSA 2.0 round
+      period: '2025'
+    payer:
+      payer_state: identified
+      payer_entity: EN-FONAFIFO
+      basis: FONAFIFO is the contractual programme payer on the bounded landholder relationship.
+      time_basis:
+      - phase: 2025 PSA 2.0 round
+        effective_from: '2025'
+        relationship_state: realised
+        payer_state: identified
+        note: Individual contract performance is not inferred from the aggregate.
+    evidence:
+    - source_ref: FONAFIFO Board Act 05-2025
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  economic_support:
+  - support_id: B3-FONAFIFO-ES1
+    legs:
+    - B3-FONAFIFO-L1
+    support_type: non_return_public_funding
+  lifecycle:
+    existence: established
+    capital_formation: not_applicable
+    operation: operating
+    closure: open
+    investor_accessibility: not_applicable
+  derived:
+    qualifying_payment_state: continuing
+    qualifying_payment_state_basis: Reported programme payments and contracts span multiple periods, including the evidenced 2025 round.
+    mixed_economics: false
+  unresolved_items:
+  - element: current funding and contract performance
+    what_is_missing: current-year source split, individual contract performance and additionality/comparability across programme variants
+- object_uid: B3-ANDGREEN#fund
+  name: Fund
+  object_class: vehicle
+  geography: tropical forest jurisdictions
+  vehicle_entity: EN-ANDGREEN
+  operating_entity: EN-ANDGREEN
+  object_boundary: Analysis stops at Stichting andgreen.fund. Borrower interest, fees and principal debt service are Fund-boundary sources; borrower commodity revenue is not imported.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: Stichting andgreen.fund is an established Fund with audited accounts, capital-provider instruments and Fund-level lending.
+      qualification_support: []
+      evidence:
+      - source_ref: "&Green 2023 Annual Report and GCF FP212"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: Capital receipts, deployed senior/subordinated lending and realised Fund-level interest receipts are evidenced.
+      qualification_support:
+      - B3-ANDGREEN-L1
+      - B3-ANDGREEN-L2
+      - B3-ANDGREEN-L3
+      evidence:
+      - source_ref: "&Green 2023 Annual Report and GCF FP212"
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: unresolved
+      basis: Landscape Protection Plans and environmental/social conditions establish Nature-related lending terms, but the reviewed evidence does not establish an existence payment whose object is Nature as such or all P-14 antecedents for a designated allocation at the Fund boundary. A broad mandate, eligibility criteria and conditional terms are insufficient by themselves.
+      qualification_support: []
+      evidence:
+      - source_ref: "&Green 2023 Annual Report and GCF FP212"
+        linkage: explicit
+        statement: analyst_interpretation
+        confidence: medium
+    b2_4_receiving_side:
+      state: unresolved
+      basis: No B2.3-establishing existence relationship or valid designated-allocation path is established for the Fund entity.
+      qualification_support: []
+      evidence: []
+    qualification: unresolved
+  legs:
+  - leg_id: B3-ANDGREEN-L1
+    object_uid: B3-ANDGREEN#fund
+    function: capital_in
+    from_entity:
+      identity: class_identified
+      entity_class: public, concessional and private capital providers
+      class_basis: The audited and GCF materials identify grants, redeemable grants, concessional loans and the GCF/FMO package as actual Fund capital.
+    to_entity:
+      entity_ref: EN-ANDGREEN
+      identity: identified
+    nature_relationship: unclear
+    realisation: realised
+    conditionality: none
+    capital_type:
+    - grant
+    - debt
+    - concessional
+    return_expectation: unresolved
+    payer:
+      payer_state: unknown
+      basis: The aggregate combines return and non-return instruments and does not support one Nature Payer classification.
+    evidence:
+    - source_ref: "&Green 2023 Annual Report and GCF FP212"
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-ANDGREEN-L2
+    object_uid: B3-ANDGREEN#fund
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-ANDGREEN
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: financed tropical-commodity businesses
+      class_basis: The annual report identifies actual Fund lending and portfolio companies subject to Landscape Protection Plans and environmental/social conditions.
+    nature_relationship: terms
+    realisation: continuing
+    conditionality: performance
+    deployment_class: ordinary_return_seeking_deployment
+    payer:
+      payer_state: not_applicable
+      basis: Nature constrains lending terms; the loan deployment is not itself a Nature payment.
+    evidence:
+    - source_ref: "&Green 2023 Annual Report"
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-ANDGREEN-L3
+    object_uid: B3-ANDGREEN#fund
+    function: revenue_in
+    from_entity:
+      identity: class_identified
+      entity_class: "&Green portfolio borrowers"
+      class_basis: Audited 2023 Fund reporting records portfolio interest received from the lending portfolio.
+    to_entity:
+      entity_ref: EN-ANDGREEN
+      identity: identified
+    nature_relationship: terms
+    realisation: realised
+    conditionality: none
+    support_type: earned_revenue_or_payment
+    revenue_source: credit_service
+    instrument_form: borrower interest and debt service
+    amount:
+      value: 8200000
+      currency: USD
+      economic_type: realised_revenue
+      basis: portfolio interest received in audited 2023 reporting
+      period: '2023'
+    payer:
+      payer_state: not_applicable
+      basis: Borrower debt service is conventional credit-service revenue with Nature-related lending terms, not a payment for Nature.
+    evidence:
+    - source_ref: "&Green 2023 Annual Report"
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  economic_support:
+  - support_id: B3-ANDGREEN-ES1
+    legs:
+    - B3-ANDGREEN-L3
+    support_type: earned_revenue_or_payment
+    revenue_source: credit_service
+  lifecycle:
+    existence: established
+    capital_formation: operating
+    operation: operating
+    closure: unresolved
+    investor_accessibility: unresolved
+  derived:
+    qualifying_payment_state: unresolved
+    mixed_economics: false
+  unresolved_items:
+  - element: P-14 designated-allocation antecedents
+    what_is_missing: evidence that identifies the capital base, sufficiently defined qualifying uses, binding assignment/restriction and traceable capital-to-use boundary rather than only mandate, eligibility and loan-condition evidence
+  - element: capital-provider return
+    what_is_missing: actual beneficiary-value transfer/distribution rights and post-2023 consolidated performance
+- object_uid: B3-LCF3#subfund
+  name: Livelihoods Carbon Fund
+  object_class: vehicle
+  geography: global
+  vehicle_entity: EN-LCF3-SICAV
+  operating_entity: EN-LCF3-SICAV
+  object_boundary: LCF3 is the named sub-fund financing boundary within the Luxembourg SICAV-RAIF. LCF1/2 performance and unrelated Microsoft/Mombak structures are excluded.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: LCF3 is a named sub-fund with a EUR 150 million first close, evidenced capital providers and a 24-year Nature-based carbon-project portfolio.
+      qualification_support: []
+      evidence:
+      - source_ref: LCF3 2025 SFDR disclosure and LCF3 launch/model description
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: The sub-fund documents evidence a restricted capital allocation, project deployment and distinct corporate in-kind, financial-investor cash and GEF cash entitlements.
+      qualification_support:
+      - B3-LCF3-ALLOC-1
+      evidence:
+      - source_ref: LCF3 2025 SFDR disclosure and LCF3 launch/model description
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: The allocated capital is restricted to a defined portfolio of Nature-based carbon projects and verified carbon-credit output; the allocation satisfies P-14 independently of any projected delivery.
+      qualification_support:
+      - B3-LCF3-ALLOC-1
+      evidence:
+      - source_ref: LCF3 2025 SFDR disclosure and LCF3 launch/model description
+        linkage: explicit
+        statement: analyst_interpretation
+        confidence: medium
+    b2_4_receiving_side:
+      state: met
+      basis: The established sub-fund entity receives and organises the restricted capital base, deployment and differentiated investor entitlements at the same LCF3 boundary.
+      qualification_support:
+      - B3-LCF3-ALLOC-1
+      evidence:
+      - source_ref: LCF3 2025 SFDR disclosure and LCF3 launch/model description
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  designated_allocation:
+    allocation_id: B3-LCF3-ALLOC-1
+    object_uid: B3-LCF3#subfund
+    basis: LCF3's first-close capital is assigned to a 24-year portfolio of Nature-based carbon projects under the sub-fund's disclosed investment model.
+    what_is_allocated: LCF3 first-close capital base
+    nature_object: Nature-based carbon-project activities and verified carbon outcomes
+    monetary_amount:
+      value: 150000000
+      currency: EUR
+      economic_type: designated_allocation
+      basis: LCF3 first close
+      period: first close
+    allocation_boundary:
+      narrower_financing_boundary: not_identifiable
+      boundary_test_basis: The project portfolio is an investment/use layer; the reviewed evidence identifies no narrower sub-vehicle with its own capital and external capital-provider counterparty below LCF3.
+      qualifying_level: parent_vehicle
+      vehicle_level_attribution_prohibited: true
+      bounded_scope_note: The allocation supports LCF3 qualification only; it is not LCF1/2 performance, realised LCF3 issuance, realised credit delivery, cash receipt or distribution.
+    evidence:
+    - source_ref: LCF3 2025 SFDR disclosure and LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  legs:
+  - leg_id: B3-LCF3-L1
+    object_uid: B3-LCF3#subfund
+    function: capital_in
+    from_entity:
+      identity: class_identified
+      entity_class: participating corporate investors with in-kind credit entitlement
+      class_basis: The launch/model documents identify actual participating corporations and the in-kind distribution design.
+    to_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    nature_relationship: terms
+    realisation: realised
+    conditionality: none
+    capital_type:
+    - fund_commitment
+    - equity
+    return_expectation: unresolved
+    payer:
+      payer_state: not_applicable
+      basis: The carbon-credit entitlement changes the capital terms but does not make capital provision a Nature payment.
+    evidence:
+    - source_ref: LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-LCF3-L2
+    object_uid: B3-LCF3#subfund
+    function: capital_in
+    from_entity:
+      identity: class_identified
+      entity_class: LCF3 financial-return investors
+      class_basis: The LCF3 model identifies investors whose entitlement is cash distribution from monetised credits.
+    to_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    nature_relationship: terms
+    realisation: realised
+    conditionality: none
+    capital_type:
+    - fund_commitment
+    - equity
+    return_expectation: unresolved
+    payer:
+      payer_state: not_applicable
+      basis: Capital provision is not a Nature payment; the return relationship is encoded separately.
+    evidence:
+    - source_ref: LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-LCF3-L3
+    object_uid: B3-LCF3#subfund
+    function: capital_in
+    from_entity:
+      entity_ref: EN-GEF
+      identity: identified
+    to_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    nature_relationship: terms
+    realisation: realised
+    conditionality: none
+    capital_type:
+    - equity
+    - concessional
+    return_expectation: unresolved
+    payer:
+      payer_state: not_applicable
+      basis: GEF non-grant equity is capital and not a Nature payment.
+    evidence:
+    - source_ref: LCF3 2025 SFDR disclosure and launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-LCF3-L4
+    object_uid: B3-LCF3#subfund
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: LCF3 Nature-based carbon projects
+      class_basis: The SFDR and model disclosures define the 24-year project portfolio financed by LCF3.
+    nature_relationship: existence
+    independent_evidence_basis: The sub-fund disclosures independently state that capital finances identified Nature-based carbon-project activities and verified carbon outcomes.
+    realisation: continuing
+    conditionality: performance
+    deployment_class: ordinary_return_seeking_deployment
+    payer:
+      payer_state: not_applicable
+      basis: This is fund deployment, not a separate Nature Payer relationship.
+    evidence:
+    - source_ref: LCF3 2025 SFDR disclosure
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-LCF3-L5
+    object_uid: B3-LCF3#subfund
+    function: revenue_in
+    from_entity:
+      identity: unknown
+    to_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: LCF3's documented financial-investor and GEF mechanics require sale of carbon-credit dividends; no executed LCF3-specific offtake or buyer is established.
+    realisation: prospective
+    conditionality: performance
+    support_type: earned_revenue_or_payment
+    revenue_source: carbon_payment
+    payer:
+      payer_state: unknown
+      basis: The model identifies prospective carbon-credit monetisation but no executed LCF3 buyer or payment path.
+    evidence:
+    - source_ref: LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-LCF3-L6
+    object_uid: B3-LCF3#subfund
+    function: capital_return
+    from_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: participating corporate investors with in-kind credit entitlement
+      class_basis: Same evidenced corporate investor class as B3-LCF3-L1.
+    nature_relationship: existence
+    independent_evidence_basis: The fund model expressly provides for distribution of carbon credits in kind to participating corporate investors; the relationship is evidenced independently of qualification.
+    realisation: prospective
+    conditionality: performance
+    investor_return_form: fund_distribution
+    payer:
+      payer_state: not_applicable
+      basis: This is investor-facing return settled in transferable carbon credits, not a separate Nature payment with a Payer.
+    attributes:
+      settlement_medium: in-kind carbon credits; evidence-specific description, not a new controlled-vocabulary value
+    evidence:
+    - source_ref: LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    uncertainty: No LCF3-specific verified issuance or delivery is evidenced. Principal and positive return are not separated.
+  - leg_id: B3-LCF3-L7
+    object_uid: B3-LCF3#subfund
+    function: capital_return
+    from_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: LCF3 financial-return investors
+      class_basis: Same evidenced financial-investor class as B3-LCF3-L2.
+    nature_relationship: none
+    realisation: prospective
+    conditionality: performance
+    investor_return_form: fund_distribution
+    evidence:
+    - source_ref: LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    uncertainty: Cash distribution is designed to be funded by monetisation of credit dividends; no realised LCF3 payment is evidenced and principal versus positive return is not separated.
+  - leg_id: B3-LCF3-L8
+    object_uid: B3-LCF3#subfund
+    function: capital_return
+    from_entity:
+      entity_ref: EN-LCF3-SICAV
+      identity: identified
+    to_entity:
+      entity_ref: EN-GEF
+      identity: identified
+    nature_relationship: none
+    realisation: prospective
+    conditionality: performance
+    investor_return_form: fund_distribution
+    evidence:
+    - source_ref: LCF3 launch/model description
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    uncertainty: GEF cash repayment is intended after credits are sold; no realised sale or repayment is evidenced and the principal/positive-return split is unresolved.
+  economic_support:
+  - support_id: B3-LCF3-ES1
+    legs:
+    - B3-LCF3-L5
+    support_type: earned_revenue_or_payment
+    revenue_source: carbon_payment
+  investor_return:
+  - form: fund_distribution
+    legs:
+    - B3-LCF3-L6
+    attribution:
+      state: not_applicable
+      link_basis: not_applicable
+      basis: The in-kind carbon-credit distribution is itself the evidenced Investor Return relationship. No separate Nature-linked payment-to-return link is claimed and no payment engine is invented.
+      confidence: medium
+  - form: fund_distribution
+    legs:
+    - B3-LCF3-L7
+    attribution:
+      state: attributable_to_specific_engine
+      link_basis: instrument_mechanics
+      engines:
+      - carbon_payment
+      engine_support_legs:
+      - B3-LCF3-L5
+      basis: The fund model affirmatively links monetisation of carbon-credit dividends to cash distributions and supplies the matching mechanics; this is prospective and does not establish a realised sale or payment.
+      confidence: medium
+  - form: fund_distribution
+    legs:
+    - B3-LCF3-L8
+    attribution:
+      state: attributable_to_specific_engine
+      link_basis: instrument_mechanics
+      engines:
+      - carbon_payment
+      engine_support_legs:
+      - B3-LCF3-L5
+      basis: GEF repayment is expressly intended in cash after credits are sold; this establishes prospective economic support only.
+      confidence: medium
+  lifecycle:
+    existence: established
+    capital_formation: closed
+    operation: operating
+    closure: open
+    investor_accessibility: closed_to_new_investors
+  derived:
+    qualifying_payment_state: prospective
+    qualifying_payment_state_basis: LCF3-specific credit sales, deliveries and cash distributions are designed but not evidenced as contracted or realised; qualification rests independently on the designated allocation.
+    mixed_economics: false
+  unresolved_items:
+  - element: LCF3 performance and returns
+    what_is_missing: LCF3-specific verified issuance, credit deliveries, executed offtakes, cash distributions and GEF repayment
+- object_uid: B3-CWA404#mechanism
+  name: US Clean Water Act §404 mitigation-banking mechanism
+  object_class: mechanism
+  geography: United States
+  vehicle_entity: null
+  operating_entity: EN-USACE
+  object_boundary: The bounded 2008 Rule and implementing federal regulations constitute the Mechanism. Individual banks, permittees and projects remain participants/counterparties and do not automatically become Objects.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: The 2008 EPA/USACE rule and 33 CFR Parts 325/332 and 40 CFR Part 230 establish a bounded repeatable rule system with participant classes, bank instruments, service areas, credit-release conditions, ledgers and transfer rules.
+      qualification_support: []
+      evidence:
+      - source_ref: EPA/USACE 2008 Compensatory Mitigation Rule and current USACE bank-instrument materials
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: The rule system governs actual class-level purchases and transfers of approved mitigation credits from bank sponsors to permittees with remaining compensatory obligations.
+      qualification_support:
+      - B3-CWA404-L1
+      evidence:
+      - source_ref: EPA CWA §404 mitigation-bank overview and 2008 Rule
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: The transferred credit represents compensatory aquatic-resource restoration, establishment, enhancement or preservation obligations as such.
+      qualification_support:
+      - B3-CWA404-L1
+      evidence:
+      - source_ref: EPA CWA §404 mitigation-bank overview and 2008 Rule
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_4_receiving_side:
+      state: met
+      basis: The Mechanism organises the third-party transfer rule, credit formation/release, service area, ledger debit and transfer of mitigation responsibility.
+      qualification_support:
+      - B3-CWA404-L1
+      evidence:
+      - source_ref: EPA/USACE 2008 Compensatory Mitigation Rule
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  legs:
+  - leg_id: B3-CWA404-L1
+    object_uid: B3-CWA404#mechanism
+    function: revenue_in
+    from_entity:
+      identity: class_identified
+      entity_class: "§404 permittees with remaining compensatory-mitigation obligations"
+      class_basis: Federal rules establish and govern actual permittees using mitigation-bank credits after avoidance and minimisation.
+    to_entity:
+      identity: class_identified
+      entity_class: approved mitigation-bank sponsors
+      class_basis: Federal rules and bank instruments establish actual approved sponsors that sell released credits within service areas.
+    nature_relationship: existence
+    independent_evidence_basis: The governing rules make compensatory aquatic-resource mitigation credits the object of the class-level transfer; the relationship is not an invented individual sale and does not depend on the qualification verdict.
+    realisation: continuing
+    conditionality: performance
+    support_type: earned_revenue_or_payment
+    revenue_source: biodiversity_payment
+    payer:
+      payer_state: class_identified
+      payer_class: "§404 permittees purchasing credits to satisfy remaining permit obligations"
+      class_basis: The statutory and regulatory duty establishes the participating payer class.
+      basis: The permittee's own resources are diminished by the credit purchase; the regulator is not the Payer merely because it sets the rule.
+      time_basis:
+      - phase: purchase under an effective permit and approved bank instrument
+        effective_from: null
+        relationship_state: continuing
+        payer_state: class_identified
+        note: No national price or market-wide transaction total is inferred.
+    evidence:
+    - source_ref: EPA CWA §404 mitigation-bank overview and 2008 Rule
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-CWA404-L2
+    object_uid: B3-CWA404#mechanism
+    function: contractual_term
+    from_entity:
+      entity_ref: EN-USACE
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: approved mitigation-bank sponsors and permittees
+      class_basis: The regulation and bank instruments bind actual approved participants.
+    nature_relationship: terms
+    realisation: continuing
+    conditionality: performance
+    binds: Credit release schedules, ecological milestones, service areas, ledgers, long-term protection, monitoring, financial assurances and transfer of mitigation responsibility under the §404 rule system.
+    payer:
+      payer_state: not_applicable
+      basis: These are mechanism terms; the qualifying payment is represented separately on B3-CWA404-L1.
+    evidence:
+    - source_ref: EPA/USACE 2008 Compensatory Mitigation Rule and current USACE California instrument template
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  lifecycle:
+    existence: established
+    capital_formation: not_applicable
+    operation: operating
+    closure: open
+    investor_accessibility: not_applicable
+  derived:
+    qualifying_payment_state: continuing
+    qualifying_payment_state_basis: The bounded federal rule system governs realised transfers across periods; the class relationship is not a fictitious individual transaction.
+    mixed_economics: false
+  mechanism_observations:
+  - observation: Credit releases are staged against milestones and performance, a sale debits the ledger and transfers mitigation responsibility, and USACE does not set one national price.
+    representation_boundary: These are mechanism-wide rules and are not expanded into bank-specific release, price, volume, sponsor-cost or investor-return Legs.
+  unresolved_items:
+  - element: market and sponsor economics
+    what_is_missing: market-wide realised price/volume, sponsor cost and return distributions, bank-specific release timing and long-term stewardship funding
+- object_uid: B3-BLUEFIELD#bank
+  name: Bluefield Ranch Environmental Mitigation Bank
+  object_class: vehicle
+  geography: Florida, United States
+  vehicle_entity: EN-BLUEFIELD
+  operating_entity: EN-BLUEFIELD
+  object_boundary: Bluefield Ranch Environmental Mitigation Bank LLC is the independent bank Vehicle. The CWA/Florida regulatory mechanisms are enabling rule systems, not substitutes for Bluefield's own transaction boundary.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: The LLC, SFWMD permit, USACE instrument identifiers, approximately 2, 695-acre bank and external counterparties establish an independent bank Vehicle.
+      qualification_support: []
+      evidence:
+      - source_ref: SFWMD permit/reservation materials, Florida DEP State 404 report and municipal records cited in the Batch 3 dossier
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: A City of Doral-approved USD 96, 250 mitigation-credit payment and other separately bounded proposed/reservation records establish external transaction machinery.
+      qualification_support:
+      - B3-BLUEFIELD-L1
+      evidence:
+      - source_ref: City of Doral minutes
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: Approved wetland-mitigation credits and the associated compensatory habitat obligation are the object of the Doral payment.
+      qualification_support:
+      - B3-BLUEFIELD-L1
+      evidence:
+      - source_ref: City of Doral minutes and Bluefield permit materials
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_4_receiving_side:
+      state: met
+      basis: Bluefield's own LLC is the identified receiving/selling bank party on the qualifying credit-payment path.
+      qualification_support:
+      - B3-BLUEFIELD-L1
+      evidence:
+      - source_ref: City of Doral minutes and Bluefield permit materials
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  legs:
+  - leg_id: B3-BLUEFIELD-L1
+    object_uid: B3-BLUEFIELD#bank
+    function: revenue_in
+    from_entity:
+      entity_ref: EN-DORAL
+      identity: identified
+    to_entity:
+      entity_ref: EN-BLUEFIELD
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: City minutes approve a USD 96,250 payment to obtain mitigation credits linked to road permits; the payment and credit object are evidenced independently of qualification.
+    realisation: realised
+    conditionality: none
+    support_type: earned_revenue_or_payment
+    revenue_source: biodiversity_payment
+    amount:
+      value: 96250
+      currency: USD
+      economic_type: realised_payment
+      basis: City of Doral-approved mitigation-credit payment
+      period: approval/payment record
+    payer:
+      payer_state: identified
+      payer_entity: EN-DORAL
+      basis: The City is the identified counterparty whose resources fund the credit purchase.
+      time_basis:
+      - phase: Doral road-permit mitigation purchase
+        effective_from: null
+        relationship_state: realised
+        payer_state: identified
+        note: No broader Bluefield revenue series is inferred.
+    evidence:
+    - source_ref: City of Doral minutes
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-BLUEFIELD-L2
+    object_uid: B3-BLUEFIELD#bank
+    function: revenue_in
+    from_entity:
+      entity_ref: EN-PORT-ST-LUCIE
+      identity: identified
+    to_entity:
+      entity_ref: EN-BLUEFIELD
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: Port St. Lucie materials identify a proposed agreement and estimate for 0.34 Bluefield credits required for wastewater tanks; prospective status is retained.
+    realisation: prospective
+    conditionality: unresolved
+    support_type: earned_revenue_or_payment
+    revenue_source: biodiversity_payment
+    amount:
+      value: 93500
+      currency: USD
+      economic_type: projected_revenue
+      basis: municipal estimate for 0.34 required credits; not an executed or paid amount
+      period: proposal
+    payer:
+      payer_state: identified
+      payer_entity: EN-PORT-ST-LUCIE
+      basis: The City is the named prospective buyer; final settlement is not established.
+    evidence:
+    - source_ref: Port St. Lucie decision record and final minutes
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  economic_support:
+  - support_id: B3-BLUEFIELD-ES1
+    legs:
+    - B3-BLUEFIELD-L1
+    - B3-BLUEFIELD-L2
+    support_type: earned_revenue_or_payment
+    revenue_source: biodiversity_payment
+  lifecycle:
+    existence: established
+    capital_formation: unresolved
+    operation: operating
+    closure: open
+    investor_accessibility: unresolved
+  derived:
+    qualifying_payment_state: operating
+    qualifying_payment_state_basis: The Doral record evidences at least one realised qualifying mitigation-credit payment; proposed and reservation records remain separate.
+    mixed_economics: false
+  unresolved_items:
+  - element: capital and complete revenue series
+    what_is_missing: ownership/capital stack, total released and sold credits, Port St. Lucie final settlement, price history, receipt allocation, investor return and long-term management funding
+- object_uid: B3-NZETS-PERMANENT#mechanism
+  name: New Zealand ETS permanent post-1989 forestry
+  object_class: mechanism
+  geography: New Zealand
+  vehicle_entity: null
+  operating_entity: EN-NZ-CROWN
+  object_boundary: The permanent post-1989 forestry category effective 1 January 2023 is the bounded statutory sub-mechanism. Standard post-1989 forestry and the general NZU secondary market are contextual and not merged into it.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: Mandatory stock-change accounting, a minimum 50-year commitment, restricted clear-felling, tagged permanent-forest NZUs and specific surrender/penalty rules establish a bounded repeatable statutory rule system.
+      qualification_support: []
+      evidence:
+      - source_ref: MPI permanent-forestry guidance, MfE NZ ETS operation guidance and Climate Change Response Act
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: The statute defines a conditional non-cash NZU transfer from the Crown to registered permanent-forest participants as verified carbon stock grows.
+      qualification_support:
+      - B3-NZETS-L1
+      evidence:
+      - source_ref: MPI permanent-forestry guidance and Climate Change Response Act
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: Verified forest carbon-stock growth and the associated long-term permanence obligation are the object and condition of the NZU entitlement.
+      qualification_support:
+      - B3-NZETS-L1
+      evidence:
+      - source_ref: MPI permanent-forestry guidance and Climate Change Response Act
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_4_receiving_side:
+      state: met
+      basis: The statutory sub-mechanism organises participant eligibility, carbon accounting, registry issuance, surrender and penalty rules.
+      qualification_support:
+      - B3-NZETS-L1
+      evidence:
+      - source_ref: MPI permanent-forestry guidance and Climate Change Response Act
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  legs:
+  - leg_id: B3-NZETS-L1
+    object_uid: B3-NZETS-PERMANENT#mechanism
+    function: revenue_in
+    from_entity:
+      entity_ref: EN-NZ-CROWN
+      identity: identified
+    to_entity:
+      identity: class_identified
+      entity_class: registered permanent post-1989 forestry participants
+      class_basis: Statutory registration and accounting rules establish the participant class and its entitlement.
+    nature_relationship: existence
+    independent_evidence_basis: Statute and MPI rules directly condition tagged NZU issuance on verified forest carbon-stock growth and permanent-category obligations, independent of qualification.
+    realisation: contracted
+    conditionality: performance
+    support_type: other_evidenced_support
+    payer:
+      payer_state: not_applicable
+      basis: NZU issuance is a non-cash unit allocation by the Crown, not a payment that diminishes a Nature Payer's cash resources.
+    attributes:
+      settlement_medium: tagged NZUs allocated to the participant registry account; non-cash issuance
+    evidence:
+    - source_ref: MPI permanent-forestry guidance and Climate Change Response Act
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    uncertainty: The reviewed evidence establishes the statutory entitlement and mechanics, but not a named permanent-category issuance or sale.
+  economic_support:
+  - support_id: B3-NZETS-ES1
+    legs:
+    - B3-NZETS-L1
+    support_type: other_evidenced_support
+  lifecycle:
+    existence: established
+    capital_formation: not_applicable
+    operation: operating
+    closure: open
+    investor_accessibility: not_applicable
+  derived:
+    qualifying_payment_state: contracted
+    qualifying_payment_state_basis: The transfer entitlement is statutory and conditional, but no named permanent-category NZU issuance or later cash sale is established in the reviewed evidence.
+    mixed_economics: false
+  mechanism_observations:
+  - observation: A later secondary-market NZU buyer may create a cash carbon-payment relationship, while covered emitters' surrender obligations sustain demand.
+    representation_boundary: No permanent-category-specific named sale is evidenced, so no buyer, cash receipt, price or Investor Return Leg is authored.
+  unresolved_items:
+  - element: permanent-category realisation and market economics
+    what_is_missing: named sales traceable to tagged permanent-forest NZUs, price differential, participant costs/financing/returns, and current hectares/issuance/sales
+- object_uid: B3-PPEF#mechanism
+  name: Palau Pristine Paradise Environmental Fee
+  object_class: mechanism
+  geography: Palau
+  vehicle_entity: null
+  operating_entity: EN-PALAU-GOV
+  object_boundary: The statutory USD 100 ticket-linked PPEF collection and allocation rule is the Mechanism. Collection, statutory allocation, appropriation and realised final expenditure remain separate; non-Nature shares are not attributed to conservation.
+  qualification:
+    b2_1_identifiable_object:
+      state: met
+      basis: RPPL 10-2 and RPPL 10-35 establish a bounded mandatory ticket-linked fee, carrier collection/remittance, recipient shares and statutory allocation rule.
+      qualification_support: []
+      evidence:
+      - source_ref: RPPL 10-2 and RPPL 10-35
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_2_relationship_evidenced:
+      state: met
+      basis: International passengers pay the mandatory fee and the statute assigns USD 40 of each USD 100 collection directly to three Nature/conservation recipients.
+      qualification_support:
+      - B3-PPEF-L1
+      evidence:
+      - source_ref: RPPL 10-2 and RPPL 10-35
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    b2_3_nature_object_as_such:
+      state: met
+      basis: Only the separately quantified USD 5 fisheries-protection, USD 5 marine-sanctuary administration and USD 30 Green Fee/PAN components are treated as Nature-directed; the remaining USD 60 is excluded from the qualifying claim.
+      qualification_support:
+      - B3-PPEF-L1
+      evidence:
+      - source_ref: RPPL 10-2 and RPPL 10-35
+        linkage: explicit
+        statement: analyst_interpretation
+        confidence: medium
+    b2_4_receiving_side:
+      state: met
+      basis: The statutory mechanism organises carrier collection/remittance and the fixed allocation of the qualifying component to named public recipients.
+      qualification_support:
+      - B3-PPEF-L1
+      evidence:
+      - source_ref: RPPL 10-2 and RPPL 10-35
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+    qualification: qualifies
+  legs:
+  - leg_id: B3-PPEF-L1
+    object_uid: B3-PPEF#mechanism
+    function: revenue_in
+    from_entity:
+      identity: class_identified
+      entity_class: international passengers subject to PPEF
+      class_basis: The statute conditions international travel and requires the fee from the actual passenger class through carrier collection.
+    to_entity:
+      entity_ref: EN-PALAU-GOV
+      identity: identified
+    intermediary:
+      identity: class_identified
+      entity_class: collecting and remitting carriers
+      class_basis: RPPL 10-2 establishes carrier collection/remittance.
+    nature_relationship: existence
+    independent_evidence_basis: The statutory formula separates USD 40 of every collected USD 100 fee for fisheries protection, marine-sanctuary administration and the Green Fee/PAN; only that component is encoded as the qualifying relationship.
+    realisation: realised
+    conditionality: none
+    support_type: earned_revenue_or_payment
+    revenue_source: fee_revenue
+    amount:
+      value: 40
+      currency: USD
+      economic_type: realised_payment
+      basis: nature-earmarked component of each mandatory USD 100 PPEF collection; not a gross-receipt figure
+      period: per collected fee under current statutory allocation
+    payer:
+      payer_state: class_identified
+      payer_class: international passengers subject to PPEF
+      class_basis: The statutory duty establishes the payer class; carriers collect/remit as intermediaries.
+      basis: The passenger's own resources are diminished by the mandatory ticket-linked fee; the carrier is not substituted as Payer.
+      time_basis:
+      - phase: PPEF collection under current allocation law
+        effective_from: null
+        relationship_state: realised
+        payer_state: class_identified
+        note: Current gross collections/remittances remain unresolved.
+    evidence:
+    - source_ref: RPPL 10-2 and RPPL 10-35
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+    uncertainty: The USD 60 airport, state and Treasury shares are outside this Nature-payment amount and are not assumed to finance Nature.
+  - leg_id: B3-PPEF-L2
+    object_uid: B3-PPEF#mechanism
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-PALAU-GOV
+      identity: identified
+    to_entity:
+      entity_ref: EN-PALAU-FISHERIES-TRUST
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: The statute assigns USD 5 per collected fee to the Fisheries Protection Trust Fund.
+    realisation: contracted
+    conditionality: none
+    deployment_class: downstream_movement_of_identified_nature_payment
+    allocation_rule: USD 5 per collected PPEF
+    payer:
+      payer_state: not_applicable
+      upstream_payer_leg: B3-PPEF-L1
+      basis: Downstream statutory allocation; the passenger Payer is counted once on B3-PPEF-L1.
+    evidence:
+    - source_ref: RPPL 10-2 and RPPL 10-35
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-PPEF-L3
+    object_uid: B3-PPEF#mechanism
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-PALAU-GOV
+      identity: identified
+    to_entity:
+      entity_ref: EN-PICRC
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: The statute assigns USD 5 per collected fee to PICRC for Palau National Marine Sanctuary administration.
+    realisation: contracted
+    conditionality: none
+    deployment_class: downstream_movement_of_identified_nature_payment
+    allocation_rule: USD 5 per collected PPEF
+    payer:
+      payer_state: not_applicable
+      upstream_payer_leg: B3-PPEF-L1
+      basis: Downstream statutory allocation; the passenger Payer is counted once on B3-PPEF-L1.
+    evidence:
+    - source_ref: RPPL 10-2 and RPPL 10-35
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  - leg_id: B3-PPEF-L4
+    object_uid: B3-PPEF#mechanism
+    function: capital_deployment
+    from_entity:
+      entity_ref: EN-PALAU-GOV
+      identity: identified
+    to_entity:
+      entity_ref: EN-PAN-FUND
+      identity: identified
+    nature_relationship: existence
+    independent_evidence_basis: The statute assigns USD 30 per collected fee to the Green Fee/Protected Areas Network.
+    realisation: contracted
+    conditionality: none
+    deployment_class: downstream_movement_of_identified_nature_payment
+    allocation_rule: USD 30 per collected PPEF
+    payer:
+      payer_state: not_applicable
+      upstream_payer_leg: B3-PPEF-L1
+      basis: Downstream statutory allocation; the passenger Payer is counted once on B3-PPEF-L1.
+    evidence:
+    - source_ref: RPPL 10-2 and RPPL 10-35
+      linkage: explicit
+      statement: explicit_fact
+      confidence: high
+  economic_support:
+  - support_id: B3-PPEF-ES1
+    legs:
+    - B3-PPEF-L1
+    support_type: earned_revenue_or_payment
+    revenue_source: fee_revenue
+  lifecycle:
+    existence: established
+    capital_formation: not_applicable
+    operation: operating
+    closure: open
+    investor_accessibility: not_applicable
+  derived:
+    qualifying_payment_state: operating
+    qualifying_payment_state_basis: The mandatory fee is implemented and collected; current recipient receipts and final expenditures are not inferred from the statutory allocation.
+    mixed_economics: false
+  unresolved_items:
+  - element: collections, allocation receipts and expenditure
+    what_is_missing: current gross collections/remittances, receipts by statutory recipient, cap/transfer practice, audited post-implementation expenditure and any conservation use of state or Treasury shares
+  - element: FY2025 and FY2023 public figures
+    what_is_missing: evidence converting the FY2025 USD 2 million budget/availability figure or FY2023 USD 626000 appropriation into audited receipt or final expenditure
+rejected_candidates: []
