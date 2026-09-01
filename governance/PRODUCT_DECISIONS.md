@@ -11,7 +11,7 @@ This register is the living approved decision layer for product choices that aff
 2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.6.md`
 3. `governance/PRODUCT_DECISIONS.md`
 
-The register currently contains approved Product Decisions through P-19.
+The register currently contains approved Product Decisions through P-23.
 
 The Product Brief and Methodological Constitution are canonical. This register translates and records approved product direction beneath them. It may not silently override, weaken or redefine canonical methodology. If a product decision would change qualification, object boundaries, economic interpretation, evidence states or permitted claims, the Methodological Constitution must be changed explicitly through its change-control process.
 
@@ -459,216 +459,6 @@ economic support by that engine. The fixed coupon and the distinct Nature-paymen
 separate. K-2 is operationally closed. Validator alignment for P-16 and P-17 is specified together but not
 implemented; no G3 run or promotion occurred.
 
-## P-12 — Batch-1 `F-03` blind re-encode stands; prospective Blind Reader isolation requirements
-
-**Status:** APPROVED
-**Date:** 2026-08-27
-**Decided by:** Product HQ (René Schäfer)
-**Applies to:** §1 retrospectively to one completed Batch-1 blind re-encode; §2 prospectively to every Blind Reader session from now on
-**Implemented in:** `V1_MIGRATION_QA_PROTOCOL.md` v1.3 (§9); `BATCH_01_BR_HANDOFF.md` remains the Batch-1 instance of the handoff pattern
-
-**Scope note, carried forward from P-11 and load-bearing.** This entry states a **ruling** and a **rule**. It
-reproduces no encoding, no disposition, no Leg count, no figure and no judgement value for any record. This
-register is a permitted input for the independent second reader and the blind re-encoder, and a governance
-document that carries a record's answer destroys the read that is required to reach that answer independently.
-
-### 1. The ruling — retrospective, case-specific
-
-**The Batch-1 `F-03` blind re-encode of 2026-08-27 stands.** The Blind Reader session disclosed, in its own
-return and before any comparison, that the desktop client had injected the project-memory **index** into its
-context before its first turn. Product HQ has reviewed the disclosure and finds that it disclosed **no
-encoding, disposition, Leg count, key figure or judgement value for the sampled record**, and therefore does
-not consider the exposure materially contaminating for this completed result.
-
-**Three things this ruling is not.**
-
-1. **It is not a weakening of the standard.** The prospective isolation requirement is unchanged and is
-   tightened in §2. This is a finding about what one specific involuntary exposure did and did not disclose,
-   not a general tolerance for exposure.
-2. **It is not a precedent that exposure may be cured by argument.** QA §9's principle stands: a session that
-   has seen a prohibited item does not become eligible by being told to ignore what it has read. What this
-   ruling holds is that the item in question did not carry the prohibited content, not that prohibited
-   content may be discounted.
-3. **It is not a finding that the comparison may now run.** The comparison has its own prerequisites under
-   gate G3-2 and they are separate from this ruling.
-
-**Recorded to the Blind Reader's credit, because the protocol depends on it recurring:** the session did not
-settle the question itself, did not proceed on the basis that it would ignore what it had read, and did not
-compare its encoding to anything. It disclosed, routed the question here, and stopped. That is the behaviour
-the rule is for.
-
-### 2. Prospective requirements for every Blind Reader session
-
-Binding from this decision forward. Each is a **precondition of the session, verified before it starts** — not
-a matter for the reader to assess afterwards.
-
-| # | Requirement |
-|---|---|
-| 1 | The BR basis is delivered as a **self-contained, single-ref** artefact. A bundle whose prerequisite commits the reader does not hold is not a basis |
-| 2 | **No delivery artefact mixes permitted and prohibited refs.** A bundle, archive or branch set handed to BR carries the basis ref and nothing else. The barrier is a property of the artefact, never of reader discipline |
-| 3 | The BR session **starts without project-memory exposure**, including any automatically injected memory index. Where the environment injects memory before the first turn, project memory is disabled for that session |
-| 4 | The **permitted input basis is enumerated explicitly and exhaustively** in the handoff, by path, alongside the prohibited list, and the sample's eligibility against every permitted input is recorded before sampling is confirmed (the standing test in P-11 §3) |
-
-**Owner and routing.** Requirements 1, 2 and 4 are implemented by **Database & Schema** in the QA protocol
-(§9) and in the handoff pattern. Requirement 3 is an **operating condition of the session** and is not a
-protocol text change: it is owned by whoever starts the BR session, recorded in the handoff's start gate, and
-confirmed in writing by the reader as part of its information-barrier statement. Nothing outside §9 and the
-handoff pattern is changed by this decision.
-
-**Why requirement 3 is stated as an operating condition rather than a rule for the reader.** A reader cannot
-un-see an injection that happens before its first turn. Placing the obligation on the reader would make the
-standard unenforceable in exactly the case that produced this ruling.
-
----
-
-## P-13 — K-3: the Batch-1 record of encoding is a new adjudicated encoding by a non-reader integration owner
-
-**Status:** APPROVED
-**Date:** 2026-08-27
-**Decided by:** Product HQ (René Schäfer)
-**Applies to:** the Batch-1 record of encoding, and to every later batch that reaches the same point
-**Implemented in:** `database/staging/batch_01_adjudicated.yaml`; `BATCH_01_K3_CONSTRUCTION.md`; gate G3-7
-
-**Scope note.** Rules only. No record is named, assessed or encoded in this entry.
-
-### 1. Neither independent read becomes the record of encoding
-
-**FR-1 and SR-1 remain immutable independent reads.** Neither is promoted to the batch's record of encoding,
-neither is edited retroactively, and neither is canonical by default. A reader's output is evidence of what an
-independent reader concluded; converting it into the batch record by selection would destroy that meaning and
-would silently import whichever read happened to be more complete.
-
-### 2. The record of encoding is produced, not selected
-
-The batch's record of encoding is a **new adjudicated encoding**, produced by an **authorised non-reader
-integration owner**, whose information state is:
-
-> **post-reconciliation + post-accepted-adjudication + pre-blind-reader-comparison.**
-
-**Constructed from:** the two independent reads; the reconciliation record; accepted adjudication outcomes;
-and the Product, Methodology and Database decisions already in force.
-
-**Never constructed by:** choosing whichever read is more complete; treating either read as canonical by
-default; using a Blind Reader result as an input; performing new research to resolve undecided items; or
-silently resolving a parked or unresolved state.
-
-### 3. The Blind Reader result stays outside its construction
-
-The adjudicated encoding is the **counterpart** of the blind-re-encode comparison. An integration owner that
-has seen the Blind Reader output for a record cannot produce that record's adjudicated encoding: agreement
-would then be indistinguishable from contamination, and the comparison would measure nothing. The eligibility
-test is the information-state test of QA §9, applied to the integration owner — a session that has seen the
-prohibited item does not become eligible by being instructed to ignore it.
-
-### 4. An undecided element is not written
-
-Where a material disagreement is open, deferred or parked, the affected element is **not written**, and the
-record is held out of the encoding with the reason and the owner recorded. Absence from the encoding is never
-an encoding, a disposition or a verdict.
-
-This has a consequence Product HQ should expect to meet again: the frozen schema has no controlled value
-meaning *"adjudication pending"*. B2 condition states are `met` / `not_met` / `unresolved`, and the attribution
-vocabulary offers no such value either. On any record whose open item sits in such a field, holding the record
-out is the **only** representation that does not decide the open item. Carried as `MIGRATION_FOLLOW_UPS.md`
-**FU-03**; not patched in flight.
-
-### 5. What the resulting encoding is, and is not
-
-It becomes the counterpart for the blind-re-encode comparison **only after the applicable K-3 / G3-7
-requirements are satisfied**. Until it has passed the governance steps that make it so, it is **not**
-canonical and is not described as canonical. The accurate term while it is in progress is *"the Batch-1
-adjudicated encoding"*; once accepted through the gates it is *"the final Batch-1 adjudicated encoding
-accepted through the applicable gates"*. Producing it promotes nothing: promotion into `database/source/`
-remains a separate step behind G3.
-
----
-
-## P-14 — Post-`F-03` Batch-1 governance and provenance
-
-**Status:** APPROVED
-
-**Date:** 2026-08-28
-
-**Decided by:** Product HQ (René Schäfer)
-
-**Applies to:** Batch 1; P-14.6 prospectively to future calibration batches, beginning with Batch 2
-
-**Implemented in:** `database/migrations/BATCH_01_POST_F03_GOVERNANCE.md`; source-manifest v1.2; `MIGRATION_FOLLOW_UPS.md`
-
-This decision registers governance and provenance only. It changes no substantive Batch-1 encoding,
-methodology, frozen model, Coding Manual or validator, and it authorises neither G3 nor promotion.
-
-### P-14.1 — QA §5 full re-review
-
-The material divergence on the `F-03` blind re-encode triggered the mandatory full Batch-1 re-review under
-QA §5. That full re-review is complete.
-
-### P-14.2 — `F-03` artefact separation and K-3 designation
-
-Four provenance states are distinct and must never be collapsed:
-
-1. **A — governed PRE-BR clean encoding**;
-2. **B — independent Blind Reader encoding**;
-3. **C — Blind Reader comparison / reproducibility findings**;
-4. **D — later post-review canonical encoding**.
-
-A, B and C are immutable historical artefacts. D does not yet exist. Product HQ designates the clean PRE-BR
-construction as the governed K-3 `F-03` encoding, without incorporating any Blind Reader finding. This
-designation does not make A canonical and does not create D. Exact repository provenance and the two
-historical payload-location findings are recorded in `BATCH_01_POST_F03_GOVERNANCE.md` §2.
-
-Subsequent provenance registration verified A's external YAML against its reported checksum prefix and archived
-byte-identical copies of the YAML and construction log in archival-registration commit `7b6ae9f`. That commit is
-not their historical creation commit. No original durable payload for C was located; C was not reconstructed.
-
-### P-14.3 — No reduced-set G3
-
-There will be **no reduced-set G3** on the five currently unparked or easier records. G3 waits until the
-relevant blockers are resolved and the intended Batch-1 set is reviewable.
-
-### P-14.4 — Source-access manifest is a floor, not a ceiling
-
-The manifest is the minimum evidence set each reader must attempt. A reader may follow additional relevant
-evidence discovered through a documented evidence trail or legitimate bounded research. Every additional
-source records provenance and `found_via`, and is made reproducibly available to subsequent readers where
-technically possible.
-
-### P-14.5 — Archive fallback unavailable
-
-An inaccessible archive route is not an operational fallback. The current web-archive fallback is marked
-**unavailable** until a technically reachable route exists.
-
-### P-14.6 — Cross-Reader Consistency Review
-
-Future calibration batches require an explicit **Cross-Reader Consistency Review** before final promotion / G3.
-It identifies systematic reader-specific conventions and cross-record coding drift that per-record
-reconciliation may not reveal. This is a governance requirement and Batch-2 follow-up, not a redesign of the
-QA protocol in this decision.
-
-### P-14.7 — D1 ownership
-
-D1 (`nature_relationship: none` versus `unclear` under unresolved Nature qualification) is routed to
-Methodology. FR-1's observed convention is not encoded as a rule.
-
-### P-14.8 — K-1 and R12 remain jointly open
-
-K-1 remains open and is decided together with the R12 interpretation after Methodology clarification.
-`F-73`'s current G1 pass is not evidence for K-1: the full re-review established that R12 was skipped when
-`vehicle_entity` was null.
-
-**Subsequent status:** superseded operationally by P-16 and its Batch-1 registration above; K-1 is closed.
-
-### P-14.9 — K-2 remains open
-
-K-2 remains open for Product HQ.
-
-**Subsequent status:** superseded operationally by P-17 and its Batch-1 registration above; K-2 is closed.
-
-### P-14.10 — V1 architecture remains frozen
-
-The V1 architecture remains frozen. The completed Batch-1 full re-review found no empirical case requiring
-architectural redesign.
-
 ---
 
 ## P-18 — Batch-1 Economic Reconstruction acceptance and V1 Production Baseline Freeze
@@ -775,3 +565,267 @@ The bounded E-23/F-119 set remains joined and `BLOCKED_PRESTART` until
 implementation, regression and successor-baseline activation complete.
 P-19 authorises no Batch 4, canonical promotion or publication. Batch 3
 remains `ADJUDICATION GATE / NOT PROMOTED`.
+
+---
+
+## P-20 — Mechanisms as first-class OSTROM records
+
+**Status:** APPROVED
+
+**Date:** 2026-09-01
+
+**Decided by:** Product HQ
+
+**Provenance:** Product direction only; no Methodology or schema implementation is authorised or implied
+
+### 1. First-class Record status
+
+Mechanisms are first-class OSTROM Records. Statutory, regulatory, market and payment mechanisms are not merely
+contextual metadata for Vehicles. Where a Mechanism satisfies OSTROM's governed inclusion rules, it may exist
+as an independently useful OSTROM Record.
+
+### 2. Distinct economic jobs
+
+Vehicles primarily explain how capital is structured, deployed and, where applicable, returned. Mechanisms
+primarily explain how demand, obligations, payment rights or recurring Nature-payment logic are created.
+Mechanisms must not be forced analytically to behave like Vehicles.
+
+### 3. Shared user grammar does not imply an identical model
+
+Vehicles and Mechanisms may share a common human-facing Record grammar. This does not imply identical
+qualification tests, Profile facts, Return logic, economic relationships or information requirements. The
+governed model must preserve Object- and path-specific semantics.
+
+### 4. Evidenced cross-Record relationships
+
+OSTROM should eventually allow users to navigate between Mechanisms and Vehicles or structures operating
+within, relying on or economically connected to those Mechanisms, but only where evidence supports the
+connection. Such links are claims. They must not be inferred from thematic similarity or market proximity.
+`LINES ARE CLAIMS` remains governing.
+
+### 5. Product-design implication
+
+After the F-10 Vehicle Record grammar is sufficiently resolved, a Mechanism Record should be used as an
+explicit second Record-design stress test. E-23 — NSW Biodiversity Offsets Scheme is the preferred current
+candidate once governed and canonical readiness permits product use.
+
+### 6. Non-decision and change-control boundary
+
+This decision does not authorise additional Object classes such as Project or Asset. Any additional Object
+class requires separate empirical and methodological justification.
+
+This is Product direction only. It authorises and implies no change to Methodology, schema, Controlled
+Vocabulary, qualification rules, canonical data, validators, staging or baseline. The separate controlled
+v1.6 E-23 B2.4 / `not_applicable` change process remains separate governed change control.
+
+---
+
+## P-21 — Batch-1 `F-03` blind re-encode stands; prospective Blind Reader isolation requirements
+
+**Status:** APPROVED
+**Date:** 2026-08-27
+**Decided by:** Product HQ (René Schäfer)
+**Applies to:** §1 retrospectively to one completed Batch-1 blind re-encode; §2 prospectively to every Blind Reader session from now on
+**Implemented in:** `V1_MIGRATION_QA_PROTOCOL.md` v1.3 (§9); `BATCH_01_BR_HANDOFF.md` remains the Batch-1 instance of the handoff pattern
+
+**Scope note, carried forward from P-11 and load-bearing.** This entry states a **ruling** and a **rule**. It
+reproduces no encoding, no disposition, no Leg count, no figure and no judgement value for any record. This
+register is a permitted input for the independent second reader and the blind re-encoder, and a governance
+document that carries a record's answer destroys the read that is required to reach that answer independently.
+
+### 1. The ruling — retrospective, case-specific
+
+**The Batch-1 `F-03` blind re-encode of 2026-08-27 stands.** The Blind Reader session disclosed, in its own
+return and before any comparison, that the desktop client had injected the project-memory **index** into its
+context before its first turn. Product HQ has reviewed the disclosure and finds that it disclosed **no
+encoding, disposition, Leg count, key figure or judgement value for the sampled record**, and therefore does
+not consider the exposure materially contaminating for this completed result.
+
+**Three things this ruling is not.**
+
+1. **It is not a weakening of the standard.** The prospective isolation requirement is unchanged and is
+   tightened in §2. This is a finding about what one specific involuntary exposure did and did not disclose,
+   not a general tolerance for exposure.
+2. **It is not a precedent that exposure may be cured by argument.** QA §9's principle stands: a session that
+   has seen a prohibited item does not become eligible by being told to ignore what it has read. What this
+   ruling holds is that the item in question did not carry the prohibited content, not that prohibited
+   content may be discounted.
+3. **It is not a finding that the comparison may now run.** The comparison has its own prerequisites under
+   gate G3-2 and they are separate from this ruling.
+
+**Recorded to the Blind Reader's credit, because the protocol depends on it recurring:** the session did not
+settle the question itself, did not proceed on the basis that it would ignore what it had read, and did not
+compare its encoding to anything. It disclosed, routed the question here, and stopped. That is the behaviour
+the rule is for.
+
+### 2. Prospective requirements for every Blind Reader session
+
+Binding from this decision forward. Each is a **precondition of the session, verified before it starts** — not
+a matter for the reader to assess afterwards.
+
+| # | Requirement |
+|---|---|
+| 1 | The BR basis is delivered as a **self-contained, single-ref** artefact. A bundle whose prerequisite commits the reader does not hold is not a basis |
+| 2 | **No delivery artefact mixes permitted and prohibited refs.** A bundle, archive or branch set handed to BR carries the basis ref and nothing else. The barrier is a property of the artefact, never of reader discipline |
+| 3 | The BR session **starts without project-memory exposure**, including any automatically injected memory index. Where the environment injects memory before the first turn, project memory is disabled for that session |
+| 4 | The **permitted input basis is enumerated explicitly and exhaustively** in the handoff, by path, alongside the prohibited list, and the sample's eligibility against every permitted input is recorded before sampling is confirmed (the standing test in P-11 §3) |
+
+**Owner and routing.** Requirements 1, 2 and 4 are implemented by **Database & Schema** in the QA protocol
+(§9) and in the handoff pattern. Requirement 3 is an **operating condition of the session** and is not a
+protocol text change: it is owned by whoever starts the BR session, recorded in the handoff's start gate, and
+confirmed in writing by the reader as part of its information-barrier statement. Nothing outside §9 and the
+handoff pattern is changed by this decision.
+
+**Why requirement 3 is stated as an operating condition rather than a rule for the reader.** A reader cannot
+un-see an injection that happens before its first turn. Placing the obligation on the reader would make the
+standard unenforceable in exactly the case that produced this ruling.
+
+---
+
+## P-22 — K-3: the Batch-1 record of encoding is a new adjudicated encoding by a non-reader integration owner
+
+**Status:** APPROVED
+**Date:** 2026-08-27
+**Decided by:** Product HQ (René Schäfer)
+**Applies to:** the Batch-1 record of encoding, and to every later batch that reaches the same point
+**Implemented in:** `database/staging/batch_01_adjudicated.yaml`; `BATCH_01_K3_CONSTRUCTION.md`; gate G3-7
+
+**Scope note.** Rules only. No record is named, assessed or encoded in this entry.
+
+### 1. Neither independent read becomes the record of encoding
+
+**FR-1 and SR-1 remain immutable independent reads.** Neither is promoted to the batch's record of encoding,
+neither is edited retroactively, and neither is canonical by default. A reader's output is evidence of what an
+independent reader concluded; converting it into the batch record by selection would destroy that meaning and
+would silently import whichever read happened to be more complete.
+
+### 2. The record of encoding is produced, not selected
+
+The batch's record of encoding is a **new adjudicated encoding**, produced by an **authorised non-reader
+integration owner**, whose information state is:
+
+> **post-reconciliation + post-accepted-adjudication + pre-blind-reader-comparison.**
+
+**Constructed from:** the two independent reads; the reconciliation record; accepted adjudication outcomes;
+and the Product, Methodology and Database decisions already in force.
+
+**Never constructed by:** choosing whichever read is more complete; treating either read as canonical by
+default; using a Blind Reader result as an input; performing new research to resolve undecided items; or
+silently resolving a parked or unresolved state.
+
+### 3. The Blind Reader result stays outside its construction
+
+The adjudicated encoding is the **counterpart** of the blind-re-encode comparison. An integration owner that
+has seen the Blind Reader output for a record cannot produce that record's adjudicated encoding: agreement
+would then be indistinguishable from contamination, and the comparison would measure nothing. The eligibility
+test is the information-state test of QA §9, applied to the integration owner — a session that has seen the
+prohibited item does not become eligible by being instructed to ignore it.
+
+### 4. An undecided element is not written
+
+Where a material disagreement is open, deferred or parked, the affected element is **not written**, and the
+record is held out of the encoding with the reason and the owner recorded. Absence from the encoding is never
+an encoding, a disposition or a verdict.
+
+This has a consequence Product HQ should expect to meet again: the frozen schema has no controlled value
+meaning *"adjudication pending"*. B2 condition states are `met` / `not_met` / `unresolved`, and the attribution
+vocabulary offers no such value either. On any record whose open item sits in such a field, holding the record
+out is the **only** representation that does not decide the open item. Carried as `MIGRATION_FOLLOW_UPS.md`
+**FU-03**; not patched in flight.
+
+### 5. What the resulting encoding is, and is not
+
+It becomes the counterpart for the blind-re-encode comparison **only after the applicable K-3 / G3-7
+requirements are satisfied**. Until it has passed the governance steps that make it so, it is **not**
+canonical and is not described as canonical. The accurate term while it is in progress is *"the Batch-1
+adjudicated encoding"*; once accepted through the gates it is *"the final Batch-1 adjudicated encoding
+accepted through the applicable gates"*. Producing it promotes nothing: promotion into `database/source/`
+remains a separate step behind G3.
+
+---
+
+## P-23 — Post-`F-03` Batch-1 governance and provenance
+
+**Status:** APPROVED
+
+**Date:** 2026-08-28
+
+**Decided by:** Product HQ (René Schäfer)
+
+**Applies to:** Batch 1; P-23.6 prospectively to future calibration batches, beginning with Batch 2
+
+**Implemented in:** `database/migrations/BATCH_01_POST_F03_GOVERNANCE.md`; source-manifest v1.2; `MIGRATION_FOLLOW_UPS.md`
+
+This decision registers governance and provenance only. It changes no substantive Batch-1 encoding,
+methodology, frozen model, Coding Manual or validator, and it authorises neither G3 nor promotion.
+
+### P-23.1 — QA §5 full re-review
+
+The material divergence on the `F-03` blind re-encode triggered the mandatory full Batch-1 re-review under
+QA §5. That full re-review is complete.
+
+### P-23.2 — `F-03` artefact separation and K-3 designation
+
+Four provenance states are distinct and must never be collapsed:
+
+1. **A — governed PRE-BR clean encoding**;
+2. **B — independent Blind Reader encoding**;
+3. **C — Blind Reader comparison / reproducibility findings**;
+4. **D — later post-review canonical encoding**.
+
+A, B and C are immutable historical artefacts. D does not yet exist. Product HQ designates the clean PRE-BR
+construction as the governed K-3 `F-03` encoding, without incorporating any Blind Reader finding. This
+designation does not make A canonical and does not create D. Exact repository provenance and the two
+historical payload-location findings are recorded in `BATCH_01_POST_F03_GOVERNANCE.md` §2.
+
+Subsequent provenance registration verified A's external YAML against its reported checksum prefix and archived
+byte-identical copies of the YAML and construction log in archival-registration commit `7b6ae9f`. That commit is
+not their historical creation commit. No original durable payload for C was located; C was not reconstructed.
+
+### P-23.3 — No reduced-set G3
+
+There will be **no reduced-set G3** on the five currently unparked or easier records. G3 waits until the
+relevant blockers are resolved and the intended Batch-1 set is reviewable.
+
+### P-23.4 — Source-access manifest is a floor, not a ceiling
+
+The manifest is the minimum evidence set each reader must attempt. A reader may follow additional relevant
+evidence discovered through a documented evidence trail or legitimate bounded research. Every additional
+source records provenance and `found_via`, and is made reproducibly available to subsequent readers where
+technically possible.
+
+### P-23.5 — Archive fallback unavailable
+
+An inaccessible archive route is not an operational fallback. The current web-archive fallback is marked
+**unavailable** until a technically reachable route exists.
+
+### P-23.6 — Cross-Reader Consistency Review
+
+Future calibration batches require an explicit **Cross-Reader Consistency Review** before final promotion / G3.
+It identifies systematic reader-specific conventions and cross-record coding drift that per-record
+reconciliation may not reveal. This is a governance requirement and Batch-2 follow-up, not a redesign of the
+QA protocol in this decision.
+
+### P-23.7 — D1 ownership
+
+D1 (`nature_relationship: none` versus `unclear` under unresolved Nature qualification) is routed to
+Methodology. FR-1's observed convention is not encoded as a rule.
+
+### P-23.8 — K-1 and R12 remain jointly open
+
+K-1 remains open and is decided together with the R12 interpretation after Methodology clarification.
+`F-73`'s current G1 pass is not evidence for K-1: the full re-review established that R12 was skipped when
+`vehicle_entity` was null.
+
+**Subsequent status:** superseded operationally by P-16 and its Batch-1 registration above; K-1 is closed.
+
+### P-23.9 — K-2 remains open
+
+K-2 remains open for Product HQ.
+
+**Subsequent status:** superseded operationally by P-17 and its Batch-1 registration above; K-2 is closed.
+
+### P-23.10 — V1 architecture remains frozen
+
+The V1 architecture remains frozen. The completed Batch-1 full re-review found no empirical case requiring
+architectural redesign.
