@@ -11,7 +11,7 @@ This register is the living approved decision layer for product choices that aff
 2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.5.md`
 3. `governance/PRODUCT_DECISIONS.md`
 
-The register currently contains approved Product Decisions through P-18.
+The register currently contains approved Product Decisions through P-19.
 
 The Product Brief and Methodological Constitution are canonical. This register translates and records approved product direction beneath them. It may not silently override, weaken or redefine canonical methodology. If a product decision would change qualification, object boundaries, economic interpretation, evidence states or permitted claims, the Methodological Constitution must be changed explicitly through its change-control process.
 
@@ -722,3 +722,55 @@ autonomously.
 
 The separate Homepage track prioritises F-10, F-121 and F-128 for later consideration only. This decision does
 not make them publication-ready, modify them or authorise a publication-readiness review.
+
+---
+
+## P-19 — Mechanisms as first-class OSTROM records
+
+**Status:** APPROVED
+
+**Date:** 2026-09-01
+
+**Decided by:** Product HQ
+
+**Provenance:** Product direction only; no Methodology or schema implementation is authorised or implied
+
+### 1. First-class Record status
+
+Mechanisms are first-class OSTROM Records. Statutory, regulatory, market and payment mechanisms are not merely
+contextual metadata for Vehicles. Where a Mechanism satisfies OSTROM's governed inclusion rules, it may exist
+as an independently useful OSTROM Record.
+
+### 2. Distinct economic jobs
+
+Vehicles primarily explain how capital is structured, deployed and, where applicable, returned. Mechanisms
+primarily explain how demand, obligations, payment rights or recurring Nature-payment logic are created.
+Mechanisms must not be forced analytically to behave like Vehicles.
+
+### 3. Shared user grammar does not imply an identical model
+
+Vehicles and Mechanisms may share a common human-facing Record grammar. This does not imply identical
+qualification tests, Profile facts, Return logic, economic relationships or information requirements. The
+governed model must preserve Object- and path-specific semantics.
+
+### 4. Evidenced cross-Record relationships
+
+OSTROM should eventually allow users to navigate between Mechanisms and Vehicles or structures operating
+within, relying on or economically connected to those Mechanisms, but only where evidence supports the
+connection. Such links are claims. They must not be inferred from thematic similarity or market proximity.
+`LINES ARE CLAIMS` remains governing.
+
+### 5. Product-design implication
+
+After the F-10 Vehicle Record grammar is sufficiently resolved, a Mechanism Record should be used as an
+explicit second Record-design stress test. E-23 — NSW Biodiversity Offsets Scheme is the preferred current
+candidate once governed and canonical readiness permits product use.
+
+### 6. Non-decision and change-control boundary
+
+This decision does not authorise additional Object classes such as Project or Asset. Any additional Object
+class requires separate empirical and methodological justification.
+
+This is Product direction only. It authorises and implies no change to Methodology, schema, Controlled
+Vocabulary, qualification rules, canonical data, validators, staging or baseline. The separate controlled
+v1.6 E-23 B2.4 / `not_applicable` change process remains separate governed change control.
