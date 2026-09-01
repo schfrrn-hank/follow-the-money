@@ -8,8 +8,10 @@
 This register is the living approved decision layer for product choices that affect more than one workstream. Every workstream must read it together with:
 
 1. `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`
-2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.3.md`
+2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.5.md`
 3. `governance/PRODUCT_DECISIONS.md`
+
+The register currently contains approved Product Decisions through P-18.
 
 The Product Brief and Methodological Constitution are canonical. This register translates and records approved product direction beneath them. It may not silently override, weaken or redefine canonical methodology. If a product decision would change qualification, object boundaries, economic interpretation, evidence states or permitted claims, the Methodological Constitution must be changed explicitly through its change-control process.
 

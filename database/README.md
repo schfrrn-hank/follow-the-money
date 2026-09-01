@@ -39,14 +39,14 @@ Derived Explorer Dataset
 
 Two legacy sources are imported as immutable snapshots in `database/legacy/` and neither has been transformed or modified in place: `nature_funds_register.yaml.md` (134 records) and `enabler_markets_register.yaml.md` (23 records, imported under P-08). They are migration input and history, never canonical data. See `database/legacy/README.md` for their terms.
 
-`database/source/` is still empty. **No record has been migrated.** Approved migrated YAML belongs there and arrives only through the process below.
+`database/source/` is not empty. It contains the approved canonical Batch 1 and Batch 2 datasets in `source/batch_01_adjudicated.yaml` and `source/batch_02_adjudicated.yaml`.
 
 ## Current state of the V1 migration
 
 | Artefact | Where | Status |
 |---|---|---|
-| Minimum V1 Model | `schema/MINIMUM_V1_MODEL_v1.0.md` | **FROZEN v1.0** (P-06) |
-| V1 Coding Manual | `schema/V1_CODING_MANUAL_v1.0.md` | **FROZEN v1.0** (P-06) |
+| Minimum V1 Model | `schema/MINIMUM_V1_MODEL_v1.0.md` | retained `_v1.0` filename; **FROZEN documentary v1.1** |
+| V1 Coding Manual | `schema/V1_CODING_MANUAL_v1.0.md` | retained `_v1.0` filename; **FROZEN documentary v1.1** |
 | Migration gate | `schema/v1_migration_gate.py` | **MANDATORY** — no record enters canonical data without a clean run |
 | QA protocol | `migrations/V1_MIGRATION_QA_PROTOCOL.md` | mandatory |
 | Migration plan | `migrations/V1_MIGRATION_PLAN.md` | v1.0 |

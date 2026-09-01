@@ -8,7 +8,7 @@
 This specification records the current Product HQ website baseline. It is subordinate to, and must remain consistent with:
 
 1. `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`
-2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.2_FINAL.md`
+2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.5.md`
 3. the approved Data Model and canonical research data
 
 The website is a public output and data consumer, not a source of methodological or factual truth. Where this specification conflicts with an upstream source, the upstream source governs. Any website change that implies new product scope, methodology, inclusion rules, evidence standards, database semantics, or factual claims is a **proposal requiring Product HQ approval**.
