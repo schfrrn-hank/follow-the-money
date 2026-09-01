@@ -1,8 +1,8 @@
 # E-23/F-119 FR/SR Reconciliation
 
 ```text
-STATUS: MATERIAL F-119 B2.3 REPRESENTATION CONFLICT — HUMAN/PRODUCT HQ ADJUDICATION REQUIRED
-K-3: NOT STARTED
+STATUS: RESOLVED — PRODUCT HQ OPTION A
+K-3: AUTHORISED TO PROCEED
 BR: NOT STARTED
 ```
 
@@ -14,7 +14,9 @@ BR: NOT STARTED
 
 **SR:** `bc27916fd7797364475932925e026b58e9fcfa68`
 
-**Integration owner:** `IO-E23F119-01` — non-reader; no BR material seen; no K-3 encoding written
+**Integration owner:** `IO-E23F119-01` — non-reader; no BR material seen at adjudication
+
+**Human adjudication:** Product HQ approved Option A under `BLK-F119-B23-REPRESENTATION-001`; see `E23_F119_HUMAN_ADJUDICATION_OUTCOME.md`.
 
 ## 1. Agreed governed results
 
@@ -122,10 +124,25 @@ This most closely preserves the already accepted qualification basis and avoids 
 - The USD3.3 million is non-additive contingent exposure, not issue size or realised payment.
 - Tender settlement, principal repayment, later refinancing, investor allocations and executed agreement terms remain unresolved.
 
-## 7. Stop confirmation
+## 7. Product HQ disposition
 
-- no K-3 file was created;
-- no reconciliation choice was encoded;
+Product HQ selected Option A. K-3 must therefore:
+
+- use `F119-A1`, the P-14 designated allocation, as the sole F-119 B2.3 qualifying path;
+- retain the USD25 million investor capital-in relationships as `terms`, not `existence`;
+- treat Rock Creek Project A as the financed activity/performance reference, not a second financing Object;
+- omit the disputed DC Water self-Payer construction/procurement `existence` Leg;
+- retain contingent performance/return relationships as `terms` and `not_realised`;
+- record 19.56% runoff reduction, Tier 2, and zero contingent payment in both directions;
+- treat USD3.3 million as non-additive contingent exposure; and
+- stop repayment-support and Payer attribution at DC Water, with no ratepayer look-through.
+
+All agreed E-23 dispositions remain unchanged. This resolves the material FR/SR disagreement and authorises continuation from K-3. Any new material disagreement returns to Product HQ.
+
+## 8. Pre-adjudication stop record
+
+- no K-3 file existed before Product HQ adjudication;
+- no reconciliation choice was encoded before Product HQ adjudication;
 - no BR basis, session, output or comparison exists;
 - the integration owner has seen no BR material;
 - no staging into an existing batch, canonicalisation, promotion or publication occurred;
