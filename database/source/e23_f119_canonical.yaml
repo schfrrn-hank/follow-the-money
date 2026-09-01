@@ -1,0 +1,1048 @@
+# E-23/F-119 — CANONICAL V1 BOUNDED TWO-RECORD SET
+# STATUS: CANONICAL SOURCE — Product HQ-authorised after joined-set G3 PASS on 2026-09-01.
+# This is not Batch 4 and does not alter Batch 1, Batch 2, or Batch 3.
+
+schema_version: "v1.2"
+record_set: canonical-set-e23-f119-2026-09-01-v1
+status: canonical_source_product_hq_authorised
+canonical_set:
+  canonical_set_id: canonical-set-e23-f119-2026-09-01-v1
+  role: bounded two-record governed canonicalisation set
+  canonicalised_at: 2026-09-01
+  records_encoded:
+    - E-23
+    - F-119
+  records_rejected: []
+  information_state: post_FR_G1_SR_G2_reconciliation_human_adjudication_K3_regression_BR_P23_6_G3
+  canonicalisation_status: canonical V1 source; Product HQ authorised 2026-09-01; G3 PASS
+  product_publication_status: not_authorised
+  batch_designation: none
+  not_batch_4: true
+  batch_3_state: ADJUDICATION GATE / NOT PROMOTED
+  corpus_level_claims: none
+  authority:
+    governance_ref: fdecf98c42aa20bd7dcb7fcaad429addc0f795b8
+    product_hq_canonicalisation: E-23 / F-119 canonical readiness adjudication, 2026-09-01
+  provenance:
+    staging_file: database/staging/e23_f119_k3.yaml
+    operative_staging_commit: 59ab3429c3188c84786c9b2d7f85310563fcb524
+    first_reader_commit: 6d8fd354ec5b666017b344327b0506993b4b5c1b
+    second_reader_commit: bc27916fd7797364475932925e026b58e9fcfa68
+    reconciliation: database/migrations/E23_F119_RECONCILIATION.md
+    human_adjudication: database/migrations/E23_F119_HUMAN_ADJUDICATION_OUTCOME.md
+    team01_corrective_disposition: database/migrations/E23_F119_QA5_TEAM01_CORRECTIVE_DISPOSITION.md
+    immutable_blind_reader_commit: f63057f10d8428c45c15e71d5d4a997b47627b6e
+    raw_cross_reader_comparison: FAIL
+    governed_divergence_resolution: PASS
+    p23_6_process_adjudication_commit: 95ef415252fc4b6565731cd0fca2c011061a45ff
+    g3_commit: a253cd53d9f8da2e948454637a28c1c1ae55b8c9
+    permanent_qa_record: database/migrations/E23_F119_P23_6_PRODUCT_HQ_PROCESS_ADJUDICATION.md
+  prohibited_blind_reader_imports:
+    - DC Water system customers or ratepayers as the upstream support source
+    - generalised as-expected-band wording replacing 19.56 percent and Tier 2
+    - unresolved return expectation replacing governed market on F119-L1 and F119-L2
+  permanent_claim_restrictions:
+    - no claim of Blind Reader and K-3 convergence
+    - no joined-set-to-corpus or market extrapolation
+    - no addition of E-23 period amounts or at-entry and at-delivery values
+    - no addition of the F-119 USD25m allocation and USD3.3m contingent exposure
+    - no ratepayer or customer funding attribution
+    - no Nature-payment engine attributed to F-119 investor return
+
+sources:
+  E23-S1:
+    title: Credit obligations | Biodiversity Offsets Scheme
+    issuer: NSW Department of Climate Change, Energy, the Environment and Water
+    url: https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity-offsets-scheme/clear-and-develop-land/credit-obligations
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "webpage lines 94-113; updated 09 February 2024 at line 121"
+    limitation: "Mutable live guidance; no fixed historical snapshot or transaction-level record."
+  E23-S2:
+    title: NSW Government administration of the scheme
+    issuer: NSW Department of Climate Change, Energy, the Environment and Water
+    url: https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity-offsets-scheme/about/nsw-government-administration
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "Department responsibilities at lines 94-107; Biodiversity Conservation Trust and fund functions at lines 112-123; updated 23 January 2026 at line 132"
+    limitation: "Mutable live administrative guidance; not transaction-, agreement-, or payment-level evidence."
+  E23-S3:
+    title: Biodiversity stewardship agreements
+    issuer: NSW Department of Climate Change, Energy, the Environment and Water
+    url: https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity-offsets-scheme/about/how-scheme-works/biodiversity-stewardship-agreements
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "agreement, credit creation, payment schedule and sale/use rules at lines 94-101; updated 11 November 2025 at line 118"
+    limitation: "Mutable scheme-level guidance; no executed site agreement, title record, or realised-payment schedule."
+  E23-S4:
+    title: Understanding the biodiversity credits market
+    issuer: NSW Department of Climate Change, Energy, the Environment and Water
+    url: https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity-offsets-scheme/biodiversity-credits-market/understanding-biodiversity-credits-market
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "market participants, price rule and credit types at lines 98-114; two-period and cumulative market values at lines 115-128; updated 13 February 2024 at line 157"
+    limitation: "Mutable market guidance; published aggregates are period-specific and do not identify individual transactions."
+  E23-S5:
+    title: Biodiversity Conservation Act 2016 No 63
+    issuer: NSW Parliamentary Counsel's Office
+    url: https://legislation.nsw.gov.au/view/html/inforce/current/act-2016-063
+    accessed: 2026-09-01
+    access_result: inaccessible_403
+    locations: "No section text recovered in this reader session."
+    attempts:
+      - "Official current HTML route: 403 / fetch error."
+      - "Official current PDF route /view/pdf/inforce/current/act-2016-063/lh: 403."
+      - "Official version-history HTML route ending /lh: 403."
+      - "Direct retrieval after network approval: 403."
+    limitation: "The Act was not used for any claim; inaccessible source is not negative evidence."
+  E23-S6:
+    title: Biodiversity Conservation Regulation 2017, SL No 432
+    issuer: NSW Parliamentary Counsel's Office
+    url: https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2017-0432
+    accessed: 2026-09-01
+    access_result: inaccessible_403
+    locations: "No clause text recovered in this reader session."
+    attempts:
+      - "Official current whole-HTML route: 403 / fetch error."
+      - "Official current PDF route /view/pdf/inforce/whole/sl-2017-0432: 403."
+      - "Official version-history HTML route ending /lh: 403."
+      - "Direct retrieval after network approval: 403."
+    limitation: "The Regulation was not used for any claim; inaccessible source is not negative evidence."
+  F119-S1:
+    title: DC Water's Environmental Impact Bond
+    issuer: U.S. Environmental Protection Agency, Water Infrastructure and Resiliency Finance Center
+    url: https://www.epa.gov/waterfinancecenter/dc-waters-environmental-impact-bond
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "overview lines 3-7"
+    limitation: "Mutable summary page; not the executed private-placement agreement or settlement record."
+  F119-S2:
+    title: "DC Water's Environmental Impact Bond: A First of its Kind"
+    issuer: U.S. Environmental Protection Agency, Water Infrastructure and Resiliency Finance Center
+    url: https://www.epa.gov/sites/default/files/2017-04/documents/dc_waters_environmental_impact_bond_a_first_of_its_kind_final2.pdf
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "PDF pages 1-2 (web extraction P0-P1), transaction and contingent-payment terms; page 4 (P3), risk allocation and system-revenue source"
+    limitation: "EPA transaction synopsis, not the executed PPA or complete bond documentation."
+  F119-S3:
+    title: 272nd Meeting of the Board of Directors, 4 February 2021
+    issuer: District of Columbia Water and Sewer Authority
+    url: https://www.dcwater.com/sites/default/files/documents/2021-02/DC%20Water-%20272nd%20Meeting%20of%20the%20BOD-02-04-2021-%20website%20%281%29.pdf
+    accessed: 2026-09-01
+    access_result: opened_after_same_domain_redirect
+    locations: "PDF pages 34-35 (web extraction P33-P34), Environmental Impact Bond Update"
+    limitation: "Board package reports a pre-final performance estimate; not the PPA, final settlement/tender notice, or refinancing record."
+  F119-S4:
+    title: DC Water Environmental Impact Bond Results — Fact Sheet
+    issuer: District of Columbia Water and Sewer Authority
+    url: https://www.dcwater.com/sites/default/files/finance/eib-factsheet.pdf
+    accessed: 2026-09-01
+    access_result: opened
+    locations: "PDF pages 1-2 (web extraction P0-P1), project, financing, performance and no-payment result; page 3 (P2), participant and programme context"
+    limitation: "Official summary fact sheet; no final technical report, validation opinion, PPA, tender settlement, or later refinancing document."
+
+entities:
+  EN-NSW-DCCEEW:
+    name: NSW Department of Climate Change, Energy, the Environment and Water
+    entity_type: government_department
+    evidence:
+      - source_ref: E23-S2
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+  EN-NSW-BCT:
+    name: Biodiversity Conservation Trust
+    entity_type: public_trust
+    evidence:
+      - source_ref: E23-S2
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+  EN-DC-WATER:
+    name: District of Columbia Water and Sewer Authority
+    entity_type: public_utility
+    evidence:
+      - source_ref: F119-S4
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+  EN-GS-UIG:
+    name: Goldman Sachs Urban Investment Group
+    entity_type: institutional_investor
+    evidence:
+      - source_ref: F119-S2
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+  EN-CALVERT-IMPACT:
+    name: Calvert Impact Capital
+    entity_type: institutional_investor
+    aliases:
+      - Calvert Foundation
+    evidence:
+      - source_ref: F119-S2
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+      - source_ref: F119-S4
+        linkage: explicit
+        statement: explicit_fact
+        confidence: high
+
+objects:
+  - object_uid: E-23
+    name: NSW Biodiversity Offsets Scheme
+    object_class: mechanism
+    geography: New South Wales, Australia
+    operating_entity: EN-NSW-DCCEEW
+    vehicle_entity: null
+    legacy_lineage:
+      source_register: database/legacy/enabler_markets_register.yaml.md
+      legacy_id: E-23
+      treatment: one_mechanism_object
+    object_boundary:
+      decision: single_mechanism_object
+      basis: >-
+        The bounded Object is the NSW Biodiversity Offsets Scheme common rule system. Official guidance
+        identifies its participant classes, biodiversity-credit economic object, obligation-formation rule,
+        bilateral price constraint, transfer/retirement routes and administrative governance. Stewardship
+        sites and individual agreements are activities or instruments within the reviewed scheme. The Biodiversity
+        Conservation Fund is distinct from the Biodiversity Stewardship Payments Fund and the Total Fund Deposit;
+        none is collapsed into another. They remain administered scheme components rather than separate
+        capital-bearing financing Objects on the reviewed evidence;
+        the reviewed sources do not establish a separate capital-bearing financing Object for any of them.
+      no_look_through: >-
+        No individual credit trade, stewardship agreement, title, site payment, fund balance or project is
+        inferred from the scheme-level and aggregate evidence.
+      evidence:
+        - source_ref: E23-S1
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+        - source_ref: E23-S2
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+        - source_ref: E23-S3
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+        - source_ref: E23-S4
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: medium
+    qualification:
+      b2_1_identifiable_object:
+        state: met
+        basis: >-
+          The scheme is an identifiable bounded common rule system: official guidance establishes
+          administrator and trust roles, landholder and developer participant classes, biodiversity credits,
+          credit-obligation formation through assessment and consent, credit creation through stewardship
+          agreements, bilateral price formation subject to the Total Fund Deposit floor, and purchase,
+          transfer and retirement routes.
+        evidence:
+          - source_ref: E23-S1
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S2
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S3
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+      b2_2_relationship_evidenced:
+        state: met
+        basis: >-
+          Official guidance establishes realised biodiversity-credit trades between participant classes and
+          an additional governed route under which proponents pay a charge into the Biodiversity Conservation
+          Fund and transfer their offset obligation to the Biodiversity Conservation Trust.
+        qualification_support:
+          - E23-L1
+          - E23-L2
+        evidence:
+          - source_ref: E23-S1
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: E23-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      b2_3_nature_object_as_such:
+        state: met
+        basis: >-
+          The represented transfers pay for biodiversity credits or discharge biodiversity-offset
+          obligations; biodiversity values and their conservation are the economic object as such, not a
+          label attached to a conventional product.
+        qualification_support:
+          - E23-L1
+          - E23-L2
+        evidence:
+          - source_ref: E23-S1
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S3
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+      b2_4_receiving_side:
+        state: not_applicable
+        basis: >-
+          Positive R12M determination: the established Object is the common rule system rather than a
+          Vehicle with an own entity, and that same evidenced system organises the E23-L1 credit-payment path
+          and E23-L2 fund-charge path through the rules for obligation formation, credit creation, price,
+          transfer, retirement and administration. P-16's Vehicle own-entity/party-side test therefore has
+          no Vehicle subject on these same qualifying paths.
+        qualification_support:
+          - E23-L1
+          - E23-L2
+        evidence:
+          - source_ref: E23-S1
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S2
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S3
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+      qualification: qualifies
+      derivation_basis: >-
+        Derived under class/path-specific R1 after B2.1-B2.3 were assessed met and the positive R12M
+        same-rule-system/same-path test established B2.4 not_applicable.
+    legs:
+      - leg_id: E23-L1
+        object_uid: E-23
+        function: revenue_in
+        third_party_leg: true
+        from_entity:
+          identity: class_identified
+          entity_class: developers with legal biodiversity-offset obligations under the NSW scheme
+          class_basis: >-
+            Official market guidance states that most credit demand comes from developers with legal
+            obligations, and credit-obligation guidance states that consent conditions specify the credits a
+            proponent must retire.
+        to_entity:
+          identity: class_identified
+          entity_class: landholders holding credits created under biodiversity stewardship agreements
+          class_basis: >-
+            Official guidance states that stewardship agreements create credits and that landowners create,
+            sell and use them within the scheme.
+        nature_relationship: existence
+        independent_evidence_basis: >-
+          Official guidance independently reports an operating buy/sell credit market, legal developer
+          demand, price formation and market-trade values in two financial years.
+        realisation: continuing
+        conditionality: none
+        support_type: earned_revenue_or_payment
+        revenue_source: biodiversity_payment
+        aggregation_boundary: at_entry
+        payer:
+          payer_state: class_identified
+          payer_class: developers with legal biodiversity-offset obligations
+          payment_object: biodiversity_outcome
+          payment_driver: obligation
+          payer_benefit: permission
+          binding_instrument: statutory_or_regulatory_rule
+          payer_stopping_rule: >-
+            The represented buyer class spends its own resources to acquire credits needed to discharge the
+            legal offset obligation; no incidence look-through to customers or shareholders is made.
+          time_basis:
+            - phase: evidenced_market_operation
+              effective_from: 2021-07-01
+              relationship_state: continuing
+              payer_state: class_identified
+              note: "Trade totals are reported for FY2021-22 and FY2022-23; the page is not a current transaction register."
+        evidence:
+          - source_ref: E23-S1
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: E23-S3
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: >-
+          Class-level aggregate relationship only. No individual buyer, seller, contract, quantity, price or
+          transaction is asserted.
+      - leg_id: E23-L2
+        object_uid: E-23
+        function: revenue_in
+        third_party_leg: true
+        from_entity:
+          identity: class_identified
+          entity_class: proponents electing the Biodiversity Conservation Fund compliance route
+          class_basis: >-
+            Official credit-obligation guidance identifies payment into the fund as a compliance route, and
+            administration guidance identifies scheme participants as the charge payers.
+        to_entity:
+          identity: identified
+          entity_ref: EN-NSW-BCT
+        nature_relationship: existence
+        independent_evidence_basis: >-
+          Official guidance separately states that proponents may pay into the fund and transfer the obligation,
+          and that the Trust administers the charge system determining the amount participants must pay.
+        realisation: prospective
+        conditionality: none
+        support_type: earned_revenue_or_payment
+        revenue_source: biodiversity_payment
+        aggregation_boundary: at_entry
+        payer:
+          payer_state: class_identified
+          payer_class: proponents electing the fund-payment route
+          payment_object: biodiversity_outcome
+          payment_driver: obligation
+          payer_benefit: permission
+          binding_instrument: statutory_or_regulatory_rule
+        evidence:
+          - source_ref: E23-S1
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: E23-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: >-
+          The system-level payment route is established, but no individual charge, payer, payment date or
+          realised transfer is evidenced in the reviewed sources; prospective is used for this represented Leg.
+      - leg_id: E23-L3
+        object_uid: E-23
+        function: capital_deployment
+        third_party_leg: true
+        from_entity:
+          identity: identified
+          entity_ref: EN-NSW-BCT
+        to_entity:
+          identity: class_identified
+          entity_class: landholders from whom the Trust purchases biodiversity credits
+          class_basis: "Official administration guidance expressly identifies landholders as the Trust's credit-purchase counterparties."
+        nature_relationship: existence
+        independent_evidence_basis: >-
+          Official administration guidance states that the Trust buys credits from landholders and retires them
+          to meet transferred obligations.
+        realisation: prospective
+        conditionality: none
+        deployment_class: downstream_movement_of_identified_nature_payment
+        aggregation_boundary: at_delivery
+        payer:
+          payer_state: not_applicable
+          upstream_payer_leg: E23-L2
+        evidence:
+          - source_ref: E23-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: >-
+          This represents the governed downstream route, not a realised individual purchase. It is never added
+          to E23-L2 at_entry and does not create a second Payer.
+    economic_support: []
+    investor_return: []
+    amounts:
+      - value: 105100000
+        currency: AUD
+        economic_type: mechanism_market_volume
+        basis: "Published total market value of Biodiversity Offsets Scheme credit trades, excluding the previous BioBanking Scheme."
+        period: FY2022-23
+        evidence:
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      - value: 63300000
+        currency: AUD
+        economic_type: mechanism_market_volume
+        basis: "Published total market value for the preceding financial year."
+        period: FY2021-22
+        evidence:
+          - source_ref: E23-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+    lifecycle:
+      existence:
+        state: continuing
+        basis: "Current official administration plus market values reported across two financial years."
+      capital_formation:
+        state: not_applicable
+        basis: "The Object is a Mechanism common rule system, not a capital-bearing Vehicle."
+      operation:
+        state: continuing
+        basis: "Credit trades are reported in two periods and current administrators and operating functions are identified."
+      closure:
+        state: open
+        basis: "Current live administration guidance describes ongoing scheme functions as of 2026."
+      investor_accessibility:
+        state: not_applicable
+        basis: "The Mechanism has market participants, not investors transacting in a Vehicle."
+    derived:
+      qualifying_payment_state: continuing
+      qualifying_payment_state_basis: "E23-L1 is an evidenced biodiversity-credit payment relationship with market values in two financial years."
+      mixed_economics: false
+    unresolved:
+      - element: governing_legislation_exact_provisions
+        state: unresolved
+        basis: "Both official legislation routes and their official alternates returned 403 in this session."
+      - element: individual_credit_transactions
+        state: unresolved
+        basis: "Only aggregate market values and class-level rules were reviewed; no transaction register entry was opened."
+      - element: fund_charge_realisation
+        state: unresolved
+        basis: "The charge system and payment route are established, but no individual or aggregate realised fund-charge payment was evidenced."
+      - element: stewardship_payment_realisation_and_amount
+        state: unresolved
+        basis: "Official guidance identifies annual management payments but provides no agreement-level schedule or realised payment record."
+      - element: return_or_funder_value
+        state: not_applicable
+        basis: "No return-seeking capital belongs to the Mechanism Object; credit-seller and landholder receipts are payments, not Investor Return."
+    legacy_snapshot:
+      name: NSW Biodiversity Offsets Scheme (inkl. Strategic Offset Delivery Agreement und Biodiversity Conservation Fund)
+      regime_type: compliance
+      market: biodiversity
+      anchor: mandate
+      manufactures:
+        - obligation
+        - tradable_unit
+        - payer
+      maturity: consolidating
+      status: established
+      jurisdiction: New South Wales (Australien)
+      used_by:
+        - "Entwickler in NSW; Environment Agency Head; Erneuerbare-Energien-Infrastrukturvorhaben (SODA-Berechtigung)"
+      hypotheses_ref:
+        - A4
+        - A5
+        - A9
+        - B11
+      confidence: medium
+      updated: 2026-08-21
+      lineage_note: >-
+        Legacy classifications and the SODA description are preserved as lineage only. The reviewed official
+        sources did not establish the legacy SODA particulars, so they do not govern or appear as canonical facts.
+
+  - object_uid: F-119
+    name: 2016 DC Water Environmental Impact Bond
+    object_class: vehicle
+    geography: Washington, District of Columbia, United States
+    vehicle_entity: EN-DC-WATER
+    operating_entity: EN-DC-WATER
+    legacy_lineage:
+      source_register: database/legacy/nature_funds_register.yaml.md
+      legacy_id: F-119
+      treatment: one_vehicle_object
+    object_boundary:
+      decision: single_bond_vehicle
+      basis: >-
+        The Object is the identifiable 2016 $25 million tax-exempt municipal bond issued under a private
+        placement. Investors transact at the bond structure. Rock Creek Project A is the financed activity and
+        asset programme, not a separately evidenced financing structure with its own capital or external capital
+        counterparty; it is therefore not split into another Object.
+      no_look_through: >-
+        The encoding stops at the bond/issuer boundary. It does not import DC Water's complete utility finances,
+        construction contracts, later refinancing, or project-level ecological claims beyond the explicit bond use
+        and performance mechanics.
+      evidence:
+        - source_ref: F119-S2
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: high
+        - source_ref: F119-S4
+          linkage: explicit
+          statement: analyst_interpretation
+          confidence: high
+    designated_allocation:
+      allocation_id: F119-A1
+      object_uid: F-119
+      basis: >-
+        The identifiable $25 million bond capital base was issued to finance and was used to provide the upfront
+        capital for Rock Creek Project A, a defined green-infrastructure construction programme. This is an
+        evidenced dedicated use of bond proceeds, not a broad thematic mandate.
+      what_is_allocated: 2016 EIB proceeds dedicated to Rock Creek Project A green-infrastructure construction
+      nature_object: >-
+        Construction of green-infrastructure practices explicitly designed to mimic natural processes to absorb
+        and slow stormwater runoff.
+      monetary_amount:
+        value: 25000000
+        currency: USD
+        economic_type: designated_allocation
+        basis: "Face value and proceeds identified by EPA and DC Water as financing Rock Creek Project A."
+        period: 2016 issuance
+      allocation_boundary:
+        narrower_financing_boundary: not_identifiable
+        boundary_test_basis: >-
+          Rock Creek Project A is a financed project/activity. The reviewed sources establish no separate capital
+          base, vehicle entity or external capital counterparty at that project level; investors transacted at the
+          EIB. The bond is therefore the narrowest identifiable financing boundary.
+        qualifying_level: parent_vehicle
+        vehicle_level_attribution_prohibited: true
+        bounded_scope_note: >-
+          The $25 million is a designated project-financing amount. It is not a Nature payment, realised ecological
+          value, or evidence that every dollar is attributable to biotic components rather than the project's mixed
+          green-infrastructure works; it is never added to the same proceeds at another chain boundary.
+      evidence:
+        - source_ref: F119-S1
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+        - source_ref: F119-S2
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+        - source_ref: F119-S4
+          linkage: explicit
+          statement: explicit_fact
+          confidence: high
+    qualification:
+      b2_1_identifiable_object:
+        state: met
+        basis: >-
+          EPA identifies a 30-year tax-exempt municipal bond issued under a private-placement agreement, with
+          named investors, $25 million face value, coupon, maturity and mandatory-tender terms.
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      b2_2_relationship_evidenced:
+        state: met
+        basis: >-
+          Official sources establish the investor-to-DC-Water capital relationships and the P-14 designated
+          allocation of the bounded USD25 million EIB capital base to Rock Creek Project A.
+        qualification_support:
+          - F119-L1
+          - F119-L2
+          - F119-A1
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+      b2_3_nature_object_as_such:
+        state: met
+        basis: >-
+          The P-14 designated allocation is the sole qualifying path. It identifies the bounded EIB capital base
+          as dedicated to Rock Creek Project A green-infrastructure practices designed to mimic natural processes
+          and absorb and slow stormwater runoff. The investor capital Legs remain terms relationships.
+        qualification_support:
+          - F119-A1
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+      b2_4_receiving_side:
+        state: met
+        basis: >-
+          DC Water is the established Vehicle entity, issued and received the EIB capital, and organised and
+          deployed the same bounded capital base through the qualifying F119-A1 designated allocation. No
+          separate procurement/existence Leg or upstream ratepayer relationship is used.
+        qualification_support:
+          - F119-A1
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: derived_classification
+            confidence: high
+      qualification: qualifies
+      derivation_basis: "Derived under the Vehicle path after B2.1-B2.4 were independently assessed met."
+    legs:
+      - leg_id: F119-L1
+        object_uid: F-119
+        function: capital_in
+        from_entity:
+          identity: identified
+          entity_ref: EN-GS-UIG
+        to_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        nature_relationship: terms
+        realisation: realised
+        conditionality: none
+        capital_type:
+          - debt
+        return_expectation: market
+        aggregation_boundary: at_entry
+        payer:
+          payer_state: not_applicable
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: >-
+          Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
+          documented 3.43% fixed coupon, semiannual payment mechanics, private placement and five-year
+          mandatory-tender structure establish the controlled market-return expectation; this does not claim
+          that OSTROM independently benchmarked the coupon as market-priced.
+      - leg_id: F119-L2
+        object_uid: F-119
+        function: capital_in
+        from_entity:
+          identity: identified
+          entity_ref: EN-CALVERT-IMPACT
+        to_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        nature_relationship: terms
+        realisation: realised
+        conditionality: none
+        capital_type:
+          - debt
+        return_expectation: market
+        aggregation_boundary: at_entry
+        payer:
+          payer_state: not_applicable
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: >-
+          Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
+          documented 3.43% fixed coupon, semiannual payment mechanics, private placement and five-year
+          mandatory-tender structure establish the controlled market-return expectation; this does not claim
+          that OSTROM independently benchmarked the coupon as market-priced.
+      - leg_id: F119-L3
+        object_uid: F-119
+        function: capital_return
+        from_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        to_entity:
+          identity: identified
+          entity_ref: EN-GS-UIG
+        nature_relationship: none
+        realisation: contracted
+        conditionality: none
+        investor_return_form: coupon
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "The 3.43% coupon terms are explicit; investor-specific coupon cashflows and settlement are not provided."
+      - leg_id: F119-L4
+        object_uid: F-119
+        function: capital_return
+        from_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        to_entity:
+          identity: identified
+          entity_ref: EN-CALVERT-IMPACT
+        nature_relationship: none
+        realisation: contracted
+        conditionality: none
+        investor_return_form: coupon
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "The 3.43% coupon terms are explicit; investor-specific coupon cashflows and settlement are not provided."
+      - leg_id: F119-L5
+        object_uid: F-119
+        function: capital_return
+        from_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        to_entity:
+          identity: identified
+          entity_ref: EN-GS-UIG
+        nature_relationship: terms
+        realisation: not_realised
+        conditionality: performance
+        investor_return_form: outcome_linked_payment
+        payer:
+          payer_state: not_applicable
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "The $3.3 million amount is aggregate across investors and is therefore not assigned to this Leg."
+      - leg_id: F119-L6
+        object_uid: F-119
+        function: capital_return
+        from_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        to_entity:
+          identity: identified
+          entity_ref: EN-CALVERT-IMPACT
+        nature_relationship: terms
+        realisation: not_realised
+        conditionality: performance
+        investor_return_form: outcome_linked_payment
+        payer:
+          payer_state: not_applicable
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "The $3.3 million amount is aggregate across investors and is therefore not assigned to this Leg."
+      - leg_id: F119-L7
+        object_uid: F-119
+        function: risk_cover
+        from_entity:
+          identity: identified
+          entity_ref: EN-GS-UIG
+        to_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        nature_relationship: terms
+        realisation: not_realised
+        conditionality: performance
+        payer:
+          payer_state: not_applicable
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "Aggregate risk-share exposure is not split by investor; final evidence states that no payment was due."
+      - leg_id: F119-L8
+        object_uid: F-119
+        function: risk_cover
+        from_entity:
+          identity: identified
+          entity_ref: EN-CALVERT-IMPACT
+        to_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        nature_relationship: terms
+        realisation: not_realised
+        conditionality: performance
+        payer:
+          payer_state: not_applicable
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: "Aggregate risk-share exposure is not split by investor; final evidence states that no payment was due."
+      - leg_id: F119-L10
+        object_uid: F-119
+        function: revenue_in
+        from_entity:
+          identity: unknown
+        to_entity:
+          identity: identified
+          entity_ref: EN-DC-WATER
+        nature_relationship: none
+        realisation: unresolved
+        conditionality: none
+        support_type: earned_revenue_or_payment
+        revenue_source: commercial_operating_revenue
+        aggregation_boundary: at_entry
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: analyst_interpretation
+            confidence: medium
+          - source_ref: F119-S4
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+        uncertainty: >-
+          EPA identifies net DC Water system revenues but does not allocate them to any customer or ratepayer
+          class. Repayment-support attribution therefore stops at DC Water; the executed PPA, audited bond-level
+          cashflow and any segregated revenue account were not reviewed.
+    economic_support:
+      - support_type: earned_revenue_or_payment
+        revenue_source: commercial_operating_revenue
+        legs:
+          - F119-L10
+        basis: >-
+          EPA identifies net DC Water system revenues as available for bond payment obligations. The upstream
+          source remains unidentified and support attribution stops at DC Water; no ratepayer look-through is made.
+    investor_return:
+      - form: coupon
+        legs:
+          - F119-L3
+          - F119-L4
+        attribution:
+          state: supported_by_general_vehicle_economics
+          link_basis: instrument_mechanics
+          engines:
+            - commercial_operating_revenue
+          basis: >-
+            The fixed coupon is a bond obligation subordinated to senior obligations and supported by DC Water
+            system revenues; no Nature-linked payment engine is evidenced as supporting it.
+          confidence: high
+      - form: outcome_linked_payment
+        legs:
+          - F119-L5
+          - F119-L6
+        attribution:
+          state: supported_by_general_vehicle_economics
+          link_basis: instrument_mechanics
+          engines:
+            - commercial_operating_revenue
+          basis: >-
+            The potential outcome payment varied with green-infrastructure performance, but EPA states it was
+            payable from available net system revenues. Performance indexation is not a Nature-linked payment
+            engine, and the final result required no outcome payment.
+          confidence: high
+    amounts:
+      - value: 3300000
+        currency: USD
+        economic_type: guarantee_or_risk_exposure
+        basis: >-
+          Aggregate two-way contingent outcome/risk-share amount at mandatory tender; it is not allocated to
+          either investor and is not a realised payment.
+        period: 2021 mandatory tender determination
+        evidence:
+          - source_ref: F119-S2
+            linkage: explicit
+            statement: explicit_fact
+            confidence: high
+    lifecycle:
+      existence:
+        state: realised
+        basis: "The bond was issued and privately placed in September 2016."
+      capital_formation:
+        state: realised
+        basis: "The $25 million bond was sold to two named institutional investors."
+      operation:
+        state: realised
+        basis: "Rock Creek Project A was constructed and post-construction performance was measured."
+      closure:
+        state: unresolved
+        basis: "The sources identify an April 2021 mandatory tender but provide no final tender settlement or later refinancing record."
+      investor_accessibility:
+        state: closed_to_new_investors
+        scope_of_state: 2016 private placement
+        basis: "The issuance was privately placed with two named investors; no ongoing offer is evidenced."
+    derived:
+      qualifying_payment_state: not_applicable
+      qualifying_payment_state_basis: >-
+        F119-A1 is the sole qualifying B2.3 path. No qualifying Nature-payment existence Leg exists: F119-L1/L2
+        and all other Nature-linked financial relationships are terms, while F119-L10 is none. A qualifying-payment
+        lifecycle state is therefore positively not applicable to this allocation-only derivation.
+      mixed_economics: false
+      mixed_economics_basis: >-
+        Exactly one economic-support entry is established: conventional DC Water system revenue. The designated
+        Nature allocation and terms-linked contingent performance architecture remain separately represented and
+        do not create additional economic-support entries. Upstream revenue incidence is not attributed.
+    negative_findings:
+      - finding_type: contingent_outcome_and_risk_share_payments_not_realised
+        what_was_checked: "Whether the performance determination required either the $3.3 million outcome payment or risk-share payment."
+        result: >-
+          Final realised runoff reduction was 19.56%, placing performance in Tier 2. Outcome payment was USD0
+          and investor risk-share payment was USD0; the USD3.3 million amount remained non-additive contingent
+          exposure and was not a realised transfer.
+        verification:
+          protocol: "Reviewed the official final-results fact sheet against the three-tier terms in the EPA transaction report and the earlier Board update."
+          sources:
+            - F119-S2
+            - F119-S3
+            - F119-S4
+          as_of: 2026-09-01
+        uncertainty: "This establishes the contingent-payment result only; it does not establish final principal/coupon settlement or later refinancing."
+    unresolved:
+      - element: executed_private_placement_agreement
+        state: unresolved
+        basis: "No executed PPA route was provided or independently located through the documented official trail."
+      - element: investor_specific_capital_and_return_amounts
+        state: unresolved
+        basis: "The official sources identify two investors and aggregate terms but do not allocate principal, coupon or contingent exposure between them."
+      - element: coupon_cashflow_realisation
+        state: unresolved
+        basis: "Coupon terms are explicit; payment-by-payment settlement evidence was not reviewed."
+      - element: mandatory_tender_and_refinancing
+        state: unresolved
+        basis: "The reviewed sources do not provide the April 2021 tender settlement or any later refinancing record."
+      - element: complete_system_revenue_cashflow
+        state: unresolved
+        basis: "System revenues are identified as payment support, but no audited bond-level cashflow or complete repayment-source record was reviewed."
+      - element: biodiversity_outcome
+        state: unresolved
+        basis: "The sources establish stormwater management and mention habitat co-benefits, but do not establish a biodiversity payment or measured biodiversity outcome."
+    legacy_snapshot:
+      name: DC Water Environmental Impact Bond (EIB)
+      type: "Environmental Impact Bond — Pay-for-Success / outcome-based municipal bond; Green Stormwater Infrastructure"
+      size: "$25M (September 2016; erster EIB weltweit)"
+      geo: USA (Washington DC)
+      instrument: "Tax-exempt Municipal Bond, Private Placement; 3,43% Coupon; outcome-linked payment structure"
+      flow: "Legacy description of coupon and contingent $3.3M risk-share/outcome payment."
+      payer_obligation: "DC Water; Goldman Sachs Urban Investment Group and Calvert Impact Capital"
+      quadrant: revenue_case
+      anchor: contract
+      capital: institutional
+      confidence: high
+      status: verified
+      scope: adjacent
+      market_role: instrument
+      nature_thesis: mixed
+      enabler_ref: none
+      updated: 2026-07-12
+      lineage_note: >-
+        Legacy classifications are preserved only as lineage. Current canonical qualification, payment,
+        support, return and lifecycle fields were reconstructed from the official sources above.
+
+rejected_candidates: []
