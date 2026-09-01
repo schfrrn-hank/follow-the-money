@@ -661,10 +661,10 @@ objects:
           entity_ref: EN-DC-WATER
         nature_relationship: terms
         realisation: realised
-        conditionality: performance
+        conditionality: none
         capital_type:
           - debt
-        return_expectation: market
+        return_expectation: unresolved
         aggregation_boundary: at_entry
         payer:
           payer_state: not_applicable
@@ -677,7 +677,10 @@ objects:
             linkage: explicit
             statement: explicit_fact
             confidence: high
-        uncertainty: "Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg."
+        uncertainty: >-
+          Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
+          3.43% coupon establishes return-bearing debt but does not establish whether the full return expectation
+          is market or concessional.
       - leg_id: F119-L2
         object_uid: F-119
         function: capital_in
@@ -689,10 +692,10 @@ objects:
           entity_ref: EN-DC-WATER
         nature_relationship: terms
         realisation: realised
-        conditionality: performance
+        conditionality: none
         capital_type:
           - debt
-        return_expectation: market
+        return_expectation: unresolved
         aggregation_boundary: at_entry
         payer:
           payer_state: not_applicable
@@ -705,7 +708,10 @@ objects:
             linkage: explicit
             statement: explicit_fact
             confidence: high
-        uncertainty: "Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg."
+        uncertainty: >-
+          Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
+          3.43% coupon establishes return-bearing debt but does not establish whether the full return expectation
+          is market or concessional.
       - leg_id: F119-L3
         object_uid: F-119
         function: capital_return
@@ -851,7 +857,7 @@ objects:
           identity: identified
           entity_ref: EN-DC-WATER
         nature_relationship: none
-        realisation: continuing
+        realisation: unresolved
         conditionality: none
         support_type: earned_revenue_or_payment
         revenue_source: commercial_operating_revenue
@@ -940,11 +946,11 @@ objects:
       qualifying_payment_state_basis: >-
         Qualification rests solely on the P-14 designated allocation. No separate incoming or procurement
         Nature-payment existence Leg is established.
-      mixed_economics: true
+      mixed_economics: false
       mixed_economics_basis: >-
-        The designated Nature allocation and terms-linked contingent performance architecture coexist with
-        conventional DC Water system revenues supporting investor-facing returns. Upstream revenue incidence
-        is not attributed.
+        Exactly one economic-support entry is established: conventional DC Water system revenue. The designated
+        Nature allocation and terms-linked contingent performance architecture remain separately represented and
+        do not create additional economic-support entries. Upstream revenue incidence is not attributed.
     negative_findings:
       - finding_type: contingent_outcome_and_risk_share_payments_not_realised
         what_was_checked: "Whether the performance determination required either the $3.3 million outcome payment or risk-share payment."
