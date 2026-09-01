@@ -39,6 +39,8 @@ It contains no E-23 material, legacy F-119 record, research return, FR/SR file, 
 
 All four official access routes returned HTTP 200 at seal time; the three PDF effective URLs were unchanged. The mutable EPA overview remains a declared live route rather than a local byte-stable capture.
 
+Post-seal technical inspection with `pdfinfo` succeeded for all three frozen files. They are readable, unencrypted PDF documents of 5, 115 and 4 pages respectively, with no suspect-file flag reported. `qpdf` was not installed in the operating environment; its absence was recorded and was not represented as a successful check.
+
 ## Information barrier
 
 The integration owner completed and committed K-3 before launching the Blind Reader and had seen no BR material. The Blind Reader received no prior output or expected result. Comparison may begin only after the Blind Reader has independently committed its output.
