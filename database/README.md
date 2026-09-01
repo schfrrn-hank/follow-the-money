@@ -48,6 +48,7 @@ Two legacy sources are imported as immutable snapshots in `database/legacy/` and
 | Minimum V1 Model | `schema/MINIMUM_V1_MODEL_v1.0.md` | retained `_v1.0` filename; **FROZEN internal v1.2** |
 | V1 Coding Manual | `schema/V1_CODING_MANUAL_v1.0.md` | retained `_v1.0` filename; **FROZEN internal v1.2** |
 | Migration gate | `schema/v1_migration_gate.py` | **MANDATORY** — no record enters canonical data without a clean run |
+| Active production baseline | `migrations/V1_PRODUCTION_BASELINE_FREEZE_P19.md` | **FROZEN AND ACTIVE** — P-19 successor with immutable predecessor lineage |
 | QA protocol | `migrations/V1_MIGRATION_QA_PROTOCOL.md` | mandatory |
 | Migration plan | `migrations/V1_MIGRATION_PLAN.md` | v1.0 |
 | Pilot data | `staging/v1_pilot_reencoded.yaml` | **NON-CANONICAL, DO NOT PUBLISH** — a deliberately adversarial 16-record selection; no corpus count may be inferred from it |
