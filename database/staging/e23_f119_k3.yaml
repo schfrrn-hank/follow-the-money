@@ -664,7 +664,7 @@ objects:
         conditionality: none
         capital_type:
           - debt
-        return_expectation: unresolved
+        return_expectation: market
         aggregation_boundary: at_entry
         payer:
           payer_state: not_applicable
@@ -679,8 +679,8 @@ objects:
             confidence: high
         uncertainty: >-
           Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
-          3.43% coupon establishes return-bearing debt but does not establish whether the full return expectation
-          is market or concessional.
+          documented coupon, debt and mandatory-tender mechanics establish the controlled market-return
+          expectation.
       - leg_id: F119-L2
         object_uid: F-119
         function: capital_in
@@ -695,7 +695,7 @@ objects:
         conditionality: none
         capital_type:
           - debt
-        return_expectation: unresolved
+        return_expectation: market
         aggregation_boundary: at_entry
         payer:
           payer_state: not_applicable
@@ -710,8 +710,8 @@ objects:
             confidence: high
         uncertainty: >-
           Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
-          3.43% coupon establishes return-bearing debt but does not establish whether the full return expectation
-          is market or concessional.
+          documented coupon, debt and mandatory-tender mechanics establish the controlled market-return
+          expectation.
       - leg_id: F119-L3
         object_uid: F-119
         function: capital_return
@@ -942,10 +942,11 @@ objects:
         scope_of_state: 2016 private placement
         basis: "The issuance was privately placed with two named investors; no ongoing offer is evidenced."
     derived:
-      qualifying_payment_state: unresolved
+      qualifying_payment_state: not_applicable
       qualifying_payment_state_basis: >-
-        Qualification rests solely on the P-14 designated allocation. No separate incoming or procurement
-        Nature-payment existence Leg is established.
+        Qualification rests solely on the positively established P-14 designated allocation. No qualifying
+        incoming or procurement Nature-payment existence Leg is part of the governed Vehicle path, so a
+        qualifying-payment lifecycle state is not applicable to this allocation-only derivation.
       mixed_economics: false
       mixed_economics_basis: >-
         Exactly one economic-support entry is established: conventional DC Water system revenue. The designated
