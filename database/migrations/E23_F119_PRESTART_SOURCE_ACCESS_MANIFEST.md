@@ -12,7 +12,7 @@ STATUS: PASS — GOVERNED ACCESS-ONLY FLOOR; ESTABLISHED, NO READER SESSION STAR
 
 **Active baseline:** `database/migrations/V1_PRODUCTION_BASELINE_FREEZE_P19_P23.md`
 
-**Governed by:** P-10, P-12, P-14.4 as interpreted through current P-21/P-22/P-23 identities
+**Governed by:** P-10, P-21, P-22 and P-23.4 under the current unique Product Decision identities
 
 ## 1. Access-only boundary
 
