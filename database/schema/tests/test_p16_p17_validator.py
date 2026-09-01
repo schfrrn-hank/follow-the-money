@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Governed P-16 (16 cases) and P-17 (11 cases) regression suite."""
+"""Governed P-16, P-17 and B2.4 Mechanism-applicability regression suite."""
 
 import contextlib
 import copy
@@ -10,6 +10,8 @@ import tempfile
 import unittest
 
 import yaml
+
+GOVERNED_TEST_SUITE_VERSION = "v2.0-p19-b2.4-mechanism-na"
 
 
 GATE_PATH = pathlib.Path(__file__).resolve().parents[1] / "v1_migration_gate.py"
@@ -217,10 +219,11 @@ class P16GovernedTests(unittest.TestCase):
         assert_rule(self, out, "R12_MISSING_VEHICLE_ENTITY")
 
     def test_p16_13_mechanism_exempt_from_vehicle_r12(self):
-        """P16-13: Mechanism candidates remain outside Vehicle-specific R12."""
+        """P16-13: valid Mechanism N/A remains outside Vehicle-specific R12."""
         obj = base_object()
         obj["object_class"] = "mechanism"
         obj["vehicle_entity"] = None
+        obj["qualification"]["b2_4_receiving_side"]["state"] = "not_applicable"
         code, out = run_gate(base_doc(obj))
         self.assertEqual(0, code, out)
         self.assertNotIn("R12_", out)
@@ -251,6 +254,100 @@ class P16GovernedTests(unittest.TestCase):
         obj["legs"][0]["revenue_source"] = "commercial_operating_revenue"
         _, out = run_gate(base_doc(obj))
         assert_rule(self, out, "R6")
+
+
+def mechanism_object():
+    obj = base_object()
+    obj["object_class"] = "mechanism"
+    obj["vehicle_entity"] = None
+    obj["qualification"]["b2_4_receiving_side"].update({
+        "state": "not_applicable",
+        "basis": ("The evidenced common rule system organises the same qualifying "
+                  "B2.3 path; the Vehicle-specific P-16 test has no Mechanism subject."),
+        "qualification_support": ["L-NATURE"],
+        "evidence": [pointer("positive Mechanism applicability fixture")],
+    })
+    return obj
+
+
+class B24MechanismApplicabilityTests(unittest.TestCase):
+    def test_b24m_01_valid_positive_path_qualifies(self):
+        """B24M-01: met/met/met/N/A plus positive same-path evidence qualifies."""
+        code, out = run_gate(base_doc(mechanism_object()))
+        self.assertEqual(0, code, out)
+
+    def test_b24m_02_missing_basis_fails(self):
+        """B24M-02: N/A is never inferred from an empty basis."""
+        obj = mechanism_object()
+        obj["qualification"]["b2_4_receiving_side"]["basis"] = ""
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R12M")
+        assert_rule(self, out, "R1")
+
+    def test_b24m_03_missing_evidence_fails(self):
+        """B24M-03: N/A requires structurally valid positive evidence."""
+        obj = mechanism_object()
+        obj["qualification"]["b2_4_receiving_side"]["evidence"] = []
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R12M")
+
+    def test_b24m_04_different_or_missing_path_fails(self):
+        """B24M-04: N/A must cite the same qualifying B2.3 support."""
+        obj = mechanism_object()
+        obj["qualification"]["b2_4_receiving_side"]["qualification_support"] = []
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R12M")
+
+    def test_b24m_05_unresolved_required_test_fails(self):
+        """B24M-05: unresolved B2.3 cannot be bypassed with N/A."""
+        obj = mechanism_object()
+        obj["qualification"]["b2_3_nature_object_as_such"]["state"] = "unresolved"
+        obj["qualification"]["qualification"] = "unresolved"
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R12M")
+
+    def test_b24m_06_not_met_required_test_fails(self):
+        """B24M-06: not_met B2.3 cannot be bypassed with N/A."""
+        obj = mechanism_object()
+        obj["qualification"]["b2_3_nature_object_as_such"]["state"] = "not_met"
+        obj["qualification"]["qualification"] = "does_not_qualify"
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R12M")
+
+    def test_b24m_07_vehicle_na_is_invalid(self):
+        """B24M-07: Vehicle B2.4 N/A is prohibited."""
+        obj = base_object()
+        obj["qualification"]["b2_4_receiving_side"]["state"] = "not_applicable"
+        obj["qualification"]["qualification"] = "unresolved"
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R1A")
+
+    def test_b24m_08_na_on_b21_to_b23_is_invalid(self):
+        """B24M-08: N/A is not a general B2 authoring state."""
+        for key in (
+                "b2_1_identifiable_object", "b2_2_relationship_evidenced",
+                "b2_3_nature_object_as_such"):
+            obj = base_object()
+            obj["qualification"][key]["state"] = "not_applicable"
+            obj["qualification"]["qualification"] = "unresolved"
+            _, out = run_gate(base_doc(obj))
+            assert_rule(self, out, "R1A")
+
+    def test_b24m_09_unresolved_class_na_is_invalid(self):
+        """B24M-09: unresolved Object class cannot use B2.4 N/A."""
+        obj = mechanism_object()
+        obj["object_class"] = "unresolved"
+        obj["qualification"]["b2_1_identifiable_object"]["state"] = "unresolved"
+        obj["qualification"]["qualification"] = "unresolved"
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R1A")
+
+    def test_b24m_10_mechanism_met_convention_is_invalid(self):
+        """B24M-10: Mechanism B2.4 met is rejected as an obsolete convention."""
+        obj = mechanism_object()
+        obj["qualification"]["b2_4_receiving_side"]["state"] = "met"
+        _, out = run_gate(base_doc(obj))
+        assert_rule(self, out, "R1A")
 
 
 def p17_object():

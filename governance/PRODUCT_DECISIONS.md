@@ -8,10 +8,10 @@
 This register is the living approved decision layer for product choices that affect more than one workstream. Every workstream must read it together with:
 
 1. `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`
-2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.5.md`
+2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.6.md`
 3. `governance/PRODUCT_DECISIONS.md`
 
-The register currently contains approved Product Decisions through P-18.
+The register currently contains approved Product Decisions through P-19.
 
 The Product Brief and Methodological Constitution are canonical. This register translates and records approved product direction beneath them. It may not silently override, weaken or redefine canonical methodology. If a product decision would change qualification, object boundaries, economic interpretation, evidence states or permitted claims, the Methodological Constitution must be changed explicitly through its change-control process.
 
@@ -722,3 +722,56 @@ autonomously.
 
 The separate Homepage track prioritises F-10, F-121 and F-128 for later consideration only. This decision does
 not make them publication-ready, modify them or authorise a publication-readiness review.
+
+---
+
+## P-19 — Positive B2.4 Mechanism inapplicability and class/path-specific R1
+
+**Status:** APPROVED WITH IMPLEMENTATION AUTHORITY
+
+**Date:** 2026-09-01
+
+**Decided by:** Product HQ
+
+**Blocker:** `BLK-E23-B24-NA-R1-001`
+
+**Implemented in:** Methodological Constitution v1.6; Minimum V1 Model
+internal v1.2; base Coding Manual internal v1.2; Economic Reconstruction
+Coding Manual Addendum v1.6; versioned migration gate and governed tests;
+successor baseline freeze
+
+### Decision
+
+`not_applicable` is a positive, evidenced classification of genuine test
+inapplicability. It is not `met`, not a waiver and must never represent
+missing, insufficient or conflicting evidence. Normative permission is
+restricted to B2.4 on a positively established Mechanism qualification
+path. No other B2 field, Object class or qualification path receives
+`not_applicable` authority through P-19.
+
+R1 derives qualification by the governed path:
+
+- a Vehicle qualifies only where B2.1--B2.4 are all `met`;
+- a Mechanism qualifies only where B2.1--B2.3 are all `met`, B2.4 is
+  `not_applicable`, and the positive Mechanism-applicability rule passes.
+
+The positive Mechanism rule requires evidence that the same common rule
+system both establishes the Mechanism and organises the qualifying B2.3
+path, plus a recorded basis, same-path support and structurally valid
+evidence. A Mechanism label, absent `vehicle_entity`, Vehicle-R12
+exemption or an evidence gap is insufficient. Strict Vehicle P-16/R12
+semantics are unchanged.
+
+### Compatibility and stop rule
+
+Before the successor baseline activates, the full canonical Batch 1/2
+inventory must be machine-verified, all existing verdicts must remain
+unchanged, negative and positive applicability regressions must pass, and
+the predecessor baseline must remain reproducible. Any unexpected
+canonical-data impact or broader semantic consequence returns to Product
+HQ before activation.
+
+The bounded E-23/F-119 set remains joined and `BLOCKED_PRESTART` until
+implementation, regression and successor-baseline activation complete.
+P-19 authorises no Batch 4, canonical promotion or publication. Batch 3
+remains `ADJUDICATION GATE / NOT PROMOTED`.

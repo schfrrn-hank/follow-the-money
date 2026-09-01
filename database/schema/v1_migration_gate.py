@@ -4,8 +4,8 @@ V1 Migration Gate — mandatory validation for the frozen Minimum V1 Model
 
 STATUS: MANDATORY GATE (Product Decision P-06, 2026-08-26).
 Enforces the machine-checkable rules of:
-    database/schema/MINIMUM_V1_MODEL_v1.0.md   (FROZEN v1.0)
-    database/schema/V1_CODING_MANUAL_v1.0.md   (FROZEN v1.0)
+    database/schema/MINIMUM_V1_MODEL_v1.0.md   (FROZEN internal v1.2)
+    database/schema/V1_CODING_MANUAL_v1.0.md   (FROZEN internal v1.2)
 
 No record enters canonical data (database/source/) without a clean run.
 Run it per batch as specified in database/migrations/V1_MIGRATION_QA_PROTOCOL.md.
@@ -23,8 +23,11 @@ IMPORTANT ON REPORTING
     Passing this gate is a precondition for publication, never a warrant for it.
 
 Rules implemented
-  R1   qualification: qualifies requires all four B2 conditions met, and the
-       recorded verdict must equal the derivation
+  R1   qualification: Vehicles require all four B2 conditions met; Mechanisms
+       require B2.1-B2.3 met and governed B2.4 not_applicable; the recorded
+       verdict must equal the class/path derivation
+  R1A  not_applicable is permitted only on B2.4 for an established Mechanism
+       and never on B2.1-B2.3 or a Vehicle/unresolved Object path
   R2   b2_1 must be consistent with object_class
   R2b  b2_3 met requires b2_2 met  (cannot assess the object of a relationship
        that is not established)
@@ -48,6 +51,10 @@ Rules implemented
   R12  strict Vehicle test: b2_4 met requires an eligible B2.3 path, an
        established own entity, party match and separately structured
        directional evidence; endpoint match is never directional proof (P-16)
+  R12M positive Mechanism applicability: b2_4 not_applicable requires B2.1-
+       B2.3 met, same-path support, a basis and structurally valid evidence;
+       the machine checks structure, while human adjudication establishes the
+       common rule system and organising function
   R13  no circular qualification: every `existence` relationship carries an
        independent_evidence_basis                                     (v3, §9)
   R14  capital_return legs must be reflected in the Object's investor_return
@@ -84,10 +91,14 @@ import sys
 import pathlib
 import yaml
 
+VALIDATOR_SEMANTICS_VERSION = "v1.1-p19-b2.4-mechanism-na"
+
 DEFAULT_DOC = pathlib.Path(__file__).resolve().parents[1] / "staging" / "v1_pilot_reencoded.yaml"
 
 B2_KEYS = ["b2_1_identifiable_object", "b2_2_relationship_evidenced",
            "b2_3_nature_object_as_such", "b2_4_receiving_side"]
+B2_APPLICABLE_STATES = {"met", "not_met", "unresolved"}
+B2_4_STATES = B2_APPLICABLE_STATES | {"not_applicable"}
 
 FUNCTIONS = {"capital_in", "capital_return", "revenue_in",
              "capital_deployment", "risk_cover", "contractual_term"}
@@ -255,18 +266,29 @@ def main(path=None):
         alloc = o.get("designated_allocation")
         alloc_id = alloc.get("allocation_id") if isinstance(alloc, dict) else None
 
-        # ---- R1 --------------------------------------------------------
-        if verdict == "qualifies" and any(s != "met" for s in states.values()):
-            v("R1", uid, f"qualifies with B2 states {states}")
-        derived = ("qualifies" if all(s == "met" for s in states.values())
-                   else "does_not_qualify" if "not_met" in states.values()
-                   else "unresolved")
-        if verdict != derived:
-            v("R1", uid, f"qualification {verdict!r} != derived {derived!r}")
-
-        # ---- R2 / R2b --------------------------------------------------
         oc = o.get("object_class")
         b21, b22, b23, b24 = (states[k] for k in B2_KEYS)
+
+        # ---- R1 / R1A --------------------------------------------------
+        for key in B2_KEYS[:3]:
+            if states[key] not in B2_APPLICABLE_STATES:
+                v("R1A", uid, f"{key} state {states[key]!r} outside applicable B2 vocabulary; "
+                               "not_applicable is authorised only for Mechanism B2.4")
+        if b24 not in B2_4_STATES:
+            v("R1A", uid, f"b2_4 state {b24!r} outside B2.4 vocabulary")
+        if b24 == "not_applicable" and oc != "mechanism":
+            v("R1A", uid, f"b2_4 not_applicable prohibited for object_class={oc!r}; "
+                           "only an established Mechanism path may use it")
+        if b24 == "met" and oc == "mechanism":
+            v("R1A", uid, "Mechanism b2_4 may not use met as a machine convention; "
+                           "use not_applicable only after the positive applicability rule passes")
+
+        # The positive Mechanism rule is completed after support resolution
+        # below. Initialise false so no vocabulary value is treated as truthy.
+        mechanism_na_candidate = oc == "mechanism" and b24 == "not_applicable"
+        mechanism_na_valid = False
+
+        # ---- R2 / R2b --------------------------------------------------
         if b21 == "met" and oc not in {"vehicle", "mechanism"}:
             v("R2", uid, f"b2_1 met but object_class={oc!r}")
         if b21 == "not_met" and oc != "neither":
@@ -289,6 +311,44 @@ def main(path=None):
                 else:
                     v("S3", uid, f"{key} qualification_support {r!r} does not resolve")
             return out
+
+        if mechanism_na_candidate:
+            b24_block = q.get("b2_4_receiving_side") or {}
+            b23_refs = set((q.get("b2_3_nature_object_as_such") or {}).get(
+                "qualification_support") or [])
+            b24_refs = set(b24_block.get("qualification_support") or [])
+            b24_items = support_items("b2_4_receiving_side")
+            basis_present = bool(str(b24_block.get("basis") or "").strip())
+            evidence_present = structurally_valid_evidence(b24_block.get("evidence"))
+            same_path = bool(b24_refs) and b24_refs.issubset(b23_refs) and bool(b24_items)
+            prerequisite_states_met = b21 == b22 == b23 == "met"
+            mechanism_na_valid = all((prerequisite_states_met, basis_present,
+                                      evidence_present, same_path))
+            if not prerequisite_states_met:
+                v("R12M", uid, "Mechanism b2_4 not_applicable requires B2.1-B2.3 all met; "
+                                "missing, insufficient or conflicting evidence remains unresolved")
+            if not basis_present:
+                v("R12M", uid, "Mechanism b2_4 not_applicable requires a positive "
+                                "inapplicability basis")
+            if not evidence_present:
+                v("R12M", uid, "Mechanism b2_4 not_applicable requires structurally valid "
+                                "evidence for Mechanism classification and organising function")
+            if not same_path:
+                v("R12M", uid, "Mechanism b2_4 not_applicable must cite resolvable support "
+                                "from the same qualifying B2.3 path")
+
+        vehicle_qualifies = oc == "vehicle" and all(
+            states[key] == "met" for key in B2_KEYS)
+        mechanism_qualifies = (
+            oc == "mechanism" and b21 == b22 == b23 == "met"
+            and b24 == "not_applicable" and mechanism_na_valid)
+        required_states = [b21, b22, b23, b24]
+        derived = ("qualifies" if vehicle_qualifies or mechanism_qualifies
+                   else "does_not_qualify" if "not_met" in required_states
+                   else "unresolved")
+        if verdict != derived:
+            v("R1", uid, f"qualification {verdict!r} != derived {derived!r} "
+                         f"for object_class={oc!r} and B2 states {states}")
 
         if b22 == "met":
             items = support_items("b2_2_relationship_evidenced")

@@ -45,8 +45,8 @@ Two legacy sources are imported as immutable snapshots in `database/legacy/` and
 
 | Artefact | Where | Status |
 |---|---|---|
-| Minimum V1 Model | `schema/MINIMUM_V1_MODEL_v1.0.md` | retained `_v1.0` filename; **FROZEN documentary v1.1** |
-| V1 Coding Manual | `schema/V1_CODING_MANUAL_v1.0.md` | retained `_v1.0` filename; **FROZEN documentary v1.1** |
+| Minimum V1 Model | `schema/MINIMUM_V1_MODEL_v1.0.md` | retained `_v1.0` filename; **FROZEN internal v1.2** |
+| V1 Coding Manual | `schema/V1_CODING_MANUAL_v1.0.md` | retained `_v1.0` filename; **FROZEN internal v1.2** |
 | Migration gate | `schema/v1_migration_gate.py` | **MANDATORY** — no record enters canonical data without a clean run |
 | QA protocol | `migrations/V1_MIGRATION_QA_PROTOCOL.md` | mandatory |
 | Migration plan | `migrations/V1_MIGRATION_PLAN.md` | v1.0 |

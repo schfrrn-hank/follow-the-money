@@ -1,13 +1,13 @@
 # V1 Coding Manual — v1.0
 
 ```
-STATUS: FROZEN — v1.1
+STATUS: FROZEN — internal v1.2
 ```
 
-**Version:** v1.1, 2026-08-27 — documentary harmonisation tracking `MINIMUM_V1_MODEL_v1.0.md` v1.1. v1.0 was frozen 2026-08-26 by Product HQ decision **P-06** and is not reopened; the file name retains `_v1.0` so that existing references resolve.
-**What changed in v1.1:** the contractual-term qualification rider is marked **superseded** in **CM-09** and **CM-28** only. No other rule, tag, vocabulary or evidence state changes; the gate is unmodified; Batch 1 was coded against v1.0 at `6cd8592` and its audit trail stands unaltered.
+**Version:** internal v1.2, 2026-09-01 — operative B2.4 Mechanism-inapplicability and class/path-specific R1 revision tracking `MINIMUM_V1_MODEL_v1.0.md` internal v1.2. v1.0 was frozen 2026-08-26 by Product HQ decision **P-06** and is not reopened; the filename retains `_v1.0` so existing references resolve.
+**What changed in v1.2:** CM-04/CM-05 and the Mechanism guidance now permit B2.4 `not_applicable` only after the positive R12M Mechanism rule passes. Vehicle P-16/R12 and all other B2 state permissions remain unchanged.
 **Supersedes:** candidate v0.3 (Pilot v3, `3ffa38e`), v0.2 (Pilot v2)
-**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-09) → `MINIMUM_V1_MODEL_v1.0.md`
+**Governed by:** Product Brief v1.3 FINAL → Methodological Constitution v1.6 → `governance/PRODUCT_DECISIONS.md` through the approved B2.4 Mechanism decision → `MINIMUM_V1_MODEL_v1.0.md` internal v1.2
 **Enforced where machine-checkable by:** `database/schema/v1_migration_gate.py`
 **Worked cases:** `database/staging/v1_pilot_reencoded.yaml` (16 legacy records)
 
@@ -51,7 +51,20 @@ B1 requires a *system of rules* under which money passes between third parties. 
 
 **CM-02a — Do not weaken B1 to produce a positive test.** `CI`
 Where no sufficiently evidenced Mechanism exists, report an **evidence / test-coverage gap**.
-*Pilot outcome:* zero qualified Mechanisms across three pilots. The Mechanism *path* encodes end to end with no architectural change; what is missing is evidence.
+*Historical pilot outcome:* zero qualified Mechanisms across three pilots.
+The former statement that the Mechanism path encoded end to end without a
+representation change is superseded by internal v1.2: an empirically
+qualified Mechanism requires the governed B2.4 `not_applicable` state.
+
+**CM-02b — A Mechanism uses B2.4 `not_applicable` only after a positive
+applicability determination.** `CI` (R1A, R12M)
+Require all of the following: B2.1--B2.3 `met`; the same common rule
+system evidenced as organising the qualifying B2.3 path; a positive
+inapplicability basis; the same resolvable qualification support; and
+structurally valid evidence. A Mechanism label, missing `vehicle_entity`,
+Vehicle-R12 exemption or lack of contrary evidence is never enough.
+Where the organising role or its evidence is insufficient or conflicting,
+record `unresolved`; never manufacture `not_applicable`.
 
 **CM-03 — A platform writing its own rulebook is not yet a Mechanism.** `CI`
 B3 excludes a proposed asset class on its own. `F-122`.
@@ -71,10 +84,18 @@ A cross-reference from a funds record to an enabler record does not make `canoni
 
 ## 3. B2 coding
 
-**CM-04 — Assess four conditions independently, then derive.** `CI` (validation R1)
+**CM-04 — Assess four conditions independently, then derive by governed
+Object path.** `CI` (validation R1, R1A, R12M)
+A Vehicle qualifies only with B2.1--B2.4 all `met`. A Mechanism qualifies
+only with B2.1--B2.3 all `met`, B2.4 `not_applicable`, and a passing
+positive Mechanism-applicability determination. `not_applicable` never
+counts as `met` and is not authorised for any other B2 field/Object/path.
 
-**CM-05 — Absent evidence is `unresolved`, never `not_met`.** `CI`
+**CM-05 — Absent, insufficient or conflicting evidence is `unresolved`,
+never `not_met` or `not_applicable`.** `CI`
 *Pilot:* `not_met` appears zero times in the Object space. The only `not_met` values sit on rejected candidates where a rule or a named source affirmatively establishes them.
+`not_applicable` is a positive rule-applicability conclusion, not an
+evidence state available to a coder by convenience.
 
 **CM-06 — `b2_1` and `object_class` must agree.** `DMC` (R2)
 

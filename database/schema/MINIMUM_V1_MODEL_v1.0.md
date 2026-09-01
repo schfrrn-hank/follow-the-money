@@ -1,13 +1,13 @@
 # Minimum V1 Model — v1.0
 
 ```
-STATUS: FROZEN — v1.1
+STATUS: FROZEN — internal v1.2
 ```
 
-**Version:** v1.1, 2026-08-27 — documentary harmonisation under change control clause 3. v1.0 was frozen 2026-08-26 by Product HQ decision **P-06** on the evidence of Pilot v3 and is not reopened; the file name retains `_v1.0` so that existing references resolve.
-**What changed in v1.1:** one non-operative rider inside R11 is marked **superseded** (Part 2, R11) on Product HQ's decision of 2026-08-27. No rule, threshold, vocabulary, evidence state or gate behaviour changes, and `v1_migration_gate.py` is unmodified. Batch 1 was coded against v1.0 at `6cd8592`; because v1.1 has no operative effect, the Batch-1 audit trail stands unaltered.
+**Version:** internal v1.2, 2026-09-01 — operative B2.4 Mechanism-inapplicability and class/path-specific R1 revision authorised by Product HQ under `BLK-E23-B24-NA-R1-001`. v1.0 was frozen 2026-08-26 by Product HQ decision **P-06** and is not reopened; the filename retains `_v1.0` so existing references resolve.
+**What changed in v1.2:** B2.4 admits `not_applicable` only for a positively established Mechanism path; R1 derives qualification by the governed Vehicle or Mechanism path; R12 remains unchanged for Vehicles and new R12M validates the positive Mechanism rule. B2.1--B2.3 and every existing Vehicle encoding retain their prior semantics.
 **Supersedes:** pilot candidates v3 (`3ffa38e`), v2 (`f3a46ea`), v1 (`b7516e6`)
-**Governing:** Product Brief v1.3 FINAL → Methodological Constitution v1.2 FINAL → `governance/PRODUCT_DECISIONS.md` (P-01…P-09) → this document → `V1_CODING_MANUAL_v1.0.md` → data
+**Governing:** Product Brief v1.3 FINAL → Methodological Constitution v1.6 → `governance/PRODUCT_DECISIONS.md` through the approved B2.4 Mechanism decision → this document → `V1_CODING_MANUAL_v1.0.md` → data
 **Tested against:** `database/staging/v1_pilot_reencoded.yaml` — 16 legacy records → 12 canonical Objects + 4 rejected/entity-only outcomes
 **Enforced by:** `database/schema/v1_migration_gate.py` — mandatory migration gate (P-06)
 **Change history:** `database/audits/v1_pilot_v3_diff.md`, `database/audits/v1_pilot_v2_diff.md`
@@ -24,6 +24,28 @@ v1.0 is frozen. It changes only through explicit versioned change control:
 4. An **architectural contradiction** found during migration is escalated to Product HQ and Methodology. It does not authorise an in-flight model change and it does not authorise a further pilot without an explicit decision.
 
 Silent revision is not permitted. Superseded text is marked superseded, not deleted.
+
+### v1.2 — 2026-09-01 (operative qualification-state extension)
+
+**Authority:** Product HQ approval with implementation authority for
+`BLK-E23-B24-NA-R1-001`, registered in `governance/PRODUCT_DECISIONS.md`.
+**Raised against:** Part 3, R1 and R12's Mechanism representation.
+**Empirical failure:** the governed E-23 Mechanism disposition is
+`QUALIFIES` with B2.4 genuinely `not_applicable`, a combination internal
+v1.1 could not serialize without falsely coding B2.4 `met`.
+
+**Decision.** `not_applicable` is admitted only on B2.4 for a positively
+established Mechanism path. It is not `met`, not a waiver and never a
+representation of missing, insufficient or conflicting evidence. R1 is
+class/path-specific. R12/P-16 remains unchanged for Vehicles. R12M
+machine-checks the structural antecedents of the positive Mechanism rule;
+human adjudication remains responsible for the semantic sufficiency of
+the common rule system and organising-function evidence.
+
+**Compatibility.** The canonical Batch 1/2 inventory contains 20 Objects:
+19 Vehicles, zero Mechanisms and one unresolved Object class. No existing
+canonical encoding changes under v1.2. The predecessor freeze and its
+hashes remain immutable.
 
 ### v1.1 — 2026-08-27 (documentary harmonisation, clause 3)
 
@@ -120,17 +142,26 @@ An operating company may still operate a qualifying Object, sponsor one, receive
 
 # Part 3 — Qualification
 
-Four independently assessed conditions, each with `state ∈ {met, not_met, unresolved}`, a `basis`, `qualification_support` references and evidence. The verdict is derived and never authored (R1).
+Four independently assessed conditions carry a `basis`,
+`qualification_support` references and evidence. B2.1--B2.3 have
+`state ∈ {met, not_met, unresolved}`. B2.4 has
+`state ∈ {met, not_met, unresolved, not_applicable}`, but
+`not_applicable` is admissible only for a positively established
+Mechanism path under R12M. The verdict is derived and never authored
+(R1).
 
 **Validation added in v3 (§9 of the brief):**
 
 | Rule | Statement |
 |---|---|
+| **R1** | A Vehicle qualifies only with B2.1--B2.4 all `met`. A Mechanism qualifies only with B2.1--B2.3 all `met`, B2.4 `not_applicable`, and R12M satisfied. Any applicable required `not_met` derives `does_not_qualify`; otherwise the verdict is `unresolved`. `not_applicable` never counts as `met` |
+| **R1A** | `not_applicable` is prohibited on B2.1--B2.3 and on every B2.4 path except an established Mechanism. A Mechanism may not encode B2.4 `met` as a machine convention |
 | R2 | `b2_1` consistent with `object_class` (met → vehicle/mechanism; not_met → neither; unresolved → unresolved) |
 | **R2b** | `b2_3` met **requires** `b2_2` met — the object of a relationship cannot be assessed where the relationship is not established |
 | **R10** | `b2_2` met requires a resolvable `qualification_support` that is a Leg of a function capable of evidencing a payment, allocation or contractual term, **or** a designated allocation |
 | **R11** | `b2_3` met requires a support whose Nature Relationship is `existence`, **or** a designated allocation. ~~An `existence`/revenue Leg is *not* required where qualification validly arises through allocation or contractual term~~ — **rider SUPERSEDED v1.1, 2026-08-27** (Product HQ; see Change control, v1.1 entry). The operative clause is controlling: `existence` and designated allocation are the only two support forms that satisfy `b2_3` met. A `contractual_term` Leg carries `nature_relationship: terms` by construction (C4/R3) and does not satisfy this requirement **by itself**. It remains first-class evidence of design, obligation, terms or binding wherever this model otherwise admits it, and is not to be discarded because it cannot carry qualification |
-| **R12** | `b2_4` met requires the Object's own entity to be a party to a qualification-supporting relationship (Vehicles only; Mechanism candidates are exempt by construction) |
+| **R12** | For a Vehicle, `b2_4` met requires the Object's own entity to be a party to the B2.3 qualification-supporting relationship or valid designated-allocation path and separate evidence of receiving, organising or intermediation. P-16 remains controlling |
+| **R12M** | For a Mechanism, B2.4 `not_applicable` requires B2.1--B2.3 all `met`, a non-empty positive basis, structurally valid evidence for Mechanism classification and organising function, and resolvable B2.4 support drawn from the same qualifying B2.3 path. Vehicle R12 is skipped only after R12M passes; exemption from Vehicle R12 does not itself establish inapplicability or qualification |
 | **R13** | **No circular qualification.** Every `existence` relationship carries an `independent_evidence_basis` stating what evidences it independently of the Object's qualification status |
 
 R2b changed two records in the pilot: `F-116` and `F-108` both had `b2_3: met` sitting above an unresolved `b2_2`.
