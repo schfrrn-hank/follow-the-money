@@ -679,8 +679,9 @@ objects:
             confidence: high
         uncertainty: >-
           Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
-          documented coupon, debt and mandatory-tender mechanics establish the controlled market-return
-          expectation.
+          documented 3.43% fixed coupon, semiannual payment mechanics, private placement and five-year
+          mandatory-tender structure establish the controlled market-return expectation; this does not claim
+          that OSTROM independently benchmarked the coupon as market-priced.
       - leg_id: F119-L2
         object_uid: F-119
         function: capital_in
@@ -710,8 +711,9 @@ objects:
             confidence: high
         uncertainty: >-
           Investor-specific principal allocation is not disclosed; no amount is assigned to this Leg. The
-          documented coupon, debt and mandatory-tender mechanics establish the controlled market-return
-          expectation.
+          documented 3.43% fixed coupon, semiannual payment mechanics, private placement and five-year
+          mandatory-tender structure establish the controlled market-return expectation; this does not claim
+          that OSTROM independently benchmarked the coupon as market-priced.
       - leg_id: F119-L3
         object_uid: F-119
         function: capital_return
@@ -944,9 +946,9 @@ objects:
     derived:
       qualifying_payment_state: not_applicable
       qualifying_payment_state_basis: >-
-        Qualification rests solely on the positively established P-14 designated allocation. No qualifying
-        incoming or procurement Nature-payment existence Leg is part of the governed Vehicle path, so a
-        qualifying-payment lifecycle state is not applicable to this allocation-only derivation.
+        F119-A1 is the sole qualifying B2.3 path. No qualifying Nature-payment existence Leg exists: F119-L1/L2
+        and all other Nature-linked financial relationships are terms, while F119-L10 is none. A qualifying-payment
+        lifecycle state is therefore positively not applicable to this allocation-only derivation.
       mixed_economics: false
       mixed_economics_basis: >-
         Exactly one economic-support entry is established: conventional DC Water system revenue. The designated
