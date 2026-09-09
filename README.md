@@ -6,9 +6,11 @@ NFDB is the repository for building and publishing a traceable database of natur
 
 Before starting work, every workstream must read:
 
-1. `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`
-2. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.6.md`
-3. `governance/PRODUCT_DECISIONS.md`
+1. `AGENTS.md` and the assigned charter under `operations/roles/`
+2. `operations/TASK_AND_HANDOFF_CONTRACT.md`
+3. `governance/01_PRODUCT_BRIEF_v1.3_FINAL.md`
+4. `methodology/02_METHODOLOGICAL_CONSTITUTION_v1.6.md`
+5. `governance/PRODUCT_DECISIONS.md`
 
 The Product Brief and Methodological Constitution are canonical. `PRODUCT_DECISIONS.md` is the living approved decision layer beneath them for cross-workstream product direction. It may not silently override, weaken or redefine canonical methodology; any methodological change must be made explicitly through the Constitution's change-control process.
 
@@ -32,6 +34,7 @@ The website consumes derived outputs. It must not edit canonical records directl
 - `editorial/` — publication plans, narratives, and editorial assets
 - `sources/` — external source register and supporting references
 - `archive/` — retired material retained for provenance
+- `operations/` — team ownership, task contracts and cross-team coordination
 
 ## Core rule
 

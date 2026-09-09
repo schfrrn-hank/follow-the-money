@@ -1,0 +1,30 @@
+contract_version: "1.0"
+task_id: "YYYY-MM-DD__team-code__short-name"
+title: "09 — Bounded outcome"
+status: DRAFT
+created_at: "YYYY-MM-DD"
+requested_by: "00 — Product HQ"
+accountable_team: "09"
+consulted_teams: []
+
+objective: "One observable outcome"
+why_now: "Decision or dependency served"
+in_scope: []
+out_of_scope: []
+
+required_inputs: []
+authoritative_rules: []
+permitted_actions: []
+prohibited_actions: []
+
+required_outputs: []
+acceptance_criteria: []
+acceptance_owner: "00 — Product HQ"
+reviewer_or_next_gate: ""
+return_to: "00 — Product HQ"
+stop_conditions: []
+
+dependencies: []
+blockers: []
+supersedes_task_id: null
+updated_at: "YYYY-MM-DD"

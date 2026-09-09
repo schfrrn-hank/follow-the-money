@@ -1,0 +1,24 @@
+handoff_version: "1.0"
+handoff_id: "YYYY-MM-DD__from-to__short-name"
+task_id: ""
+from_team: ""
+to_team: ""
+handed_off_at: "YYYY-MM-DD"
+
+subject: "Exact object or task"
+status: COMPLETE
+result: "Short decision-oriented outcome"
+completed_work: []
+controlling_artifacts: []
+checks_performed: []
+unresolved_items: []
+
+exact_next_action: "One bounded request"
+authority_required: "none"
+permitted_inputs: []
+permitted_actions: []
+prohibited_actions: []
+acceptance_gate: []
+return_to: "00 — Product HQ"
+actions_not_taken: []
+supersedes_handoff_id: null
